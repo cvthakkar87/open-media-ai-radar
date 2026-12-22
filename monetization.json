@@ -17,10 +17,10 @@
     "enabled": true,
     "disclosure_short": "Disclosure: Cloud GPU links may include referral links that earn a commission at no extra cost to you.",
     "cloud_gpu": {
-      "primary_name": "RunPod Cloud GPUs",
-      "primary_url": "https://www.runpod.io/",
-      "secondary_name": "Vast.ai Spot GPUs",
-      "secondary_url": "https://vast.ai/",
+      "primary_name": "Vast.ai Spot GPUs",
+      "primary_url": "https://cloud.vast.ai/?ref_id=934170",
+      "secondary_name": "RunPod Cloud GPUs",
+      "secondary_url": "https://www.runpod.io/",
       "hosted_api_name": "Fal.ai Serverless API",
       "hosted_api_url": "https://fal.ai/"
     },

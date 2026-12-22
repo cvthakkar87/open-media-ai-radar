@@ -29,12 +29,12 @@ jobs:
       - name: Regenerate Multi-Page Programmatic SEO Site + Sitemap
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://voicevideoradar.com' }}
+          INDEX_LONG_TAIL: ${{ vars.INDEX_LONG_TAIL }}
           ADSENSE_PUB_ID: ${{ vars.ADSENSE_PUB_ID }}
           ADSENSE_SLOT_INLINE: ${{ vars.ADSENSE_SLOT_INLINE }}
           CARBON_SERVE_ID: ${{ vars.CARBON_SERVE_ID }}
           AMAZON_TAG: ${{ vars.AMAZON_TAG }}
           RUNPOD_AFFILIATE_URL: ${{ vars.RUNPOD_AFFILIATE_URL }}
-          STRIPE_PAYMENT_LINK: ${{ vars.STRIPE_PAYMENT_LINK }}
         run: python3 scripts/generate_seo_site.py
 
       - name: Commit updated data and static SEO site

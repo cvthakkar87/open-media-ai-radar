@@ -43,6 +43,22 @@ BLOCKED_SUBSTRINGS = (
     "singularity", "diffusers", "coreml", "v2-test", "merged", "pruned",
 )
 
+# Strict compliance exclusion: never index medical, clinical, pharma, biotech, or healthcare ASR/audio models
+RESTRICTED_SECTOR_KEYWORDS = (
+    "clinical", "medical", "biomed", "biomedical", "patient", "pharma",
+    "pharmaceutical", "biotech", "radiology", "pathology", "oncology",
+    "ehr", "hipaa", "healthcare", "hospital", "diagnostic", "drug discovery",
+    "drug-discovery", "medasr", "medwhisper", "clinical-asr", "clinician",
+)
+_RESTRICTED_RE = re.compile(
+    r"(?:^|[^a-z0-9])(" + "|".join(re.escape(k) for k in RESTRICTED_SECTOR_KEYWORDS) + r")(?:$|[^a-z0-9])",
+    re.I,
+)
+
+
+def is_restricted_sector(text: str) -> bool:
+    return bool(text and _RESTRICTED_RE.search(text))
+
 # Map existing seed families so we don't duplicate curated seed models
 SEED_FAMILY_KEYWORDS = {
     "kokoro": "kokoro-82m",
@@ -152,7 +168,13 @@ class HuggingFaceDiscoveryAgent:
 
                     org, repo_name = mid.split("/", 1)
                     low = mid.lower()
-                    if org.lower() in BLOCKED_ORGS or any(b in low for b in BLOCKED_SUBSTRINGS):
+                    raw_tags = m.get("tags") or []
+                    tag_blob = " ".join(str(t) for t in raw_tags)
+                    if (
+                        org.lower() in BLOCKED_ORGS
+                        or any(b in low for b in BLOCKED_SUBSTRINGS)
+                        or is_restricted_sector(f"{mid} {tag_blob}")
+                    ):
                         rejected_spam += 1
                         continue
 
@@ -171,7 +193,7 @@ class HuggingFaceDiscoveryAgent:
                             "default_saas": default_saas,
                             "likes": likes,
                             "downloads": downloads,
-                            "tags": m.get("tags") or [],
+                            "tags": raw_tags,
                             "created_at": (m.get("createdAt") or "")[:10],
                         }
                     )
@@ -196,6 +218,9 @@ class HuggingFaceDiscoveryAgent:
             if slug in seed_slugs:
                 slug = self._slugify(f"{c['org']}-{c['repo_name']}")
             record = self._build_model_record(c, slug)
+            if record is None:
+                rejected_spam += 1
+                continue
             prior = existing_discovered.get(slug)
             if prior is None:
                 newly_added += 1
@@ -223,7 +248,7 @@ class HuggingFaceDiscoveryAgent:
         }
         return discovered_list, summary
 
-    def _build_model_record(self, c: dict[str, Any], slug: str) -> dict[str, Any]:
+    def _build_model_record(self, c: dict[str, Any], slug: str) -> dict[str, Any] | None:
         hf_id = c["hf_id"]
         tags = [t.lower() for t in c["tags"]]
 
@@ -234,6 +259,10 @@ class HuggingFaceDiscoveryAgent:
         readme_status, readme_txt = http_get(f"https://huggingface.co/{hf_id}/raw/main/README.md", headers=self.headers, timeout=10)
         readme = readme_txt[:8000] if readme_status == 200 else ""
         readme_low = readme.lower()
+
+        # Compliance gate: reject any healthcare/clinical/pharma/biotech fine-tune even if only mentioned in README
+        if is_restricted_sector(f"{hf_id} {' '.join(tags)} {readme[:3000]}"):
+            return None
 
         # 1. Refine category (e.g., distinguish Voice Cloning vs TTS)
         cat = c["default_cat"]

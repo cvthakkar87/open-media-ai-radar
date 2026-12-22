@@ -24,6 +24,7 @@ import itertools
 import json
 import os
 import shutil
+import urllib.parse
 from pathlib import Path
 from typing import Any
 
@@ -45,6 +46,9 @@ def load_monetization_config() -> dict[str, Any]:
     # Allow GitHub Actions / hosting env vars to override without editing files
     if os.getenv("SITE_URL"):
         cfg["site_url"] = os.getenv("SITE_URL")
+    seo = cfg.setdefault("seo", {})
+    if os.getenv("INDEX_LONG_TAIL") is not None and os.getenv("INDEX_LONG_TAIL") != "":
+        seo["index_long_tail_pages"] = os.getenv("INDEX_LONG_TAIL", "").strip().lower() in ("1", "true", "yes")
     ads = cfg.setdefault("ads", {})
     if os.getenv("ADSENSE_PUB_ID"):
         ads["adsense_publisher_id"] = os.getenv("ADSENSE_PUB_ID")
@@ -54,17 +58,19 @@ def load_monetization_config() -> dict[str, Any]:
         ads["carbon_serve_id"] = os.getenv("CARBON_SERVE_ID")
     aff = cfg.setdefault("affiliates", {})
     if os.getenv("AMAZON_TAG"):
-        aff.setdefault("amazon", {})["associate_tag"] = os.getenv("AMAZON_TAG")
+        amz = aff.setdefault("amazon", {})
+        amz["associate_tag"] = os.getenv("AMAZON_TAG")
+        amz["enabled"] = True
     if os.getenv("RUNPOD_AFFILIATE_URL"):
         aff.setdefault("cloud_gpu", {})["primary_url"] = os.getenv("RUNPOD_AFFILIATE_URL")
-    if os.getenv("STRIPE_PAYMENT_LINK"):
-        cfg.setdefault("pro_alerts", {})["stripe_payment_link"] = os.getenv("STRIPE_PAYMENT_LINK")
     return cfg
 
 
 MONETIZATION = load_monetization_config()
 SITE_URL = (MONETIZATION.get("site_url") or "https://voicevideoradar.com").rstrip("/")
 CONTACT_EMAIL = MONETIZATION.get("contact_email") or "hello@voicevideoradar.com"
+GITHUB_REPO = (MONETIZATION.get("github_repo") or "cvthakkar87/open-media-ai-radar").strip("/")
+INDEX_LONG_TAIL = bool((MONETIZATION.get("seo") or {}).get("index_long_tail_pages", False))
 
 DEVICES = [
     {
@@ -243,6 +249,8 @@ def render_hardware_upgrade_card(device_key: str) -> str:
     if not aff.get("enabled", True):
         return ""
     amz = aff.get("amazon") or {}
+    if not amz.get("enabled", False):
+        return ""
     tag = (amz.get("associate_tag") or "").strip()
     rec = (amz.get("hardware_recommendations") or {}).get(device_key)
     if not rec:
@@ -260,6 +268,121 @@ def render_hardware_upgrade_card(device_key: str) -> str:
     """
 
 
+def render_flag_error_bar(subject: str, rel_path: str, is_auto_estimated: bool = False) -> str:
+    issue_title = urllib.parse.quote(f"[Correction] {subject}")
+    issue_body = urllib.parse.quote(
+        f"**Page:** {SITE_URL}{rel_path}\n"
+        f"**Subject:** {subject}\n\n"
+        f"### What needs correction?\n"
+        f"- [ ] VRAM / Mac RAM estimate is inaccurate\n"
+        f"- [ ] License or commercial status changed\n"
+        f"- [ ] Broken repository / paper link or newer checkpoint\n\n"
+        f"**Details / Source URL:**\n"
+    )
+    issue_url = f"https://github.com/{GITHUB_REPO}/issues/new?title={issue_title}&body={issue_body}"
+    prov = (
+        '<span class="badge badge-warning">Heuristic Auto-Estimate</span> '
+        "VRAM and license fields were auto-extracted from the Hugging Face model card."
+        if is_auto_estimated
+        else '<span class="badge badge-neutral">Curated Spec</span> '
+        "VRAM and license specs are audited from public repository docs and community reports."
+    )
+    return f"""
+    <div class="flag-bar">
+      <div>{prov} Spot a newer checkpoint, wrong VRAM math, or license update?</div>
+      <a class="btn" href="{esc(issue_url)}" target="_blank" rel="noopener">Flag an Error on GitHub &rarr;</a>
+    </div>
+    """
+
+
+def build_quantization_vram_table(m: dict[str, Any]) -> str:
+    min_v = int(m["min_vram_gb"])
+    rec_v = int(m["recommended_vram_gb"])
+    mac_r = int(m["mac_ram_gb"])
+    params_b = m.get("estimated_params_b")
+
+    if min_v == 0:
+        fp16_v = "2–4 GB VRAM (or CPU RAM)"
+        fp8_v = "1–2 GB VRAM (or CPU)"
+        q4_v = "< 1 GB RAM (CPU-only)"
+    else:
+        fp16_est = max(rec_v, int(round(params_b * 2.4))) if params_b else max(rec_v, int(round(min_v * 1.8)))
+        fp8_est = max(min_v, int(round(fp16_est * 0.58)))
+        q4_est = max(2, min_v)
+        fp16_v = f"~{fp16_est} GB VRAM"
+        fp8_v = f"~{fp8_est} GB VRAM"
+        q4_v = f"~{q4_est} GB VRAM (with offload)" if q4_est >= 8 else f"~{q4_est} GB VRAM"
+
+    prov_label = "Heuristic Auto-Estimate" if m.get("auto_discovered") else "Curated Baseline Estimate"
+    comfy_txt = "Supported (GGUF / FP8 nodes available)" if m.get("supports_comfyui") else "Python / CLI / vLLM runtime"
+    return f"""
+    <h2>Quantization-Adjusted VRAM &amp; RAM Breakdown <span class="badge badge-neutral" style="vertical-align:middle;margin-left:6px;">{esc(prov_label)}</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Precision / Format</th>
+            <th>Estimated NVIDIA VRAM</th>
+            <th>Apple Silicon Unified RAM</th>
+            <th>Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>FP16 / BF16 (Full Weights)</strong></td>
+            <td class="mono">{esc(fp16_v)}</td>
+            <td class="mono">{max(mac_r, 16)} GB+</td>
+            <td>Maximum quality; cloud GPUs ({esc(m['cloud_gpu_tier'])}) or 24 GB+ local cards</td>
+          </tr>
+          <tr>
+            <td><strong>FP8 / Int8 Quantized</strong></td>
+            <td class="mono">{esc(fp8_v)}</td>
+            <td class="mono">{mac_r} GB+</td>
+            <td>Near-lossless consumer sweet spot ({esc(comfy_txt)})</td>
+          </tr>
+          <tr>
+            <td><strong>Q4 / GGUF + CPU Offload</strong></td>
+            <td class="mono">{esc(q4_v)}</td>
+            <td class="mono">{max(8, min(mac_r, 16))} GB+</td>
+            <td>Minimum local floor on consumer laptops &amp; 8–16 GB cards (slower generation)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="disclosure-note">Note: Actual VRAM scales with context length, audio duration, video resolution, and frame count. Treat values above as practical planning baselines.</p>
+    """
+
+
+def build_quickstart_block(m: dict[str, Any]) -> str:
+    hf_id = m.get("huggingface_id")
+    gh_repo = m.get("github_repo")
+    lines = []
+    if hf_id:
+        lines.append("# 1. Download official weights via Hugging Face CLI")
+        lines.append("pip install -U huggingface_hub")
+        lines.append(f"huggingface-cli download {hf_id} --local-dir ./{m['slug']}")
+    if gh_repo:
+        if lines:
+            lines.append("")
+        lines.append("# 2. Clone official inference repository")
+        lines.append(f"git clone https://github.com/{gh_repo}.git")
+    if m.get("supports_comfyui"):
+        lines.append("")
+        lines.append("# ComfyUI tip: place quantized FP8/GGUF weights in ComfyUI/models/ and restart ComfyUI.")
+    snippet = "\n".join(lines) if lines else f"# Visit official model page for installation instructions."
+    code_id = f"qs-{m['slug']}"
+    return f"""
+    <h2>Quickstart Commands</h2>
+    <div class="code-box">
+      <div class="code-head">
+        <span>bash · local download &amp; setup</span>
+        <button type="button" class="code-copy" onclick="const t=document.getElementById('{esc(code_id)}').innerText;navigator.clipboard.writeText(t);this.innerText='Copied!';setTimeout(()=>this.innerText='Copy',1500);">Copy</button>
+      </div>
+      <pre id="{esc(code_id)}">{esc(snippet)}</pre>
+    </div>
+    """
+
+
 def render_page(
     *,
     rel_path: str,
@@ -269,6 +392,7 @@ def render_page(
     breadcrumbs: list[tuple[str, str]] | None = None,
     extra_json_ld: list[dict[str, Any]] | None = None,
     extra_scripts: str = "",
+    noindex: bool = False,
 ) -> str:
     canonical = f"{SITE_URL}{rel_path}"
     depth = rel_path.strip("/").count("/") + (1 if rel_path != "/" and not rel_path.endswith(".html") else 0)
@@ -313,6 +437,7 @@ def render_page(
         bc_html = f'<nav class="breadcrumbs" aria-label="Breadcrumb">{"".join(parts)}</nav>'
 
     head_ad = render_head_ad_script()
+    robots_meta = '<meta name="robots" content="noindex, follow" />' if noindex else '<meta name="robots" content="index, follow" />'
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -321,6 +446,7 @@ def render_page(
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}" />
+  {robots_meta}
   <link rel="canonical" href="{esc(canonical)}" />
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(description)}" />
@@ -342,7 +468,7 @@ def render_page(
         <a href="{esc(root_prefix)}category/video-generation/">Video AI</a>
         <a href="{esc(root_prefix)}category/voice-cloning/">Voice AI</a>
         <a href="{esc(root_prefix)}category/music-audio-gen/">Music AI</a>
-        <a href="{esc(root_prefix)}alerts/">Pro Alerts</a>
+        <a href="{esc(root_prefix)}sponsor/">Sponsor</a>
       </nav>
     </div>
   </header>
@@ -356,13 +482,13 @@ def render_page(
     <div class="container footer-grid">
       <div>
         <strong>{esc(SITE_NAME)}</strong> · Automated daily index of open-source Voice, Video &amp; Music AI models (Hugging Face, GitHub, arXiv).
-        <br />Always verify official repository LICENSE files before commercial distribution. Some cloud GPU &amp; hardware links are affiliate links. Updated {TODAY_ISO}.
+        <br />Always verify official repository LICENSE files before commercial distribution. Some cloud GPU links are affiliate links. Updated {TODAY_ISO}.
       </div>
       <div>
         <a href="{esc(root_prefix)}about/">About</a> ·
         <a href="{esc(root_prefix)}privacy/">Privacy Policy</a> ·
         <a href="{esc(root_prefix)}contact/">Contact</a> ·
-        <a href="{esc(root_prefix)}alerts/">Pro Alerts</a> ·
+        <a href="{esc(root_prefix)}sponsor/">Sponsor</a> ·
         <a href="{esc(root_prefix)}sitemap.xml">Sitemap</a>
       </div>
     </div>
@@ -373,7 +499,13 @@ def render_page(
 """
 
 
-def write_html(rel_dir: str, content: str, sitemap_urls: list[tuple[str, str]], priority: str = "0.7") -> None:
+def write_html(
+    rel_dir: str,
+    content: str,
+    sitemap_urls: list[tuple[str, str]],
+    priority: str = "0.7",
+    include_in_sitemap: bool = True,
+) -> None:
     if rel_dir == "/":
         out = SITE_DIR / "index.html"
         canonical_path = "/"
@@ -383,7 +515,8 @@ def write_html(rel_dir: str, content: str, sitemap_urls: list[tuple[str, str]], 
         canonical_path = f"/{clean}/"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(content, encoding="utf-8")
-    sitemap_urls.append((f"{SITE_URL}{canonical_path}", priority))
+    if include_in_sitemap:
+        sitemap_urls.append((f"{SITE_URL}{canonical_path}", priority))
 
 
 def build_comparison_pairs(models: list[dict[str, Any]]) -> list[tuple[dict[str, Any], dict[str, Any]]]:
@@ -412,24 +545,25 @@ def generate_homepage(data: dict[str, Any], pairs: list[tuple[dict[str, Any], di
     models = data["models"]
     stats = data["stats"]
 
-    total_seo_pages = (
-        1
-        + len(models)
-        + (len(models) * len(DEVICES))
-        + (len(DEVICES) + 1)
-        + (len(pairs) + 1)
-        + len(CATEGORY_SLUGS)
-        + 1
-        + 4
-    )
+    indexed_core_pages = 1 + len(models) + (len(DEVICES) + 1) + len(CATEGORY_SLUGS) + 1 + 4
+    long_tail_pages = (len(models) * len(DEVICES)) + (len(pairs) + 1)
+    total_seo_pages = indexed_core_pages + long_tail_pages
     auto_count = stats.get("auto_discovered_count", sum(1 for m in models if m.get("auto_discovered")))
+
+    pages_kpi_lbl = "SEO Pages Indexed" if INDEX_LONG_TAIL else "Indexed Core Guides"
+    pages_kpi_val = f"{total_seo_pages:,}" if INDEX_LONG_TAIL else f"{indexed_core_pages:,}"
+    pages_kpi_sub = (
+        f"{len(models)*len(DEVICES)} fit · {len(pairs)} compare pages"
+        if INDEX_LONG_TAIL
+        else f"+{long_tail_pages:,} interactive fit &amp; compare views"
+    )
 
     kpi_html = f"""
     <div class="grid grid-4" style="margin-bottom:20px;">
       <div class="card"><div class="kpi-label">HF Downloads (30d)</div><div class="kpi-value">{fmt_num(stats['total_hf_downloads_30d'])}</div><div class="kpi-sub">Live weight pulls across open repos</div></div>
       <div class="card"><div class="kpi-label">Tracked Models</div><div class="kpi-value">{stats['total_models']}</div><div class="kpi-sub">{auto_count} auto-discovered via HF Agent</div></div>
       <div class="card"><div class="kpi-label">Commercial-Safe</div><div class="kpi-value">{stats['commercial_safe_count']} / {stats['total_models']}</div><div class="kpi-sub">{stats['non_commercial_trap_count']} NC traps · {stats['geo_or_rev_cap_count']} geo/rev caps</div></div>
-      <div class="card"><div class="kpi-label">SEO Pages Live</div><div class="kpi-value">{total_seo_pages:,}</div><div class="kpi-sub">{len(models)*len(DEVICES)} fit · {len(pairs)} compare pages</div></div>
+      <div class="card"><div class="kpi-label">{pages_kpi_lbl}</div><div class="kpi-value">{pages_kpi_val}</div><div class="kpi-sub">{pages_kpi_sub}</div></div>
     </div>
     """
 
@@ -608,16 +742,27 @@ def generate_model_pages(
         gh_btn = f'<a class="btn btn-primary" href="https://github.com/{esc(m["github_repo"])}" target="_blank" rel="noopener">Open GitHub Repo &rarr;</a>' if m.get("github_repo") else ""
         hf_btn_cls = "btn" if m.get("github_repo") else "btn btn-primary"
         hf_btn = f'<a class="{hf_btn_cls}" href="https://huggingface.co/{esc(m["huggingface_id"])}" target="_blank" rel="noopener">Hugging Face Weights &rarr;</a>' if m.get("huggingface_id") else ""
+        lic_src_url = (
+            f"https://huggingface.co/{m['huggingface_id']}/blob/main/README.md"
+            if m.get("huggingface_id")
+            else f"https://github.com/{m['github_repo']}"
+        )
+        lic_src_btn = f'<a class="btn" href="{esc(lic_src_url)}" target="_blank" rel="noopener">Verify Source LICENSE / Model Card &rarr;</a>'
         gh_kpi_val = f"{gh['stars']:,}" if gh["stars"] > 0 else f"{hf['likes']:,} likes"
         gh_kpi_lbl = "GitHub Stars" if gh["stars"] > 0 else "HF Community Likes"
+        prov_badge = (
+            '<span class="badge badge-warning">Heuristic Auto-Estimate</span>'
+            if m.get("auto_discovered")
+            else '<span class="badge badge-neutral">Curated Spec</span>'
+        )
 
         body = f"""
         <h1>{esc(m['name'])}: License, VRAM &amp; Hardware Guide ({YEAR})</h1>
-        <p class="lead">{esc(m['summary'])}</p>
+        <p class="lead">{esc(m['summary'])} {prov_badge}</p>
 
         <div class="grid grid-4">
           <div class="card"><div class="kpi-label">Commercial Status</div><div style="margin-top:6px;"><span class="badge {cls}">{esc(lbl)}</span></div><div class="kpi-sub">{esc(m['geo_restrictions'])}</div></div>
-          <div class="card"><div class="kpi-label">Min / Rec VRAM</div><div class="kpi-value">{m['min_vram_gb']} / {m['recommended_vram_gb']} GB</div><div class="kpi-sub">Mac {m['mac_ram_gb']} GB+ unified RAM</div></div>
+          <div class="card"><div class="kpi-label">Min / Rec VRAM (Est.)</div><div class="kpi-value">{m['min_vram_gb']} / {m['recommended_vram_gb']} GB</div><div class="kpi-sub">Mac {m['mac_ram_gb']} GB+ unified RAM</div></div>
           <div class="card"><div class="kpi-label">{gh_kpi_lbl}</div><div class="kpi-value">{gh_kpi_val}</div><div class="kpi-sub">Momentum Score: {m['live_metrics']['momentum_score']}/100</div></div>
           <div class="card"><div class="kpi-label">HF 30d Downloads</div><div class="kpi-value">{fmt_num(hf['downloads_30d'])}</div><div class="kpi-sub">Replaces: {esc(m['replaces_saas'])}</div></div>
         </div>
@@ -630,20 +775,25 @@ def generate_model_pages(
             <div><strong>Geographic / Revenue Rules:</strong> {esc(m['geo_restrictions'])}</div>
             <div><strong>Languages:</strong> {esc(m['languages_count'])}</div>
           </div>
-          <p style="margin:12px 0 0;color:var(--muted);">{esc(m['license_notes'])}</p>
+          <div class="quote-box"><strong>Audit Finding:</strong> {esc(m['license_notes'])}</div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">{feat_pills}</div>
           <div class="btn-row">
             {gh_btn}
             {hf_btn}
+            {lic_src_btn}
             <a class="btn" href="{esc(m['paper_url'])}" target="_blank" rel="noopener">Paper / Docs &rarr;</a>
           </div>
         </div>
+
+        {build_quantization_vram_table(m)}
+        {build_quickstart_block(m)}
 
         <h2>Can Your Computer Run {esc(m['name'])}?</h2>
         <div class="grid grid-3">{"".join(hw_cards)}</div>
 
         {render_cloud_affiliate_card(m['name'], m['cloud_gpu_tier'])}
         {render_ad_slot("adsense_slot_inline")}
+        {render_flag_error_bar(m['name'], f"/models/{m['slug']}/", bool(m.get("auto_discovered")))}
 
         <h2>Compare {esc(m['name'])} Head-to-Head</h2>
         <div class="pill-grid">{cmp_links}</div>
@@ -791,6 +941,7 @@ def generate_hardware_fit_pages(models: list[dict[str, Any]], sitemap_urls: list
 
             <h2>Frequently Asked Questions</h2>
             <div class="card">{faq_html}</div>
+            {render_flag_error_bar(f"{d['short']} fit for {m['name']}", f"/can-it-run/{d['slug']}/{m['slug']}/", bool(m.get("auto_discovered")))}
             """
 
             html_doc = render_page(
@@ -805,8 +956,15 @@ def generate_hardware_fit_pages(models: list[dict[str, Any]], sitemap_urls: list
                     (f"{m['name']}?", f"/can-it-run/{d['slug']}/{m['slug']}/"),
                 ],
                 extra_json_ld=[faq_ld],
+                noindex=not INDEX_LONG_TAIL,
             )
-            write_html(f"/can-it-run/{d['slug']}/{m['slug']}", html_doc, sitemap_urls, priority="0.8")
+            write_html(
+                f"/can-it-run/{d['slug']}/{m['slug']}",
+                html_doc,
+                sitemap_urls,
+                priority="0.8",
+                include_in_sitemap=INDEX_LONG_TAIL,
+            )
 
 
 def generate_hardware_hubs(models: list[dict[str, Any]], sitemap_urls: list[tuple[str, str]]) -> None:
@@ -977,6 +1135,7 @@ def generate_comparison_pages(
         <div class="card">
           {"".join(f'<div class="faq-item"><div class="faq-q">{esc(q)}</div><p class="faq-a">{esc(ans)}</p></div>' for q, ans in faq_items)}
         </div>
+        {render_flag_error_bar(f"{a['name']} vs {b['name']}", f"/compare/{slug}/", bool(a.get("auto_discovered") or b.get("auto_discovered")))}
         """
 
         html_doc = render_page(
@@ -986,8 +1145,15 @@ def generate_comparison_pages(
             body_html=body,
             breadcrumbs=[("Home", "/"), ("Comparisons", "/compare/"), (f"{a['name']} vs {b['name']}", f"/compare/{slug}/")],
             extra_json_ld=[faq_ld],
+            noindex=not INDEX_LONG_TAIL,
         )
-        write_html(f"/compare/{slug}", html_doc, sitemap_urls, priority="0.8")
+        write_html(
+            f"/compare/{slug}",
+            html_doc,
+            sitemap_urls,
+            priority="0.8",
+            include_in_sitemap=INDEX_LONG_TAIL,
+        )
 
     # Comparisons Directory (/compare/)
     idx_body = f"""
@@ -1001,8 +1167,15 @@ def generate_comparison_pages(
         description=f"Browse {len(pairs)} side-by-side comparisons of open-source voice and video AI models including Wan 2.2 vs LTX-Video and Kokoro vs Chatterbox.",
         body_html=idx_body,
         breadcrumbs=[("Home", "/"), ("Comparisons", "/compare/")],
+        noindex=not INDEX_LONG_TAIL,
     )
-    write_html("/compare", idx_html, sitemap_urls, priority="0.85")
+    write_html(
+        "/compare",
+        idx_html,
+        sitemap_urls,
+        priority="0.85",
+        include_in_sitemap=INDEX_LONG_TAIL,
+    )
 
 
 def generate_category_and_paper_pages(data: dict[str, Any], sitemap_urls: list[tuple[str, str]]) -> None:
@@ -1075,60 +1248,65 @@ def generate_category_and_paper_pages(data: dict[str, Any], sitemap_urls: list[t
 
 
 def generate_trust_and_monetization_pages(data: dict[str, Any], sitemap_urls: list[tuple[str, str]]) -> None:
-    """Generates /alerts/ (Pro Stripe CTA), /about/, /privacy/ (AdSense-ready), and /contact/."""
-    pro = MONETIZATION.get("pro_alerts") or {}
-    price = pro.get("price_display", "$15 / month")
-    stripe_link = pro.get("stripe_payment_link", "https://buy.stripe.com/")
-    newsletter_url = pro.get("free_newsletter_url", "#")
+    """Generates /sponsor/ (B2B GPU/API sponsor inquiry), /about/, /privacy/, and /contact/."""
+    sp = MONETIZATION.get("sponsorship") or {}
+    headline = sp.get("headline", "Sponsor a Category, Hardware Hub, or Model Index")
+    summary = sp.get(
+        "summary",
+        "Reach open-source AI creators and developers at the exact moment they check VRAM floors, commercial licenses, and cloud GPU options.",
+    )
+    subject = urllib.parse.quote(sp.get("contact_subject", "Sponsorship Inquiry — Open Voice & Video AI Radar"))
+    mailto_sponsor = f"mailto:{CONTACT_EMAIL}?subject={subject}"
     stats = data["stats"]
 
-    # 1. /alerts/ — Self-Serve Pro Alerts & Free Weekly Digest (Zero Backend)
-    alerts_body = f"""
-    <h1>Open Voice &amp; Video AI Alerts &amp; Data Feed</h1>
-    <p class="lead">Stop manually checking Hugging Face and GitHub every morning. Get instant alerts the moment a commercial-safe Apache/MIT voice, video, or music model drops for your GPU tier.</p>
+    # 1. /sponsor/ — Direct B2B Sponsor Slot for Cloud GPU / Serverless Inference Providers
+    sponsor_body = f"""
+    <h1>{esc(headline)}</h1>
+    <p class="lead">{esc(summary)}</p>
 
     <div class="grid grid-2" style="margin-top:20px;">
-      <div class="card">
-        <div class="kpi-label">Free Weekly Digest</div>
-        <div class="kpi-value">$0</div>
-        <p style="color:var(--muted);">One concise weekly email summarizing top rising models, license warnings, and arXiv breakthroughs.</p>
+      <div class="card" style="border-color:var(--primary);">
+        <div class="kpi-label" style="color:var(--primary);">GPU Cloud &amp; Inference API Sponsors</div>
+        <h2 style="margin:8px 0 10px;">Native Placement — Ad-Block Immune</h2>
+        <p style="color:var(--muted);">Developers and local-AI creators run ad blockers at 40%+ rates. Native, clearly labeled cloud-run CTAs on &ldquo;Tight / Needs Cloud GPU&rdquo; verdicts reach high-intent builders right when local VRAM runs out.</p>
         <ul style="padding-left:18px;color:var(--muted);line-height:1.8;">
-          <li>Top 5 rising Voice, Video &amp; Music models</li>
-          <li>New split-license &amp; EU/UK geo-restriction alerts</li>
-          <li>Best sub-16 GB consumer GPU releases</li>
+          <li>Category-wide sponsorship (e.g., Video Generation or Voice Cloning)</li>
+          <li>Hardware Hub placement (e.g., RTX 8 GB / MacBook 16 GB overflow)</li>
+          <li>Daily index covering {stats['total_models']}+ verified open Voice, Video &amp; Music models</li>
+          <li>Strictly open-source media &amp; developer infrastructure partners only</li>
         </ul>
         <div class="btn-row">
-          <a class="btn" href="{esc(newsletter_url)}" target="_blank" rel="noopener">Subscribe Free &rarr;</a>
+          <a class="btn btn-primary" href="{esc(mailto_sponsor)}">Inquire About Sponsorship &rarr;</a>
         </div>
       </div>
 
-      <div class="card" style="border-color:var(--primary);">
-        <div class="kpi-label" style="color:var(--primary);">Pro Radar Alerts &amp; Data Export</div>
-        <div class="kpi-value">{esc(price)}</div>
-        <p style="color:var(--muted);">Built for indie studios, AI creators, and engineering teams shipping open media models in production.</p>
+      <div class="card">
+        <div class="kpi-label">Open Dataset &amp; Community Corrections</div>
+        <h2 style="margin:8px 0 10px;">Free Daily Updates via GitHub</h2>
+        <p style="color:var(--muted);">Every model dossier, daily historical snapshot, and license audit is refreshed automatically at 06:00 UTC. Watch the repository for daily diffs or flag a license/VRAM correction directly.</p>
         <ul style="padding-left:18px;color:var(--muted);line-height:1.8;">
-          <li>Instant daily alerts for new Commercial-Safe drops</li>
-          <li>Full daily CSV &amp; JSON dataset access ({stats['total_models']}+ models)</li>
-          <li>Custom hardware-tier &amp; license-change notifications</li>
-          <li>Self-serve checkout &amp; instant cancel anytime via Stripe</li>
+          <li>Append-only daily snapshots &amp; license-change event log</li>
+          <li>1-click &ldquo;Flag an Error&rdquo; issue links on every model page</li>
+          <li>Zero paywalls on core hardware compatibility &amp; license checks</li>
         </ul>
         <div class="btn-row">
-          <a class="btn btn-primary" href="{esc(stripe_link)}" target="_blank" rel="noopener">Start Pro Alerts ({esc(price)}) &rarr;</a>
+          <a class="btn" href="https://github.com/{esc(GITHUB_REPO)}" target="_blank" rel="noopener">View Repository on GitHub &rarr;</a>
+          <a class="btn" href="../contact/">Submit a Model Update &rarr;</a>
         </div>
       </div>
     </div>
     """
     write_html(
-        "/alerts",
+        "/sponsor",
         render_page(
-            rel_path="/alerts/",
-            title=f"Pro Voice & Video AI Alerts & Data Export — {SITE_NAME}",
-            description="Get automated daily alerts when commercial-safe open-source TTS, voice cloning, and AI video models drop for your exact Mac or NVIDIA GPU.",
-            body_html=alerts_body,
-            breadcrumbs=[("Home", "/"), ("Pro Alerts", "/alerts/")],
+            rel_path="/sponsor/",
+            title=f"Sponsor {SITE_NAME} — Reach Open Voice & Video AI Builders",
+            description="Native sponsorship placements for Cloud GPU providers, serverless inference APIs, and local AI developer tools on Open Voice & Video AI Radar.",
+            body_html=sponsor_body,
+            breadcrumbs=[("Home", "/"), ("Sponsor", "/sponsor/")],
         ),
         sitemap_urls,
-        priority="0.8",
+        priority="0.7",
     )
 
     # 2. /about/ — Methodology, 5-Agent Pipeline & FTC Affiliate Disclosure (AdSense E-E-A-T)
@@ -1150,9 +1328,9 @@ def generate_trust_and_monetization_pages(data: dict[str, Any], sitemap_urls: li
 
     <h2>Hardware Compatibility &amp; License Auditing Standards</h2>
     <div class="card">
-      <p style="margin-top:0;"><strong>Hardware Fit Verdicts:</strong> Minimum and recommended VRAM/RAM estimates are derived from model parameter counts, <code>safetensors</code> weight footprints, and standard 4-bit/FP8 quantization overhead. Actual performance varies by driver, backend (ComfyUI, vLLM, MLX), and clip length.</p>
-      <p><strong>Split License Auditing:</strong> Many open-source repositories pair permissive code (MIT / Apache-2.0) with non-commercial, revenue-capped, or geographically restricted weights. We explicitly separate code and weights licensing and flag non-commercial traps, though this index does not constitute legal advice.</p>
-      <p style="margin-bottom:0;"><strong>FTC Affiliate &amp; Ad Disclosure:</strong> This site is free to use and supported by display advertising and affiliate partnerships (such as Cloud GPU providers and Amazon Associates). When you click a cloud GPU or hardware upgrade link marked sponsored, we may earn a small commission at no extra cost to you.</p>
+      <p style="margin-top:0;"><strong>Estimated vs. Curated Specs:</strong> Models auto-discovered from Hugging Face are explicitly labeled <em>Heuristic Auto-Estimate</em>; flagship models are labeled <em>Curated Spec</em>. Minimum and recommended VRAM/RAM baselines are derived from parameter counts, <code>safetensors</code> weight footprints, and FP16/FP8/Q4 quantization overhead. Actual memory usage varies by backend (ComfyUI, vLLM, MLX) and clip length.</p>
+      <p><strong>Split License Auditing:</strong> Many open-source repositories pair permissive code (MIT / Apache-2.0) with non-commercial, revenue-capped, or geographically restricted weights. Every model dossier links directly to the upstream Hugging Face model card or GitHub repository so you can verify exact license terms before shipping.</p>
+      <p style="margin-bottom:0;"><strong>Scope &amp; Affiliate Disclosure:</strong> This site indexes exclusively public open-source Voice, Video, and Music AI software (explicitly excluding clinical, medical, pharma, biotech, and financial models). Outbound cloud GPU links may include referral parameters that earn a commission at no extra cost to you.</p>
     </div>
     """
     write_html(
@@ -1171,18 +1349,18 @@ def generate_trust_and_monetization_pages(data: dict[str, Any], sitemap_urls: li
     # 3. /privacy/ — Google AdSense & Cookie Compliant Privacy Policy
     privacy_body = f"""
     <h1>Privacy Policy</h1>
-    <p class="lead">Effective Date: {TODAY_ISO}. This policy explains how {esc(SITE_NAME)} ({esc(SITE_URL)}) handles visitor information, cookies, and third-party advertising.</p>
+    <p class="lead">Effective Date: {TODAY_ISO}. This policy explains how {esc(SITE_NAME)} ({esc(SITE_URL)}) handles visitor information, cookies, and third-party links.</p>
 
     <div class="card" style="line-height:1.7;">
       <h2 style="margin-top:0;">1. Information We Collect</h2>
       <p>This website is a static public directory and does not require account registration or collect personal user data to browse model pages, hardware guides, or comparisons. Standard server logs (such as anonymized IP address, browser type, and requested URL) may be processed by our hosting provider (Cloudflare Pages / GitHub Pages / Vercel) to protect against abuse and maintain uptime.</p>
 
-      <h2>2. Advertising &amp; Google AdSense Cookies</h2>
-      <p>We may display third-party advertisements (including Google AdSense or Carbon Ads) to keep this resource free. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</p>
+      <h2>2. Advertising &amp; Cookies</h2>
+      <p>We may display third-party advertisements (such as Carbon Ads or Google AdSense) to keep this resource free. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.</p>
       <p>You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info</a>.</p>
 
       <h2>3. Affiliate Links</h2>
-      <p>Outbound links to cloud GPU providers and retail hardware stores (including Amazon) may include referral parameters. Clicking those links takes you to third-party sites governed by their own privacy policies.</p>
+      <p>Outbound links to cloud GPU providers and developer infrastructure stores may include referral parameters. Clicking those links takes you to third-party sites governed by their own privacy policies.</p>
 
       <h2>4. Contact</h2>
       <p style="margin-bottom:0;">For privacy inquiries or data removal requests, email <a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a>.</p>
@@ -1204,12 +1382,13 @@ def generate_trust_and_monetization_pages(data: dict[str, Any], sitemap_urls: li
     # 4. /contact/ — Corrections, License Updates & Sponsorships
     contact_body = f"""
     <h1>Contact &amp; Corrections</h1>
-    <p class="lead">Spotted an updated model license, a new open-source release, or an inaccurate VRAM estimate? Reach out and our automated pipeline will refresh it on the next daily cycle.</p>
+    <p class="lead">Spotted an updated model license, a new open-source release, or an inaccurate VRAM estimate? Open a quick GitHub issue or email us directly.</p>
 
     <div class="card">
-      <p style="margin-top:0;"><strong>General Inquiries &amp; Corrections:</strong> <a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a></p>
+      <p style="margin-top:0;"><strong>Fastest Way to Flag a Model Error:</strong> <a href="https://github.com/{esc(GITHUB_REPO)}/issues/new" target="_blank" rel="noopener">Open a GitHub Correction Issue &rarr;</a></p>
+      <p><strong>General Inquiries &amp; Sponsorships:</strong> <a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a></p>
       <p><strong>Model Maintainers:</strong> If your open-source voice, video, or audio model recently switched to a permissive license (MIT / Apache-2.0) or released a smaller quantized checkpoint, send the official Hugging Face or GitHub link and we will verify and update the listing.</p>
-      <p style="margin-bottom:0;"><strong>Compliance Notice:</strong> {esc(SITE_NAME)} indexes exclusively public open-source software repositories and academic papers. It does not provide legal, financial, or medical advice.</p>
+      <p style="margin-bottom:0;"><strong>Compliance Notice:</strong> {esc(SITE_NAME)} indexes exclusively public open-source software repositories and academic papers in Voice, Video, and Music AI. It does not cover healthcare, biotech, or financial domains and does not provide legal, financial, or medical advice.</p>
     </div>
     """
     write_html(
@@ -1277,11 +1456,13 @@ def main() -> None:
     generate_trust_and_monetization_pages(data, sitemap_urls)
     write_sitemap_and_robots(sitemap_urls)
 
+    total_html = sum(1 for _ in SITE_DIR.rglob("*.html"))
+    mode = "FULL (long-tail indexed)" if INDEX_LONG_TAIL else "LAUNCH THROTTLE (core indexed, long-tail noindex & omitted from sitemap)"
     print(
-        f"[SEO BUILD COMPLETE] Generated {len(sitemap_urls)} static SEO pages under {SITE_DIR}/ "
-        f"(1 home + {len(models)} models + {len(models)*len(DEVICES)} hardware-fit + {len(DEVICES)+1} hardware hubs + "
-        f"{len(pairs)+1} comparisons + {len(CATEGORY_SLUGS)} categories + 1 papers + 4 trust/monetization) + "
-        f"sitemap.xml + robots.txt + ads.txt + _headers."
+        f"[SEO BUILD COMPLETE] Mode: {mode} | "
+        f"Total HTML pages: {total_html} | Indexed in sitemap.xml: {len(sitemap_urls)} "
+        f"(1 home + {len(models)} models + {len(DEVICES)+1} hardware hubs + {len(CATEGORY_SLUGS)} categories + 1 papers + 4 trust/sponsor"
+        f"{f' + {len(models)*len(DEVICES)} fit + {len(pairs)+1} compare' if INDEX_LONG_TAIL else ''})."
     )
 
 

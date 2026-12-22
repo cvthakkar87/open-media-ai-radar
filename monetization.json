@@ -1,6 +1,10 @@
 {
   "site_url": "https://voicevideoradar.com",
   "contact_email": "hello@voicevideoradar.com",
+  "github_repo": "cvthakkar87/open-media-ai-radar",
+  "seo": {
+    "index_long_tail_pages": false
+  },
   "ads": {
     "provider": "adsense",
     "adsense_publisher_id": "",
@@ -11,17 +15,18 @@
   },
   "affiliates": {
     "enabled": true,
-    "disclosure_short": "Affiliate disclosure: Some hardware and cloud GPU links may earn a commission at no extra cost to you.",
+    "disclosure_short": "Disclosure: Cloud GPU links may include referral links that earn a commission at no extra cost to you.",
     "cloud_gpu": {
       "primary_name": "RunPod Cloud GPUs",
-      "primary_url": "https://www.runpod.io/?ref=YOUR_AFFILIATE_ID",
+      "primary_url": "https://www.runpod.io/",
       "secondary_name": "Vast.ai Spot GPUs",
-      "secondary_url": "https://vast.ai/?ref_id=YOUR_AFFILIATE_ID",
+      "secondary_url": "https://vast.ai/",
       "hosted_api_name": "Fal.ai Serverless API",
-      "hosted_api_url": "https://fal.ai/?ref=YOUR_AFFILIATE_ID"
+      "hosted_api_url": "https://fal.ai/"
     },
     "amazon": {
-      "associate_tag": "YOUR_AMAZON_TAG-20",
+      "enabled": false,
+      "associate_tag": "",
       "hardware_recommendations": {
         "cpu": {
           "label": "Upgrade to an RTX 4060 / 5060 (8–16 GB) or Apple Silicon Mac",
@@ -50,10 +55,11 @@
       }
     }
   },
-  "pro_alerts": {
+  "sponsorship": {
     "enabled": true,
-    "price_display": "$15 / month",
-    "stripe_payment_link": "https://buy.stripe.com/YOUR_STRIPE_PAYMENT_LINK",
-    "free_newsletter_url": "https://YOUR_NEWSLETTER.beehiiv.com/subscribe"
+    "headline": "Sponsor a Category, Hardware Hub, or Model Index",
+    "summary": "Reach open-source AI creators and developers at the exact moment they check VRAM floors, commercial licenses, and cloud GPU options.",
+    "contact_subject": "Sponsorship Inquiry — Open Voice & Video AI Radar",
+    "free_newsletter_url": ""
   }
 }

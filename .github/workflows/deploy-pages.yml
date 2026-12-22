@@ -1,13 +1,7 @@
 name: Deploy Static SEO Site to GitHub Pages
 
 on:
-  push:
-    branches: ["main"]
-    paths:
-      - "site/**"
-  workflow_run:
-    workflows: ["Daily Open Voice & Video AI SEO Site Refresh"]
-    types: [completed]
+  # Manual-only backup deploy (Cloudflare Pages handles automatic deploys on push)
   workflow_dispatch:
 
 permissions:

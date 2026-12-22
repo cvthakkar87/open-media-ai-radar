@@ -225,11 +225,16 @@ def render_cloud_affiliate_card(model_name: str, cloud_tier: str) -> str:
     if not aff.get("enabled", True):
         return ""
     cg = aff.get("cloud_gpu") or {}
-    p_name = cg.get("primary_name", "RunPod Cloud GPUs")
-    p_url = cg.get("primary_url", "https://www.runpod.io/")
-    s_name = cg.get("secondary_name", "Vast.ai Spot GPUs")
-    s_url = cg.get("secondary_url", "https://vast.ai/")
+    p_name = (cg.get("primary_name") or "Vast.ai Spot GPUs").strip()
+    p_url = (cg.get("primary_url") or "https://vast.ai/").strip()
+    s_name = (cg.get("secondary_name") or "").strip()
+    s_url = (cg.get("secondary_url") or "").strip()
     disc = aff.get("disclosure_short", "Affiliate link: may earn a commission at no extra cost to you.")
+    secondary_btn = (
+        f'<a class="btn" href="{esc(s_url)}" target="_blank" rel="sponsored noopener">{esc(s_name)}</a>'
+        if s_name and s_url
+        else ""
+    )
     return f"""
     <div class="sponsor-slot">
       <div>
@@ -238,7 +243,7 @@ def render_cloud_affiliate_card(model_name: str, cloud_tier: str) -> str:
       </div>
       <div class="btn-row" style="margin-top:0;">
         <a class="btn btn-primary" href="{esc(p_url)}" target="_blank" rel="sponsored noopener">Launch on {esc(p_name)} &rarr;</a>
-        <a class="btn" href="{esc(s_url)}" target="_blank" rel="sponsored noopener">{esc(s_name)}</a>
+        {secondary_btn}
       </div>
     </div>
     """

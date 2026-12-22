@@ -1,0 +1,59 @@
+{
+  "site_url": "https://voicevideoradar.com",
+  "contact_email": "hello@voicevideoradar.com",
+  "ads": {
+    "provider": "adsense",
+    "adsense_publisher_id": "",
+    "adsense_slot_top": "",
+    "adsense_slot_inline": "",
+    "carbon_serve_id": "",
+    "carbon_placement": ""
+  },
+  "affiliates": {
+    "enabled": true,
+    "disclosure_short": "Affiliate disclosure: Some hardware and cloud GPU links may earn a commission at no extra cost to you.",
+    "cloud_gpu": {
+      "primary_name": "RunPod Cloud GPUs",
+      "primary_url": "https://www.runpod.io/?ref=YOUR_AFFILIATE_ID",
+      "secondary_name": "Vast.ai Spot GPUs",
+      "secondary_url": "https://vast.ai/?ref_id=YOUR_AFFILIATE_ID",
+      "hosted_api_name": "Fal.ai Serverless API",
+      "hosted_api_url": "https://fal.ai/?ref=YOUR_AFFILIATE_ID"
+    },
+    "amazon": {
+      "associate_tag": "YOUR_AMAZON_TAG-20",
+      "hardware_recommendations": {
+        "cpu": {
+          "label": "Upgrade to an RTX 4060 / 5060 (8–16 GB) or Apple Silicon Mac",
+          "query": "NVIDIA+RTX+4060+Ti+16GB+GPU"
+        },
+        "mac16": {
+          "label": "Upgrade to MacBook Pro / Mac Studio 32 GB+ Unified Memory",
+          "query": "Apple+Mac+Studio+32GB+M4"
+        },
+        "mac32": {
+          "label": "Expand Storage with Fast 2TB–4TB NVMe SSD for Model Weights",
+          "query": "2TB+USB4+NVMe+External+SSD+Mac"
+        },
+        "rtx8": {
+          "label": "Step up to a 16 GB VRAM GPU (RTX 4070 Ti Super / 5070 Ti)",
+          "query": "NVIDIA+RTX+16GB+Graphics+Card"
+        },
+        "rtx16": {
+          "label": "Step up to 24–32 GB VRAM (RTX 4090 / 5090) for Full Video AI",
+          "query": "NVIDIA+RTX+4090+24GB+Graphics+Card"
+        },
+        "rtx24": {
+          "label": "Studio USB/XLR Microphone for Voice Cloning Samples",
+          "query": "Shure+MV7+USB+XLR+Microphone"
+        }
+      }
+    }
+  },
+  "pro_alerts": {
+    "enabled": true,
+    "price_display": "$15 / month",
+    "stripe_payment_link": "https://buy.stripe.com/YOUR_STRIPE_PAYMENT_LINK",
+    "free_newsletter_url": "https://YOUR_NEWSLETTER.beehiiv.com/subscribe"
+  }
+}

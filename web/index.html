@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Voice &amp; Video AI Radar — Hardware Fit &amp; License Index</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #f1f5f9;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --primary: #0f766e;
+      --primary-foreground: #ffffff;
+      --accent: #f1f5f9;
+      --link: #0f766e;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+      --chart-1: #0f766e;
+      --chart-2: #0284c7;
+      --chart-3: #d97706;
+      --chart-4: #4f46e5;
+      --chart-5: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --card: #111827;
+        --border: #1f2937;
+        --card-border: #1f2937;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --primary: #14b8a6;
+        --primary-foreground: #042f2e;
+        --accent: #1e293b;
+        --link: #2dd4bf;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #14b8a6;
+        --chart-2: #38bdf8;
+        --chart-3: #fbbf24;
+        --chart-4: #818cf8;
+        --chart-5: #f87171;
+      }
+    }
+
+    .badge-success {
+      color: var(--success);
+      background: color-mix(in srgb, var(--success) 13%, transparent);
+      border: 1px solid color-mix(in srgb, var(--success) 32%, transparent);
+    }
+    .badge-warning {
+      color: var(--warning);
+      background: color-mix(in srgb, var(--warning) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .badge-error {
+      color: var(--error);
+      background: color-mix(in srgb, var(--error) 13%, transparent);
+      border: 1px solid color-mix(in srgb, var(--error) 34%, transparent);
+    }
+    .badge-neutral {
+      color: var(--muted-foreground);
+      background: color-mix(in srgb, var(--muted-foreground) 10%, transparent);
+      border: 1px solid var(--border);
+    }
+    .tab-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .tab-inactive {
+      background: var(--card);
+      color: var(--muted-foreground);
+      border-color: var(--border);
+    }
+    .tab-inactive:hover {
+      color: var(--foreground);
+      background: var(--accent);
+    }
+    .hw-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .hw-inactive {
+      background: var(--background);
+      color: var(--foreground);
+      border-color: var(--border);
+    }
+    .hw-inactive:hover {
+      background: var(--accent);
+    }
+    .row-hover:hover {
+      background: color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)] font-mono">
+          <span>OPEN VOICE &amp; VIDEO AI RADAR</span>
+          <span>·</span>
+          <span>Live Snapshot: Dec 22, 2026</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+          Open Voice, Audio &amp; Video AI Radar
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl">
+          Find free, commercial-safe open alternatives to ElevenLabs, Sora, Runway &amp; Deepgram—filtered by your exact laptop, Mac, or GPU and verified daily by a 4-agent automated pipeline.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="export-csv-btn" class="px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--accent)] transition-colors cursor-pointer">
+          Export CSV
+        </button>
+        <button id="open-compare-btn" class="px-3 py-1.5 text-xs font-medium rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity cursor-pointer">
+          Compare (<span id="compare-count">3</span>)
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Strip -->
+    <section id="kpi-strip" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></section>
+
+    <!-- "My Hardware" Instant Fit Selector -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xs font-semibold uppercase tracking-wide text-[var(--foreground)]">Can My Machine Run It? — Select Your Hardware</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Instantly labels every model as Smooth, Tight (quantized/offload), or Needs Cloud GPU for your device.</p>
+        </div>
+        <label class="inline-flex items-center gap-1.5 text-xs text-[var(--foreground)] cursor-pointer">
+          <input id="fits-only" type="checkbox" class="accent-[var(--primary)]" />
+          <span>Hide Cloud-Only Models</span>
+        </label>
+      </div>
+      <div id="hardware-pills" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5 text-xs"></div>
+    </section>
+
+    <!-- Primary Tabs -->
+    <nav class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist">
+      <button data-tab="radar" class="tab-btn tab-active px-3.5 py-2 text-xs font-medium rounded-md border transition-colors cursor-pointer">
+        Voice &amp; Video Radar (18)
+      </button>
+      <button data-tab="compare" class="tab-btn tab-inactive px-3.5 py-2 text-xs font-medium rounded-md border transition-colors cursor-pointer">
+        Side-by-Side Compare
+      </button>
+      <button data-tab="papers" class="tab-btn tab-inactive px-3.5 py-2 text-xs font-medium rounded-md border transition-colors cursor-pointer">
+        Daily arXiv Scout (10)
+      </button>
+      <button data-tab="agents" class="tab-btn tab-inactive px-3.5 py-2 text-xs font-medium rounded-md border transition-colors cursor-pointer">
+        4-Agent Ops &amp; QA Log
+      </button>
+    </nav>
+
+    <!-- TAB 1: VOICE & VIDEO RADAR -->
+    <main id="panel-radar" class="space-y-5">
+      <!-- Search & Filter Bar -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search models, 'ElevenLabs', 'Sora', ComfyUI, Apache-2.0..."
+            class="flex-1 min-w-[200px] px-3 py-1.5 text-xs rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+          />
+          <button id="mobile-filter-toggle" class="sm:hidden px-3 py-1.5 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+            Filters
+          </button>
+          <div id="filter-controls" class="hidden sm:flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <select id="category-filter" class="px-2.5 py-1.5 text-xs rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option value="ALL">All Categories</option>
+            </select>
+            <select id="sort-select" class="px-2.5 py-1.5 text-xs rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option value="momentum">Sort: Momentum Score</option>
+              <option value="hf">Sort: Hugging Face Downloads</option>
+              <option value="stars">Sort: GitHub Stars</option>
+              <option value="vram">Sort: Lowest VRAM First</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)] text-xs">
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-[var(--foreground)]">
+              <input id="commercial-only" type="checkbox" class="accent-[var(--primary)]" />
+              <span>Commercial-Safe (US &amp; EU)</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-[var(--foreground)]">
+              <input id="comfy-only" type="checkbox" class="accent-[var(--primary)]" />
+              <span>ComfyUI Ready</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-[var(--foreground)]">
+              <input id="cloning-only" type="checkbox" class="accent-[var(--primary)]" />
+              <span>Voice Cloning</span>
+            </label>
+          </div>
+          <div class="flex items-center gap-3 text-[var(--muted-foreground)]">
+            <span id="results-count" class="font-mono tabular-nums">Showing 18 of 18 models</span>
+            <button id="reset-filters-btn" class="text-[var(--link)] hover:underline cursor-pointer">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Models Table (Desktop) & Cards (Mobile) -->
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-lg overflow-hidden">
+        <div class="hidden md:block overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-medium">
+                <th class="py-2.5 px-3 w-8">Cmp</th>
+                <th class="py-2.5 px-3">Model &amp; Replaces</th>
+                <th class="py-2.5 px-3">Category</th>
+                <th class="py-2.5 px-3">Commercial &amp; Geo License</th>
+                <th class="py-2.5 px-3" id="hw-col-header">Hardware Fit</th>
+                <th class="py-2.5 px-3 text-right">HF Downloads (30d)</th>
+                <th class="py-2.5 px-3 text-right">GitHub ★</th>
+                <th class="py-2.5 px-3 text-right">Momentum</th>
+                <th class="py-2.5 px-3 text-right">Details</th>
+              </tr>
+            </thead>
+            <tbody id="models-table-body" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+        <div id="models-mobile-cards" class="md:hidden divide-y divide-[var(--card-border)]"></div>
+      </section>
+
+      <!-- Visual Analytics Row -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">Top Momentum Models (Voice &amp; Video)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Ranked by live GitHub stars, commit recency, and 30-day Hugging Face downloads</p>
+            </div>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">Top 8</span>
+          </div>
+          <div id="momentum-chart" class="space-y-2.5"></div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+            <div>
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">Commercial &amp; Geo License Risk</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">What blocks indie creators &amp; startups</p>
+            </div>
+            <div id="license-chart" class="space-y-2.5"></div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+            <div>
+              <h2 class="text-sm font-semibold text-[var(--foreground)]">Models by Category</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Coverage across Voice, Audio &amp; Video</p>
+            </div>
+            <div id="category-chart" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: SIDE-BY-SIDE COMPARE -->
+    <section id="panel-compare" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">Side-by-Side Open Model Comparator</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Compare commercial/geo licenses, exact Mac/RTX hardware fit, ComfyUI/cloning features, and live adoption.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button data-preset="kokoro-82m,chatterbox,fish-speech" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] cursor-pointer">ElevenLabs Alternatives</button>
+            <button data-preset="wan-2-2,ltx-video,hunyuanvideo" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] cursor-pointer">Open Sora / Runway Showdown</button>
+            <button data-preset="faster-whisper,moonshine,qwen3-asr" class="preset-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] cursor-pointer">Free Speech-to-Text</button>
+          </div>
+        </div>
+        <div id="compare-selectors" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-[var(--card-border)]"></div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs min-w-[640px]">
+          <tbody id="compare-matrix-body" class="divide-y divide-[var(--card-border)]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: DAILY ARXIV PAPER SCOUT -->
+    <section id="panel-papers" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-semibold text-[var(--foreground)]">Agent 1 Output: Daily arXiv Audio &amp; Video Paper Scout</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Live papers fetched from arXiv (cs.SD, eess.AS, cs.CV) submitted Dec 20–21, 2026.</p>
+        </div>
+        <span class="font-mono text-xs text-[var(--muted-foreground)]">Auto-scanned daily at 06:00 UTC</span>
+      </div>
+      <div id="papers-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- TAB 4: 4-AGENT OPS & QA LOG -->
+    <section id="panel-agents" class="hidden space-y-4">
+      <div id="agent-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg overflow-hidden">
+        <div class="p-4 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">Central Authority QA Gatekeeper Audit Log</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Automated verification catching non-commercial weight traps, EU/UK geo bans, revenue caps &amp; stale repos.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button data-qa="ALL" class="qa-filter-btn tab-active px-2.5 py-1 rounded border cursor-pointer">All (18)</button>
+            <button data-qa="APPROVED" class="qa-filter-btn tab-inactive px-2.5 py-1 rounded border cursor-pointer">Approved</button>
+            <button data-qa="FLAGGED_LICENSE_TRAP" class="qa-filter-btn tab-inactive px-2.5 py-1 rounded border cursor-pointer">NC License Trap</button>
+            <button data-qa="FLAGGED_GEO_OR_REV_CAP" class="qa-filter-btn tab-inactive px-2.5 py-1 rounded border cursor-pointer">Geo / Rev Cap</button>
+            <button data-qa="WARNING_STALE" class="qa-filter-btn tab-inactive px-2.5 py-1 rounded border cursor-pointer">Stale Repo</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs min-w-[640px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-medium">
+                <th class="py-2.5 px-3">Model</th>
+                <th class="py-2.5 px-3">Verdict</th>
+                <th class="py-2.5 px-3 text-center">Checks</th>
+                <th class="py-2.5 px-3">Live Verification Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="qa-table-body" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-4 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <p id="disclaimer-text" class="max-w-3xl"></p>
+      <span class="font-mono shrink-0" id="footer-run-id"></span>
+    </footer>
+  </div>
+
+  <!-- Model Detail Modal -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(0,0,0,0.55);">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-xl">
+      <div class="sticky top-0 bg-[var(--card)] border-b border-[var(--border)] px-5 py-3.5 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 id="modal-title" class="text-base font-semibold text-[var(--foreground)] truncate"></h3>
+          <p id="modal-org" class="text-xs text-[var(--muted-foreground)] truncate"></p>
+        </div>
+        <button id="modal-close" class="px-2.5 py-1 text-xs rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--accent)] cursor-pointer shrink-0">
+          Close
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 space-y-4 text-xs"></div>
+    </div>
+  </div>
+
+  <script>
+    const HW_PROFILES = [
+      { id: "all",   label: "All Hardware",             short: "Min Spec" },
+      { id: "cpu",   label: "CPU-Only Laptop",          short: "CPU Laptop" },
+      { id: "mac16", label: "MacBook (16 GB RAM)",      short: "Mac 16GB" },
+      { id: "mac32", label: "Mac Pro/Studio (32 GB+)",  short: "Mac 32GB+" },
+      { id: "rtx8",  label: "Gaming PC (8 GB VRAM)",    short: "RTX 8GB" },
+      { id: "rtx16", label: "Creator PC (16 GB VRAM)",  short: "RTX 16GB" },
+      { id: "rtx24", label: "RTX 4090 / Cloud (24 GB+)",short: "RTX 24GB+" }
+    ];
+
+    const RADAR_DATA = {
+      "meta": {
+        "run_id": "media-20261222-184359",
+        "disclaimer": "Automated index of public open-source Voice (TTS/STT/Cloning) and Video AI repositories (GitHub, Hugging Face, arXiv). Verify official repository LICENSE files before commercial distribution."
+      },
+      "stats": {
+        "total_models": 18,
+        "total_github_stars": 324536,
+        "total_hf_downloads_30d": 22910007,
+        "commercial_safe_count": 12,
+        "geo_or_rev_cap_count": 3,
+        "non_commercial_trap_count": 3,
+        "comfyui_ready_count": 15,
+        "consumer_16gb_count": 17,
+        "fresh_papers_count": 10
+      },
+      "agent_status": [
+        { "agent": "Agent 1: Media Paper Scout", "role": "Scouts fresh TTS, Voice Cloning, STT & Video Gen papers daily", "sources": "arXiv (cs.SD · eess.AS · cs.CV)", "output": "10 papers from Dec 20–21", "status": "healthy" },
+        { "agent": "Agent 2: Repo & Hardware Analyst", "role": "Polls live GitHub stars, HF 30d downloads & computes 6-device fit", "sources": "GitHub API · Hugging Face API", "output": "324.5k★ · 22.9M HF dl/30d", "status": "healthy" },
+        { "agent": "Agent 3: Central Authority QA", "role": "Flags non-commercial weight traps, EU/UK geo bans & revenue caps", "sources": "Deterministic + Evidence Gate", "output": "18/18 verified · 6 license alerts", "status": "healthy" },
+        { "agent": "Agent 4: Dashboard Synthesizer", "role": "Computes momentum rankings & rebuilds static SEO pages", "sources": "SQLite History · Static Build", "output": "Published radar_data.json", "status": "healthy" }
+      ],
+      "models": [
+        {
+          "slug": "f5-tts", "name": "F5-TTS", "organization": "SWivid / SJTU", "category": "Voice Cloning", "replaces_saas": "ElevenLabs / PlayHT",
+          "summary": "Flow-matching Diffusion Transformer (DiT) for fast, natural zero-shot voice cloning from short 5–10 second audio clips.",
+          "github_repo": "SWivid/F5-TTS", "huggingface_id": "SWivid/F5-TTS", "paper_url": "https://arxiv.org/abs/2410.06885",
+          "code_license": "MIT", "weights_license": "CC-BY-NC-4.0 (Emilia Dataset)", "commercial_status": "split_non_commercial", "geo_restrictions": "None",
+          "license_notes": "LICENSE TRAP: Code is MIT, but pretrained weights inherit CC-BY-NC-4.0 from the Emilia training corpus—blocking commercial redistribution unless retrained on permissive audio.",
+          "min_vram_gb": 8, "recommended_vram_gb": 12, "mac_ram_gb": 16, "cloud_gpu_tier": "1x RTX 3060 / L4 (~$0.20/hr)",
+          "supports_comfyui": true, "supports_streaming": false, "supports_cloning": true, "supports_synced_audio": false, "languages_count": "EN, ZH (+ fine-tunes)",
+          "hardware_fit": { "cpu": "cloud", "mac16": "tight", "mac32": "smooth", "rtx8": "tight", "rtx16": "smooth", "rtx24": "smooth" },
+          "stars": 15799, "hf_dl": 1075909, "days": 4, "momentum": 92.3, "qa_verdict": "FLAGGED_LICENSE_TRAP",
+          "qa_evidence": "GitHub HTTP 200 (15,799★) · HF 1,075,909 dl/30d · SPDX=MIT · Non-commercial weights warning attached"
+        },
+        {
+          "slug": "ltx-video", "name": "LTX-Video / LTX-2", "organization": "Lightricks", "category": "Video Generation", "replaces_saas": "Runway / Veo / Pika",
+          "summary": "Ultra-fast DiT video generation model built for real-time creators, multi-shot control, synchronized audio (LTX-2), and native ComfyUI workflows.",
+          "github_repo": "Lightricks/LTX-Video", "huggingface_id": "Lightricks/LTX-Video", "paper_url": "https://arxiv.org/abs/2501.00103",
+          "code_license": "Apache-2.0", "weights_license": "LTX Open License (Free < $10M ARR)", "commercial_status": "geo_or_revenue_cap", "geo_restrictions": "US & EU allowed; cap >= $10M ARR",
+          "license_notes": "REVENUE CAP NOTICE: Free for indie creators and startups under $10M annual revenue; larger studios/enterprises require a commercial license from Lightricks.",
+          "min_vram_gb": 12, "recommended_vram_gb": 24, "mac_ram_gb": 24, "cloud_gpu_tier": "1x RTX 4070 / 4090 (~$0.35/hr)",
+          "supports_comfyui": true, "supports_streaming": false, "supports_cloning": false, "supports_synced_audio": true, "languages_count": "English prompts",
+          "hardware_fit": { "cpu": "cloud", "mac16": "cloud", "mac32": "smooth", "rtx8": "cloud", "rtx16": "tight", "rtx24": "smooth" },
+          "stars": 11796, "hf_dl": 3715587, "days": 4, "momentum": 91.7, "qa_verdict": "FLAGGED_GEO_OR_REV_CAP",
+          "qa_evidence": "GitHub HTTP 200 (11,796★) · HF 3,715,587 dl/30d · SPDX=Apache-2.0 · Terms: US & EU allowed; cap >= $10M ARR"
+        },
+        {
+          "slug": "chatterbox", "name": "Chatterbox", "organization": "Resemble AI", "category": "Voice Cloning", "replaces_saas": "ElevenLabs Voice Clone",
+          "summary": "MIT-licensed expressive TTS and zero-shot voice cloning family with emotion exaggeration control and fast multilingual turbo variants.",
+          "github_repo": "resemble-ai/chatterbox", "huggingface_id": "ResembleAI/chatterbox", "paper_url": "https://github.com/resemble-ai/chatterbox",
+          "code_license": "MIT", "weights_license": "MIT", "commercial_status": "commercial_safe", "geo_restrictions": "None",
+          "license_notes": "MIT-licensed code and weights for unrestricted commercial production; includes built-in Perth watermarking support.",
+          "min_vram_gb": 6, "recommended_vram_gb": 8, "mac_ram_gb": 16, "cloud_gpu_tier": "1x RTX 4060 / L4 (~$0.20/hr)",
+          "supports_comfyui": true, "supports_streaming": true, "supports_cloning": true, "supports_synced_audio": false, "languages_count": "23 languages",
+          "hardware_fit": { "cpu": "cloud", "mac16": "tight", "mac32": "smooth", "rtx8": "smooth", "rtx16": "smooth", "rtx24": "smooth" },
+          "stars": 29126, "hf_dl": 4390854, "days": 47, "momentum": 89.8, "qa_verdict": "APPROVED",
+          "qa_evidence": "GitHub HTTP 200 (29,126★) · HF 4,390,854 dl/30d · SPDX=MIT"
+        },
+        {
+          "slug": "wan-2-2", "name": "Wan 2.2", "organization": "Alibaba Wan Team", "category": "Video Generation", "replaces_saas": "Sora / Runway / Kling",
+          "summary": "Flagship Mixture-of-Experts open video generation model (27B MoE / 14B active + 5B consumer tier) supporting cinema-grade T2V and I2V.",
+          "github_repo": "Wan-Video/Wan2.2", "huggingface_id": "Wan-AI/Wan2.2-T2V-A14B", "paper_url": "https://arxiv.org/abs/2503.20314",
+          "code_license": "Apache-2.0", "weights_license": "Apache-2.0", "commercial_status": "commercial_safe", "geo_restrictions": "None",
+          "license_notes": "Fully permissive Apache-2.0 code and weights with zero geographic bans or revenue ceilings—gold-standard commercial open video model.",
+          "min_vram_gb": 16, "recommended_vram_gb": 24, "mac_ram_gb": 32, "cloud_gpu_tier": "1x RTX 4090 / A100 (~$0.40/hr)",
+          "supports_comfyui": true, "supports_streaming": false, "supports_cloning": false, "supports_synced_audio": false, "languages_count": "EN, ZH prompts",
+          "hardware_fit": { "cpu": "cloud", "mac16": "cloud", "mac32": "tight", "rtx8": "cloud", "rtx16": "tight", "rtx24": "smooth" },
+          "stars": 20540, "hf_dl": 7874, "days": 9, "momentum": 86.8, "qa_verdict": "APPROVED",
+          "qa_evidence": "GitHub HTTP 200 (20,540★) · HF 7,874 dl/30d · SPDX=Apache-2.0"
+        },
+        {
+          "slug": "hunyuanvideo", "name": "HunyuanVideo", "organization": "Tencent Hunyuan", "category": "Video Generation", "replaces_saas": "Sora / Runway / Kling",
+          "summary": "13B-parameter high-motion open video foundation model with strong physics realism and consumer-GPU quantized ComfyUI support.",
+          "github_repo": "Tencent-Hunyuan/HunyuanVideo", "huggingface_id": "tencent/HunyuanVideo", "paper_url": "https://arxiv.org/abs/2412.03603",
+          "code_license": "Tencent Community License", "weights_license": "Tencent Community (Geo & MAU Caps)", "commercial_status": "geo_or_revenue_cap", "geo_restrictions": "Excludes EU, UK & South Korea; 100M MAU cap",
+          "license_notes": "GEO RESTRICTION ALERT: Community license permits commercial use under 100M MAU in the US/Asia, but explicitly excludes EU, UK, and South Korea territories.",
+          "min_vram_gb": 14, "recommended_vram_gb": 24, "mac_ram_gb": 32, "cloud_gpu_tier": "1x RTX 4090 / A100 (~$0.40/hr)",
+          "supports_comfyui": true, "supports_streaming": false, "supports_cloning": false, "supports_synced_audio": false, "languages_count": "EN, ZH prompts",
+          "hardware_fit": { "cpu": "cloud", "mac16": "cloud", "mac32": "tight", "rtx8": "cloud", "rtx16": "tight", "rtx24": "smooth" },
+          "stars": 12962, "hf_dl": 10809, "days": 38, "momentum": 80.3, "qa_verdict": "FLAGGED_GEO_OR_REV_CAP",
+          "qa_evidence": "GitHub HTTP 200 (12,962★) · HF 10,809 dl/30d · Terms: Excludes EU, UK & South Korea"
+        },
+        {
+          "slug": "fish-speech", "name": "Fish Speech / S2", "organization": "Fish Audio", "category": "Voice Cloning", "replaces_saas": "ElevenLabs Pro",
+          "summary": "Top-ranked multilingual zero-shot TTS and voice cloning engine supporting 80+ languages with ultra-natural intonation.",
+          "github_repo": "fishaudio/fish-speech", "huggingface_id": null, "paper_url": "https://arxiv.org/abs/2411.01156",
+          "code_license": "Apache-2.0", "weights_license": "CC-BY-NC-SA-4.0 (Non-Commercial)", "commercial_status": "split_non_commercial", "geo_restrictions": "None",
+          "license_notes": "LICENSE TRAP: Inference code is Apache-2.0, but open model weights are CC-BY-NC-SA-4.0 (non-commercial). Commercial apps must use Fish Audio's paid API or separate license.",
+          "min_vram_gb": 8, "recommended_vram_gb": 16, "mac_ram_gb": 16, "cloud_gpu_tier": "1x RTX 4070 / L4 (~$0.25/hr)",
+          "supports_comfyui": true, "supports_streaming": true, "supports_cloning": true, "supports_synced_audio": false, "languages_count": "80+ languages",
+          "hardware_fit": { "cpu": "cloud", "mac16": "tight", "mac32": "smooth", "rtx8": "tight", "rtx16": "smooth", "rtx24": "smooth" },
+          "stars": 34282, "hf_dl": 0, "days": 14, "momentum": 77.2, "qa_verdict": "FLAGGED_LICENSE_TRAP",
+          "qa_evidence": "GitHub HTTP 200 (34,282★) · Non-commercial weights warning attached"
+        },
+        {
+          "slug": "kokoro-82m", "name": "Kokoro-82M", "organization": "Hexgrad (Open Community)", "category": "Text-to-Speech", "replaces_saas": "ElevenLabs / OpenAI TTS",
+          "summary": "Ultra-fast 82M-parameter open TTS model delivering natural, studio-grade speech locally on CPU or low-end GPUs with Apache-2.0 weights.",
+          "github_repo": "hexgrad/kokoro", "huggingface_id": "hexgrad/Kokoro-82M", "paper_url": "https://huggingface.co/hexgrad/Kokoro-82M",
+          "code_license": "Apache-2.0", "weights_license": "Apache-2.0", "commercial_status": "commercial_safe", "geo_restrictions": "None",
+          "license_notes": "Fully permissive Apache-2.0 for both code and weights. Safe for commercial SaaS, YouTube, podcasts, and mobile apps.",
+          "min_vram_gb": 0, "recommended_vram_gb": 4, "mac_ram_gb": 8, "cloud_gpu_tier": "CPU-ready ($0 local)",
+          "supports_comfyui": true, "supports_streaming": true, "supports_cloning": false, "supports_synced_audio": false, "languages_count": "8+ languages (EN-first)",
+          "hardware_fit": { "cpu": "tight", "mac16": "smooth", "mac32": "smooth", "rtx8": "smooth", "rtx16": "smooth", "rtx24": "smooth" },
+          "stars": 10968, "hf_dl": 13694510, "days": 502, "momentum": 76.0, "qa_verdict": "WARNING_STALE",
+          "qa_evidence": "GitHub HTTP 200 (10,968★) · HF 13,694,510 dl/30d · SPDX=Apache-2.0 · Stable/inactive code repo (502d)"
+        },
+        {
+          "slug": "cosyvoice", "name": "CosyVoice 3", "organization": "Alibaba FunAudioLLM", "category": "Voice Cloning", "replaces_saas": "ElevenLabs Multilingual",
+          "summary": "High-fidelity multilingual & cross-lingual zero-shot voice cloning TTS supporting bi-streaming and fine-grained prosody/emotion control.",
+          "github_repo": "FunAudioLLM/CosyVoice", "huggingface_id": null, "paper_url": "https://arxiv.org/abs/2407.05407",
+          "code_license": "Apache-2.0", "weights_license": "Apache-2.0", "commercial_status": "commercial_safe", "geo_restrictions": "None",
+          "license_notes": "Apache-2.0 across inference code and core model checkpoints; strong Chinese, English, Japanese, and Korean voice synthesis.",
+          "min_vram_gb": 4, "recommended_vram_gb": 8, "mac_ram_gb": 16, "cloud_gpu_tier": "1x T4 / L4 (~$0.20/hr)",
+          "supports_comfyui": true, "supports_streaming": true, "supports_cloning": true, "supports_synced_audio": false, "languages_count": "9+ languages + dialects",
+          "hardware_fit": { "cpu": "cloud", "mac16": "tight", "mac32": "smooth", "rtx8": "smooth", "rtx16": "smooth", "rtx24": "smooth" },
+          "stars": 24861, "hf_dl": 0, "days": 11, "momentum": 76.0, "qa_verdict": "APPROVED",
+          "qa_evidence": "GitHub HTTP 200 (24,861★) · SPDX=Apache-2.0"
+        },
+        {
+          "slug": "faster-whisper", "name": "Faster-Whisper", "organization": "SYSTRAN / OpenAI Whisper", "category": "Speech-to-Text", "replaces_saas": "Deepgram / AssemblyAI",
+          "summary": "CTranslate2 reimplementation of Whisper achieving up to 4x faster transcription with half the memory footprint on CPU or GPU.",
+          "github_repo": "SYSTRAN/faster-whisper", "huggingface_id": null, "paper_url": "https://arxiv.org/abs/2212.04356",
+          "code_license": "MIT", "weights_license": "MIT", "commercial_status": "commercial_safe", "geo_restrictions": "None",
+          "license_notes": "MIT-licensed code and Whisper weights; production workhorse for podcasts, subtitles, and voice assistants.",
+          "min_vram_gb": 0, "recommended_vram_gb": 6, "mac_ram_gb": 8, "cloud_gpu_tier": "CPU-ready ($0 local)",
+          "supports_comfyui": true, "supports_streaming": true, "supports_cloning": false, "supports_synced_audio": false, "languages_count": "99 languages",
+          "hardware_fit": { "cpu": "tight", "mac16": "smooth", "mac32": "smooth", "rtx8": "smooth", "rtx16": "smooth", "rtx24": "smooth" },
+          "stars": 27709, "hf_dl": 0, "days": 18, "momentum": 72.2, "qa_verdict": "APPROVED",
+          "qa_evidence": "GitHub HTTP 200 (27,709★) · SPDX=MIT"
+        },
+        {
+          "slug": "moonshine", "name": "Moonshine", "organization": "Useful Sensors", "category": "Speech-to-Text", "replaces_saas": "Deepgram Edge",
+          "summary": "Ultra-lightweight on-device speech recognition models (27M–62M params) engineered for live voice agents on laptops, phones, and Raspberry Pi.",
+          "github_repo": "usefulsensors/moonshine", "huggingface_id": null, "paper_url": "https://arxiv.org/abs/2410.15608",
+          "code_license": "MIT", "weights_license": "MIT (EN) / Community (Non-EN)", "commercial_status": "commercial_safe", "geo_restrictions": "None (verify non-EN terms)",
+          "license_notes": "English weights and runtime are MIT-licensed for commercial edge apps; check community terms on select multilingual weights.",
+          "min_vram_gb": 0, "recommended_vram_gb": 0, "mac_ram_gb": 8, "cloud_gpu_tier": "CPU / Phone / Pi ($0 local)",
+          "supports_comfyui": false, "supports_streaming": true, "supports_cloning": false, "supports_synced_audio": false, "languages_count": "EN + multilingual pack",
+          "hardware_fit": { "cpu": "smooth", "mac16": "smooth", "mac32": "smooth", "rtx8": "smooth", "rtx16": "smooth", "rtx24": "smooth" },
+          "stars": 11764, "hf_dl": 0, "days": 11, "momentum": 70.2, "qa_verdict": "APPROVED",
+          "qa_evidence": "GitHub HTTP 200 (11,764★) · SPDX=MIT"
+        },
+        {
+          "slug": "dia", "name": "Dia 1.6B", "organization": "Nari Labs", "category": "Text-to-Speech", "replaces_saas": "NotebookLM Audio / ElevenLabs",
+          "summary": "1.6B-parameter open dialogue-generation TTS producing realistic two-speaker conversations with laughter, coughs, and nonverbal cues.",
+          "github_repo": "nari-labs/dia", "huggingface_id": "nari-labs/Dia-1.6B", "paper_url": "https://github.com/nari-labs/dia",
+          "code_license": "Apache-2.0", "weights_license": "Apache-2.0", "commercial_status": "commercial_safe", "geo_restrictions": "None",
+          "license_notes": "Apache-2.0 code and weights; ideal for automated podcasts, audiobooks, and multi-speaker YouTube narration.",
+          "min_vram_gb": 10, "recommended_vram_gb": 16, "mac_ram_gb": 16, "cloud_gpu_tier": "1x RTX 4070 / L4 (~$0.25/hr)",
+          "supports_comfyui": true, "supports_streaming": false, "supports_cloning": true, "supports_synced_audio": false, "languages_count": "English",
+          "hardware_fit": { "cpu": "cloud", "mac16": "tight", "mac32": "smooth", "rtx8": "cloud", "rtx16": "smooth", "rtx24": "smooth" },
+          "stars": 19449, "hf_dl": 3761, "days": 397, "momentum": 68.1, "qa_verdict": "WARNING_STALE",
+          "qa_evidence": "GitHub HTTP 200 (19,449★) · HF 3,761 dl/30d · SPDX=Apache-2.0 · Inactive (397d)"
+        },
+        {
+          "slug": "moshi", "name": "Moshi", "organization": "Kyutai Labs", "category": "Speech-to-Speech", "replaces_saas": "OpenAI Realtime Voice",
+          "summary": "Full-duplex real-time speech-to-speech dialogue foundation model (~200ms latency) capable of simultaneous listening and speaking.",
+          "github_repo": "kyutai-labs/moshi", "huggingface_id": null, "paper_url": "https://arxiv.org/abs/2410.00037",
+          "code_license": "Apache-2.0 / MIT", "weights_license": "CC-BY-4.0", "commercial_status": "commercial_safe", "geo_restrictions": "None",
+          "license_notes": "Permissive Apache-2.0 code and CC-BY-4.0 model weights allow commercial voice agent deployments with attribution.",
+          "min_vram_gb": 16, "recommended_vram_gb": 24, "mac_ram_gb": 24, "cloud_gpu_tier": "1x L4 / RTX 4090 (~$0.35/hr)",
+          "supports_comfyui": false, "supports_streaming": true, "supports_cloning": false, "supports_synced_audio": false, "languages_count": "English",
+          "hardware_fit": { "cpu": "cloud", "mac16": "cloud", "mac32": "smooth", "rtx8": "cloud", "rtx16": "tight", "rtx24": "smooth" },
+          "stars": 11738, "hf_dl": 0, "days": 42, "momentum": 66.9, "qa_verdict": "APPROVED",
+          "qa_evidence": "GitHub HTTP 200 (11,738★) · SPDX=Apache-2.0"
+        },
+        {
+          "slug": "qwen3-asr", "name": "Qwen3-ASR", "organization": "Alibaba Qwen Team", "category": "Speech-to-Text", "replaces_saas": "Deepgram Nova / Whisper API",
+          "summary": "Next-generation multilingual speech recognition & forced-alignment model family with strong noisy-audio and code-switching accuracy.",
+          "github_repo": "QwenLM/Qwen3-ASR", "huggingface_id": null, "paper_url": "https://github.com/QwenLM/Qwen3-ASR",
+          "code_license": "Apache-2.0", "weights_license": "Apache-2.0", "commercial_status": "commercial_safe", "geo_restrictions": "None",
+          "license_notes": "Apache-2.0 code and weights; unrestricted commercial use.",
+          "min_vram_gb": 4, "recommended_vram_gb": 8, "mac_ram_gb": 16, "cloud_gpu_tier": "1x T4 / RTX 4060 (~$0.20/hr)",
+          "supports_comfyui": false, "supports_streaming": true, "supports_cloning": false, "supports_synced_audio": false, "languages_count": "30+ languages",
+          "hardware_fit": { "cpu": "cloud", "mac16": "tight", "mac32": "smooth", "rtx8": "smooth", "rtx16": "smooth", "rtx24": "smooth" },
+          "stars": 4063, "hf_dl": 0, "days": 6, "momentum": 64.7, "qa_verdict": "APPROVED",
+          "qa_evidence": "GitHub HTTP 200 (4,063★) · SPDX=Apache-2.0"
+        },
+        {
+          "slug": "skyreels-v2", "name": "SkyReels-V2", "organization": "Skywork AI", "category": "Video Generation", "replaces_saas": "Runway / Sora Film Clips",
+          "summary": "Diffusion-forcing open video model engineered for infinite-length, cinematic multi-shot storytelling with camera and character consistency.",
+          "github_repo": "SkyworkAI/SkyReels-V2", "huggingface_id": null, "paper_url": "https://arxiv.org/abs/2504.13074",
+          "code_license": "Skywork Open (Apache-based)", "weights_license": "Skywork Open (Commercial OK)", "commercial_status": "commercial_safe", "geo_restrictions": "None",
+          "license_notes": "Permits commercial film, ad, and content production with attribution; verify custom acceptable-use terms.",
+          "min_vram_gb": 24, "recommended_vram_gb": 48, "mac_ram_gb": 48, "cloud_gpu_tier": "1x RTX 4090 / A6000 (~$0.45/hr)",
+          "supports_comfyui": true, "supports_streaming": false, "supports_cloning": false, "supports_synced_audio": false, "languages_count": "EN, ZH prompts",
+          "hardware_fit": { "cpu": "cloud", "mac16": "cloud", "mac32": "cloud", "rtx8": "cloud", "rtx16": "cloud", "rtx24": "tight" },
+          "stars": 7889, "hf_dl": 0, "days": 29, "momentum": 64.6, "qa_verdict": "APPROVED",
+          "qa_evidence": "GitHub HTTP 200 (7,889★) · Active push 29d ago"
+        },
+        {
+          "slug": "cogvideox", "name": "CogVideoX 1.5", "organization": "Zhipu AI (THUDM)", "category": "Video Generation", "replaces_saas": "Runway / Luma Dream Machine",
+          "summary": "Open 5B text-to-video and image-to-video diffusion transformer with 10-second clips, variable aspect ratios, and LoRA fine-tuning.",
+          "github_repo": "zai-org/CogVideo", "huggingface_id": null, "paper_url": "https://arxiv.org/abs/2408.06072",
+          "code_license": "Apache-2.0", "weights_license": "CogVideoX License (5B Registration)", "commercial_status": "geo_or_revenue_cap", "geo_restrictions": "Commercial registration required for 5B",
+          "license_notes": "SPLIT TERMS: 2B weights are Apache-2.0, while 5B flagship weights use the CogVideoX custom license requiring commercial registration for business deployments.",
+          "min_vram_gb": 16, "recommended_vram_gb": 24, "mac_ram_gb": 32, "cloud_gpu_tier": "1x L4 / RTX 4090 (~$0.35/hr)",
+          "supports_comfyui": true, "supports_streaming": false, "supports_cloning": false, "supports_synced_audio": false, "languages_count": "EN, ZH prompts",
+          "hardware_fit": { "cpu": "cloud", "mac16": "cloud", "mac32": "tight", "rtx8": "cloud", "rtx16": "tight", "rtx24": "smooth" },
+          "stars": 13421, "hf_dl": 0, "days": 52, "momentum": 64.2, "qa_verdict": "FLAGGED_GEO_OR_REV_CAP",
+          "qa_evidence": "GitHub HTTP 200 (13,421★) · SPDX=Apache-2.0 · Terms: Commercial registration for 5B"
+        },
+        {
+          "slug": "orpheus-tts", "name": "Orpheus TTS", "organization": "Canopy Labs", "category": "Text-to-Speech", "replaces_saas": "ElevenLabs / Hume Voice",
+          "summary": "3B Llama-based expressive speech model supporting emotion tags (<laugh>, <sigh>, <gasp>) and ~200ms streaming latency.",
+          "github_repo": "canopyai/Orpheus-TTS", "huggingface_id": "canopylabs/orpheus-3b-0.1-ft", "paper_url": "https://github.com/canopyai/Orpheus-TTS",
+          "code_license": "Apache-2.0", "weights_license": "Apache-2.0", "commercial_status": "commercial_safe", "geo_restrictions": "None",
+          "license_notes": "Apache-2.0 code and weights; integrates cleanly with vLLM and GGUF quantizations for fast local serving.",
+          "min_vram_gb": 8, "recommended_vram_gb": 12, "mac_ram_gb": 16, "cloud_gpu_tier": "1x RTX 4060 / L4 (~$0.20/hr)",
+          "supports_comfyui": true, "supports_streaming": true, "supports_cloning": true, "supports_synced_audio": false, "languages_count": "EN (+ multilingual)",
+          "hardware_fit": { "cpu": "cloud", "mac16": "tight", "mac32": "smooth", "rtx8": "tight", "rtx16": "smooth", "rtx24": "smooth" },
+          "stars": 6441, "hf_dl": 10703, "days": 381, "momentum": 62.7, "qa_verdict": "WARNING_STALE",
+          "qa_evidence": "GitHub HTTP 200 (6,441★) · HF 10,703 dl/30d · SPDX=Apache-2.0 · Inactive (381d)"
+        },
+        {
+          "slug": "coqui-xtts", "name": "Coqui XTTS-v2", "organization": "Coqui AI (Unmaintained)", "category": "Voice Cloning", "replaces_saas": "ElevenLabs Legacy",
+          "summary": "Widely adopted open voice cloning model across 17 languages; original company shut down, maintained via community forks.",
+          "github_repo": "coqui-ai/TTS", "huggingface_id": null, "paper_url": "https://arxiv.org/abs/2406.04904",
+          "code_license": "MPL-2.0", "weights_license": "CPML (Non-Commercial Only)", "commercial_status": "archived_non_commercial", "geo_restrictions": "None",
+          "license_notes": "LEGACY LICENSE TRAP: Original repo is unmaintained and XTTS-v2 weights require a paid commercial license (CPML) that can no longer be purchased. Prefer Kokoro, Chatterbox, or Qwen3-TTS.",
+          "min_vram_gb": 6, "recommended_vram_gb": 8, "mac_ram_gb": 16, "cloud_gpu_tier": "1x RTX 3060 (~$0.15/hr)",
+          "supports_comfyui": true, "supports_streaming": true, "supports_cloning": true, "supports_synced_audio": false, "languages_count": "17 languages",
+          "hardware_fit": { "cpu": "cloud", "mac16": "tight", "mac32": "smooth", "rtx8": "smooth", "rtx16": "smooth", "rtx24": "smooth" },
+          "stars": 46355, "hf_dl": 0, "days": 480, "momentum": 61.0, "qa_verdict": "FLAGGED_LICENSE_TRAP",
+          "qa_evidence": "GitHub HTTP 200 (46,355★) · SPDX=MPL-2.0 · Non-commercial weights warning attached"
+        },
+        {
+          "slug": "qwen3-tts", "name": "Qwen3-TTS", "organization": "Alibaba Qwen Team", "category": "Voice Cloning", "replaces_saas": "ElevenLabs / Cartesia",
+          "summary": "Streaming neural TTS & 3-second zero-shot voice cloning model family (0.6B / 1.7B) with voice design prompts and low-latency bi-streaming.",
+          "github_repo": "QwenLM/Qwen3-TTS", "huggingface_id": null, "paper_url": "https://github.com/QwenLM/Qwen3-TTS",
+          "code_license": "Apache-2.0", "weights_license": "Apache-2.0", "commercial_status": "commercial_safe", "geo_restrictions": "None",
+          "license_notes": "Permissive Apache-2.0 license for code and model weights with no geographic or revenue caps.",
+          "min_vram_gb": 4, "recommended_vram_gb": 8, "mac_ram_gb": 16, "cloud_gpu_tier": "1x T4 / RTX 4060 (~$0.20/hr)",
+          "supports_comfyui": true, "supports_streaming": true, "supports_cloning": true, "supports_synced_audio": false, "languages_count": "10+ languages",
+          "hardware_fit": { "cpu": "cloud", "mac16": "tight", "mac32": "smooth", "rtx8": "smooth", "rtx16": "smooth", "rtx24": "smooth" },
+          "stars": 15373, "hf_dl": 0, "days": 280, "momentum": 60.2, "qa_verdict": "APPROVED",
+          "qa_evidence": "GitHub HTTP 200 (15,373★) · SPDX=Apache-2.0"
+        }
+      ],
+      "papers": [
+        { "title": "DragAV: Motion-Controllable Joint Audio-Video Generation", "authors": "Guangzhao Li, Jiaming Wang, Huayu Zheng et al.", "published_date": "2026-12-21", "paper_url": "https://arxiv.org/abs/2612.34078v1", "detected_category": "Video Generation", "abstract_snippet": "We present DragAV, a motion-control framework for joint audio-video generation aligning sound synthesis directly with visual motion trajectories..." },
+        { "title": "States Before Pixels: Large-scale Text-to-Video Generation in Representation Space", "authors": "Tianxing Wu, Yuanzheng Ci, Kaixin Ding et al.", "published_date": "2026-12-21", "paper_url": "https://arxiv.org/abs/2612.35523v1", "detected_category": "Video Generation", "abstract_snippet": "Video representations learned by vision foundation models encode scene semantics and dynamics as spatiotemporal world states beyond pixel appearance..." },
+        { "title": "CineDirector: Grounding Narrative Progression in Observation for Multi-Shot Video Generation", "authors": "Anqi Li, Junhao Du, Xinyuan Chen et al.", "published_date": "2026-12-20", "paper_url": "https://arxiv.org/abs/2612.33548v1", "detected_category": "Video Generation", "abstract_snippet": "Multi-shot video generation increasingly aims to tell a story across shots like a film scene while maintaining consistent characters and environments..." },
+        { "title": "View4D: Synchronized Multi-View Video Generation in the Open World", "authors": "Yunzhi Yan, Zhen Xu, Haotong Lin et al.", "published_date": "2026-12-21", "paper_url": "https://arxiv.org/abs/2612.35197v1", "detected_category": "Video Generation", "abstract_snippet": "Synthesizes synchronized multi-view videos with moving cameras from a single input video, moving video models toward 4D world simulation..." },
+        { "title": "DemoChain: Decoupled Motion-Chain for Multi-Action Video Generation", "authors": "Xuehan Hou, Hongyu Zhang, Ailing Zhang et al.", "published_date": "2026-12-21", "paper_url": "https://arxiv.org/abs/2612.34196v1", "detected_category": "Video Generation", "abstract_snippet": "Produces coherent sequences of multiple sequential human actions from reference images and text prompts without identity drift..." },
+        { "title": "Motion Planning Before Pixel Synthesis in Image-to-Video Generation", "authors": "Qingran Cai, Huaiyu Wu, Shaobo Cui", "published_date": "2026-12-21", "paper_url": "https://arxiv.org/abs/2612.34189v1", "detected_category": "Video Generation", "abstract_snippet": "Addresses physical collision artifacts in video diffusion models by separating physics-aware motion planning from pixel rendering..." },
+        { "title": "PixWorld4D: Unified Video Generation and 4D Reconstruction through Gaussian Transport", "authors": "Minchao Jiang, Yuechuan Pu, Hao Li et al.", "published_date": "2026-12-21", "paper_url": "https://arxiv.org/abs/2612.34562v1", "detected_category": "Video Generation", "abstract_snippet": "Unifies video generation temporal priors with 4D Gaussian splatting reconstruction for explicit geometry and cross-view consistency..." },
+        { "title": "MultiLive: On-Policy Distillation of Video and Multi-View Priors for Multi-View Video Generation", "authors": "Yifan Niu, Yang-Tian Sun, Haoran Feng et al.", "published_date": "2026-12-21", "paper_url": "https://arxiv.org/abs/2612.33958v1", "detected_category": "Video Generation", "abstract_snippet": "Uses on-policy distillation to combine monocular video priors with multi-view consistency for fast interactive multi-view synthesis..." },
+        { "title": "Agentic MLLM-Centric Video Generation Operating System (Agentic Video OS)", "authors": "Qianli Chen", "published_date": "2026-12-21", "paper_url": "https://arxiv.org/abs/2612.33823v1", "detected_category": "Video Generation", "abstract_snippet": "Replaces flat prompt expansion in T2V pipelines with unified multimodal cognitive orchestration and decoupled projection rendering..." },
+        { "title": "Distilling World Understanding from Video Generators for Robot Control", "authors": "Zhijing Cheng, Xuancheng Zhang, Jizhe Wang et al.", "published_date": "2026-12-21", "paper_url": "https://arxiv.org/abs/2612.34092v1", "detected_category": "Video Generation", "abstract_snippet": "Extracts implicit physical world models from open video generators to guide downstream embodied planning and control..." }
+      ]
+    };
+
+    const state = {
+      tab: "radar",
+      hardware: "all",
+      fitsOnly: false,
+      search: "",
+      category: "ALL",
+      sort: "momentum",
+      commercialOnly: false,
+      comfyOnly: false,
+      cloningOnly: false,
+      compareSlugs: ["kokoro-82m", "chatterbox", "fish-speech"],
+      qaFilter: "ALL"
+    };
+
+    function fmtNum(n) {
+      if (!n) return "—";
+      if (n >= 1e6) return (n / 1e6).toFixed(1) + "M";
+      if (n >= 1e3) return (n / 1e3).toFixed(1) + "k";
+      return String(n);
+    }
+
+    function licenseMeta(status) {
+      if (status === "commercial_safe") return { label: "Commercial-Safe", cls: "badge-success" };
+      if (status === "geo_or_revenue_cap") return { label: "Geo / Revenue Cap", cls: "badge-warning" };
+      if (status === "split_non_commercial") return { label: "Split: NC Weights", cls: "badge-error" };
+      return { label: "Legacy NC Trap", cls: "badge-error" };
+    }
+
+    function fitBadge(fit) {
+      if (fit === "smooth") return { label: "Fits Smoothly", cls: "badge-success" };
+      if (fit === "tight") return { label: "Tight (Quant/Offload)", cls: "badge-warning" };
+      return { label: "Needs Cloud GPU", cls: "badge-neutral" };
+    }
+
+    function qaMeta(v) {
+      if (v === "APPROVED") return { label: "APPROVED", cls: "badge-success" };
+      if (v === "FLAGGED_LICENSE_TRAP") return { label: "NC LICENSE TRAP", cls: "badge-error" };
+      if (v === "FLAGGED_GEO_OR_REV_CAP") return { label: "GEO / REV CAP", cls: "badge-warning" };
+      return { label: "STALE REPO", cls: "badge-warning" };
+    }
+
+    function renderHardwarePills() {
+      document.getElementById("hardware-pills").innerHTML = HW_PROFILES.map(p => {
+        const active = state.hardware === p.id;
+        return `<button data-hw="${p.id}" class="hw-btn ${active ? "hw-active" : "hw-inactive"} px-3 py-1.5 rounded-md border font-medium transition-colors cursor-pointer">${p.label}</button>`;
+      }).join("");
+      document.querySelectorAll(".hw-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.hardware = btn.dataset.hw;
+          renderHardwarePills();
+          renderModels();
+        });
+      });
+      const prof = HW_PROFILES.find(x => x.id === state.hardware);
+      document.getElementById("hw-col-header").textContent = state.hardware === "all" ? "VRAM / Hardware" : `Fit: ${prof.short}`;
+    }
+
+    function renderKPIs() {
+      const s = RADAR_DATA.stats;
+      const cards = [
+        { label: "30-Day HF Downloads", value: fmtNum(s.total_hf_downloads_30d), sub: "Live Hugging Face weight pulls" },
+        { label: "Total GitHub Stars", value: s.total_github_stars.toLocaleString(), sub: `Across ${s.total_models} flagship Voice & Video repos` },
+        { label: "Commercial-Safe (US & EU)", value: `${s.commercial_safe_count} / ${s.total_models}`, sub: `${s.non_commercial_trap_count} NC traps · ${s.geo_or_rev_cap_count} geo/rev caps` },
+        { label: "Runs on ≤16 GB Consumer GPU", value: `${s.consumer_16gb_count} / ${s.total_models}`, sub: `${s.comfyui_ready_count} ready for ComfyUI workflows` }
+      ];
+      document.getElementById("kpi-strip").innerHTML = cards.map(c => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">${c.label}</div>
+          <div class="text-xl font-semibold font-mono tabular-nums text-[var(--foreground)]">${c.value}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${c.sub}</div>
+        </div>
+      `).join("");
+    }
+
+    function getFilteredModels() {
+      const q = state.search.trim().toLowerCase();
+      let list = RADAR_DATA.models.filter(m => {
+        if (state.category !== "ALL" && m.category !== state.category) return false;
+        if (state.commercialOnly && m.commercial_status !== "commercial_safe") return false;
+        if (state.comfyOnly && !m.supports_comfyui) return false;
+        if (state.cloningOnly && !m.supports_cloning) return false;
+        if (state.fitsOnly && state.hardware !== "all" && m.hardware_fit[state.hardware] === "cloud") return false;
+        if (q) {
+          const blob = `${m.name} ${m.organization} ${m.category} ${m.replaces_saas} ${m.code_license} ${m.weights_license} ${m.summary}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+      list.sort((a, b) => {
+        if (state.sort === "hf") return b.hf_dl - a.hf_dl || b.stars - a.stars;
+        if (state.sort === "stars") return b.stars - a.stars;
+        if (state.sort === "vram") return a.min_vram_gb - b.min_vram_gb || b.momentum - a.momentum;
+        return b.momentum - a.momentum;
+      });
+      return list;
+    }
+
+    function renderModels() {
+      const list = getFilteredModels();
+      document.getElementById("results-count").textContent = `Showing ${list.length} of ${RADAR_DATA.models.length} models`;
+      document.getElementById("compare-count").textContent = state.compareSlugs.length;
+
+      const tbody = document.getElementById("models-table-body");
+      const mobile = document.getElementById("models-mobile-cards");
+
+      if (!list.length) {
+        const empty = `<div class="p-8 text-center text-xs text-[var(--muted-foreground)]">No models match these filters. Try switching to a higher VRAM tier or unchecking "Hide Cloud-Only Models".</div>`;
+        tbody.innerHTML = `<tr><td colspan="9">${empty}</td></tr>`;
+        mobile.innerHTML = empty;
+        return;
+      }
+
+      tbody.innerHTML = list.map(m => {
+        const lm = licenseMeta(m.commercial_status);
+        const checked = state.compareSlugs.includes(m.slug) ? "checked" : "";
+        let hwCell = `<div class="font-mono text-[var(--foreground)]">${m.min_vram_gb === 0 ? "CPU / 0 GB" : m.min_vram_gb + " GB min"}</div><div class="text-[var(--muted-foreground)]">Mac ${m.mac_ram_gb}GB+</div>`;
+        if (state.hardware !== "all") {
+          const fb = fitBadge(m.hardware_fit[state.hardware]);
+          hwCell = `<span class="inline-block px-2 py-0.5 rounded font-medium ${fb.cls}">${fb.label}</span><div class="text-[var(--muted-foreground)] mt-1 font-mono">${m.min_vram_gb === 0 ? "CPU OK" : m.min_vram_gb + "GB min"}</div>`;
+        }
+        const featureTags = [
+          m.supports_comfyui ? "ComfyUI" : null,
+          m.supports_cloning ? "Cloning" : null,
+          m.supports_streaming ? "Streaming" : null,
+          m.supports_synced_audio ? "Audio-Sync" : null
+        ].filter(Boolean).slice(0, 2).join(" · ");
+
+        return `
+          <tr class="row-hover transition-colors">
+            <td class="py-3 px-3">
+              <input type="checkbox" data-cmp="${m.slug}" ${checked} class="cmp-checkbox accent-[var(--primary)] cursor-pointer" />
+            </td>
+            <td class="py-3 px-3">
+              <button data-detail="${m.slug}" class="detail-trigger text-left cursor-pointer group">
+                <div class="font-semibold text-[var(--foreground)] group-hover:text-[var(--link)]">${m.name}</div>
+                <div class="text-[var(--muted-foreground)]">Replaces: ${m.replaces_saas}</div>
+              </button>
+            </td>
+            <td class="py-3 px-3">
+              <div class="font-medium text-[var(--foreground)]">${m.category}</div>
+              <div class="text-[var(--muted-foreground)]">${featureTags || m.languages_count}</div>
+            </td>
+            <td class="py-3 px-3">
+              <span class="inline-block px-2 py-0.5 rounded font-medium ${lm.cls}">${lm.label}</span>
+              <div class="text-[var(--muted-foreground)] mt-1">${m.weights_license.slice(0, 32)}${m.weights_license.length > 32 ? "…" : ""}</div>
+            </td>
+            <td class="py-3 px-3">${hwCell}</td>
+            <td class="py-3 px-3 text-right font-mono tabular-nums text-[var(--foreground)]">${fmtNum(m.hf_dl)}</td>
+            <td class="py-3 px-3 text-right font-mono tabular-nums text-[var(--foreground)]">${m.stars.toLocaleString()}</td>
+            <td class="py-3 px-3 text-right">
+              <div class="inline-flex items-center gap-2 justify-end">
+                <div class="w-12 h-1.5 rounded-full overflow-hidden bg-[var(--border)]">
+                  <div class="h-full rounded-full" style="width:${m.momentum}%; background:var(--chart-1);"></div>
+                </div>
+                <span class="font-mono tabular-nums font-medium text-[var(--foreground)] w-8">${m.momentum}</span>
+              </div>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <button data-detail="${m.slug}" class="detail-trigger px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] text-[var(--foreground)] cursor-pointer">
+                Inspect
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      mobile.innerHTML = list.map(m => {
+        const lm = licenseMeta(m.commercial_status);
+        const checked = state.compareSlugs.includes(m.slug) ? "checked" : "";
+        const hwPill = state.hardware !== "all"
+          ? (() => { const fb = fitBadge(m.hardware_fit[state.hardware]); return `<span class="px-2 py-0.5 rounded font-medium ${fb.cls}">${fb.label}</span>`; })()
+          : `<span class="px-2 py-0.5 rounded font-mono badge-neutral">${m.min_vram_gb === 0 ? "CPU OK" : m.min_vram_gb + "GB VRAM"}</span>`;
+        return `
+          <div class="p-3.5 space-y-2.5 text-xs">
+            <div class="flex items-start justify-between gap-2">
+              <button data-detail="${m.slug}" class="detail-trigger text-left min-w-0">
+                <div class="font-semibold text-sm text-[var(--foreground)]">${m.name}</div>
+                <div class="text-[var(--muted-foreground)] truncate">${m.category} · Replaces ${m.replaces_saas}</div>
+              </button>
+              <label class="inline-flex items-center gap-1 text-[var(--muted-foreground)] shrink-0">
+                <input type="checkbox" data-cmp="${m.slug}" ${checked} class="cmp-checkbox accent-[var(--primary)]" />
+                <span>Cmp</span>
+              </label>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded font-medium ${lm.cls}">${lm.label}</span>
+              ${hwPill}
+              <span class="px-2 py-0.5 rounded font-mono badge-neutral">${m.stars.toLocaleString()} ★</span>
+              ${m.hf_dl ? `<span class="px-2 py-0.5 rounded font-mono badge-neutral">${fmtNum(m.hf_dl)} dl/30d</span>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".cmp-checkbox").forEach(cb => {
+        cb.addEventListener("change", e => {
+          const slug = e.target.dataset.cmp;
+          if (e.target.checked) {
+            if (state.compareSlugs.length >= 3) state.compareSlugs.shift();
+            if (!state.compareSlugs.includes(slug)) state.compareSlugs.push(slug);
+          } else {
+            state.compareSlugs = state.compareSlugs.filter(s => s !== slug);
+          }
+          renderModels();
+          renderCompare();
+        });
+      });
+      document.querySelectorAll(".detail-trigger").forEach(btn => {
+        btn.addEventListener("click", () => openModal(btn.dataset.detail));
+      });
+    }
+
+    function renderCharts() {
+      const top8 = [...RADAR_DATA.models].sort((a, b) => b.momentum - a.momentum).slice(0, 8);
+      document.getElementById("momentum-chart").innerHTML = top8.map((m, idx) => {
+        const lm = licenseMeta(m.commercial_status);
+        const barColor = m.commercial_status === "commercial_safe" ? "var(--chart-1)" : (m.commercial_status === "geo_or_revenue_cap" ? "var(--warning)" : "var(--error)");
+        return `
+          <div class="space-y-1 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-mono text-[var(--muted-foreground)] w-4">${idx + 1}.</span>
+                <button data-detail="${m.slug}" class="detail-trigger font-medium text-[var(--foreground)] hover:text-[var(--link)] truncate cursor-pointer">${m.name}</button>
+                <span class="hidden sm:inline px-1.5 py-0.5 rounded ${lm.cls}">${lm.label}</span>
+              </div>
+              <div class="font-mono tabular-nums text-[var(--muted-foreground)] shrink-0">
+                ${m.hf_dl ? fmtNum(m.hf_dl) + " dl · " : ""}${fmtNum(m.stars)}★ · <strong class="text-[var(--foreground)]">${m.momentum}</strong>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--border)] overflow-hidden">
+              <div class="h-full rounded-full" style="width:${m.momentum}%; background:${barColor};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const s = RADAR_DATA.stats;
+      const licRows = [
+        { label: "Commercial-Safe (US & EU)", count: s.commercial_safe_count, color: "var(--success)" },
+        { label: "Geo Ban or Revenue Cap", count: s.geo_or_rev_cap_count, color: "var(--warning)" },
+        { label: "Non-Commercial Weight Traps", count: s.non_commercial_trap_count, color: "var(--error)" }
+      ];
+      document.getElementById("license-chart").innerHTML = licRows.map(r => {
+        const pct = Math.round((r.count / s.total_models) * 100);
+        return `
+          <div class="space-y-1 text-xs">
+            <div class="flex justify-between gap-2">
+              <span class="text-[var(--foreground)]">${r.label}</span>
+              <span class="font-mono tabular-nums text-[var(--muted-foreground)]">${r.count} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--border)] overflow-hidden">
+              <div class="h-full rounded-full" style="width:${pct}%; background:${r.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const catCounts = {};
+      RADAR_DATA.models.forEach(m => catCounts[m.category] = (catCounts[m.category] || 0) + 1);
+      const colors = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
+      document.getElementById("category-chart").innerHTML = Object.entries(catCounts).sort((a, b) => b[1] - a[1]).map(([k, v], i) => {
+        const pct = Math.round((v / s.total_models) * 100);
+        return `
+          <div class="space-y-1 text-xs">
+            <div class="flex justify-between gap-2">
+              <span class="text-[var(--foreground)]">${k}</span>
+              <span class="font-mono tabular-nums text-[var(--muted-foreground)]">${v} models</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+              <div class="h-full rounded-full" style="width:${pct}%; background:${colors[i % colors.length]};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll("#momentum-chart .detail-trigger").forEach(btn => {
+        btn.addEventListener("click", () => openModal(btn.dataset.detail));
+      });
+    }
+
+    function renderCompare() {
+      const slugs = [...state.compareSlugs];
+      while (slugs.length < 3) slugs.push("");
+      document.getElementById("compare-selectors").innerHTML = slugs.map((sel, i) => `
+        <select class="compare-slot px-2.5 py-1.5 text-xs rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+          <option value="">— Select Model ${i + 1} —</option>
+          ${RADAR_DATA.models.map(m => `<option value="${m.slug}" ${m.slug === sel ? "selected" : ""}>${m.name} (${m.category})</option>`).join("")}
+        </select>
+      `).join("");
+
+      document.querySelectorAll(".compare-slot").forEach(el => {
+        el.addEventListener("change", () => {
+          const vals = Array.from(document.querySelectorAll(".compare-slot")).map(x => x.value).filter(Boolean);
+          state.compareSlugs = [...new Set(vals)];
+          renderModels();
+          renderCompare();
+        });
+      });
+
+      const chosen = state.compareSlugs.map(slug => RADAR_DATA.models.find(m => m.slug === slug)).filter(Boolean);
+      const body = document.getElementById("compare-matrix-body");
+      if (!chosen.length) {
+        body.innerHTML = `<tr><td class="p-6 text-center text-[var(--muted-foreground)]">Select 2 or 3 models above to compare side-by-side.</td></tr>`;
+        return;
+      }
+
+      const rows = [
+        { label: "Model", render: m => `<div class="font-semibold text-sm text-[var(--foreground)]">${m.name}</div><div class="text-[var(--muted-foreground)]">${m.organization}</div>` },
+        { label: "Replaces Paid SaaS", render: m => `<span class="font-medium text-[var(--foreground)]">${m.replaces_saas}</span>` },
+        { label: "Commercial Verdict", render: m => { const lm = licenseMeta(m.commercial_status); return `<span class="inline-block px-2 py-0.5 rounded font-medium ${lm.cls}">${lm.label}</span>`; } },
+        { label: "Code vs. Weights", render: m => `<div><span class="text-[var(--muted-foreground)]">Code:</span> <span class="font-mono">${m.code_license}</span></div><div><span class="text-[var(--muted-foreground)]">Weights:</span> <strong>${m.weights_license}</strong></div>` },
+        { label: "Geo / Revenue Rules", render: m => `<div class="font-medium">${m.geo_restrictions}</div><div class="text-[var(--muted-foreground)] mt-0.5">${m.license_notes}</div>` },
+        { label: "MacBook 16GB Fit", render: m => { const f = fitBadge(m.hardware_fit.mac16); return `<span class="px-2 py-0.5 rounded ${f.cls}">${f.label}</span>`; } },
+        { label: "RTX 8GB / 16GB Fit", render: m => { const f8 = fitBadge(m.hardware_fit.rtx8); const f16 = fitBadge(m.hardware_fit.rtx16); return `<div class="space-y-1"><div>8GB: <span class="px-1.5 py-0.5 rounded ${f8.cls}">${f8.label}</span></div><div>16GB: <span class="px-1.5 py-0.5 rounded ${f16.cls}">${f16.label}</span></div></div>`; } },
+        { label: "Cloud GPU Est.", render: m => `<span class="font-mono">${m.cloud_gpu_tier}</span>` },
+        { label: "Key Capabilities", render: m => [
+          m.supports_comfyui ? "ComfyUI" : null,
+          m.supports_cloning ? "Voice Cloning" : null,
+          m.supports_streaming ? "Streaming" : null,
+          m.supports_synced_audio ? "Synced Audio" : null
+        ].filter(Boolean).map(t => `<span class="inline-block mr-1 mb-1 px-1.5 py-0.5 rounded badge-neutral">${t}</span>`).join("") || `<span class="text-[var(--muted-foreground)]">${m.languages_count}</span>` },
+        { label: "Live Adoption", render: m => `<div class="font-mono">${m.stars.toLocaleString()} ★ · ${fmtNum(m.hf_dl)} HF dl/30d</div><div class="text-[var(--muted-foreground)]">Momentum ${m.momentum} / 100</div>` }
+      ];
+
+      body.innerHTML = rows.map(r => `
+        <tr>
+          <th class="py-3 px-3.5 w-40 align-top font-medium text-[var(--muted-foreground)] bg-[color-mix(in_srgb,var(--accent)_30%,transparent)]">${r.label}</th>
+          ${chosen.map(m => `<td class="py-3 px-3.5 align-top">${r.render(m)}</td>`).join("")}
+        </tr>
+      `).join("");
+    }
+
+    function renderPapers() {
+      document.getElementById("papers-list").innerHTML = RADAR_DATA.papers.map(p => `
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 flex flex-col justify-between gap-3 text-xs">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded badge-neutral font-medium">${p.detected_category}</span>
+              <span class="font-mono text-[var(--muted-foreground)]">${p.published_date}</span>
+            </div>
+            <h3 class="text-sm font-semibold text-[var(--foreground)] leading-snug">${p.title}</h3>
+            <p class="text-[var(--muted-foreground)]">${p.authors}</p>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">${p.abstract_snippet}</p>
+          </div>
+          <div class="pt-2 border-t border-[var(--card-border)] flex items-center justify-between">
+            <span class="font-mono text-[var(--muted-foreground)]">arXiv Live Queue</span>
+            <a href="${p.paper_url}" target="_blank" rel="noopener" class="text-[var(--link)] font-medium hover:underline">Read Paper &rarr;</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderAgentsAndQA() {
+      document.getElementById("agent-cards").innerHTML = RADAR_DATA.agent_status.map(a => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-[var(--foreground)]">${a.agent}</span>
+            <span class="badge-success px-1.5 py-0.5 rounded font-mono">OK</span>
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">${a.role}</p>
+          <div class="pt-2 border-t border-[var(--card-border)] text-[var(--muted-foreground)] font-mono">${a.sources}</div>
+          <div class="font-medium text-[var(--foreground)]">${a.output}</div>
+        </div>
+      `).join("");
+
+      const rows = RADAR_DATA.models.filter(m => state.qaFilter === "ALL" || m.qa_verdict === state.qaFilter);
+      document.getElementById("qa-table-body").innerHTML = rows.map(m => {
+        const qm = qaMeta(m.qa_verdict);
+        return `
+          <tr class="row-hover">
+            <td class="py-2.5 px-3 font-medium text-[var(--foreground)]">${m.name}</td>
+            <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded font-mono font-medium ${qm.cls}">${qm.label}</span></td>
+            <td class="py-2.5 px-3 text-center font-mono text-[var(--success)]">4 / 4</td>
+            <td class="py-2.5 px-3 text-[var(--muted-foreground)]">${m.qa_evidence}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openModal(slug) {
+      const m = RADAR_DATA.models.find(x => x.slug === slug);
+      if (!m) return;
+      const lm = licenseMeta(m.commercial_status);
+      document.getElementById("modal-title").textContent = m.name;
+      document.getElementById("modal-org").textContent = `${m.organization} · ${m.category} · Replaces ${m.replaces_saas}`;
+      document.getElementById("modal-body").innerHTML = `
+        <p class="text-sm text-[var(--foreground)] leading-relaxed">${m.summary}</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="p-2.5 rounded-md border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-[var(--muted-foreground)]">GitHub Stars</div>
+            <div class="text-sm font-semibold font-mono mt-0.5">${m.stars.toLocaleString()}</div>
+          </div>
+          <div class="p-2.5 rounded-md border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-[var(--muted-foreground)]">HF 30d Downloads</div>
+            <div class="text-sm font-semibold font-mono mt-0.5">${fmtNum(m.hf_dl)}</div>
+          </div>
+          <div class="p-2.5 rounded-md border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-[var(--muted-foreground)]">Min / Rec VRAM</div>
+            <div class="text-sm font-semibold font-mono mt-0.5">${m.min_vram_gb} / ${m.recommended_vram_gb} GB</div>
+          </div>
+          <div class="p-2.5 rounded-md border border-[var(--border)] bg-[var(--background)]">
+            <div class="text-[var(--muted-foreground)]">Cloud GPU Est.</div>
+            <div class="text-xs font-semibold font-mono mt-1">${m.cloud_gpu_tier}</div>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-semibold text-[var(--foreground)]">Commercial &amp; Geo-Restriction Audit</span>
+            <span class="px-2 py-0.5 rounded font-medium ${lm.cls}">${lm.label}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            <div><span class="text-[var(--muted-foreground)]">Code License:</span> <strong class="font-mono">${m.code_license}</strong></div>
+            <div><span class="text-[var(--muted-foreground)]">Weights License:</span> <strong>${m.weights_license}</strong></div>
+            <div class="sm:col-span-2"><span class="text-[var(--muted-foreground)]">Geographic / Revenue Cap:</span> <strong>${m.geo_restrictions}</strong></div>
+          </div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">${m.license_notes}</p>
+        </div>
+
+        <div class="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2">
+          <div class="font-semibold text-[var(--foreground)]">Hardware Compatibility Matrix ("Can My Machine Run It?")</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            ${HW_PROFILES.filter(p => p.id !== "all").map(p => {
+              const fb = fitBadge(m.hardware_fit[p.id]);
+              return `<div class="p-2 rounded border border-[var(--card-border)] flex flex-col gap-1">
+                <span class="text-[var(--muted-foreground)]">${p.short}</span>
+                <span class="inline-block w-fit px-1.5 py-0.5 rounded font-medium ${fb.cls}">${fb.label}</span>
+              </div>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <a href="https://github.com/${m.github_repo}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90">GitHub Repo &rarr;</a>
+          ${m.huggingface_id ? `<a href="https://huggingface.co/${m.huggingface_id}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-medium hover:bg-[var(--accent)]">Hugging Face Weights &rarr;</a>` : ""}
+          <a href="${m.paper_url}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-medium hover:bg-[var(--accent)]">Paper / Docs &rarr;</a>
+        </div>
+      `;
+      document.getElementById("detail-modal").classList.remove("hidden");
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      ["radar", "compare", "papers", "agents"].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle("tab-active", active);
+        btn.classList.toggle("tab-inactive", !active);
+      });
+    }
+
+    function exportCSV() {
+      const rows = getFilteredModels();
+      const headers = ["Name", "Category", "Replaces SaaS", "Commercial Status", "Code License", "Weights License", "Geo/Rev Rules", "Min VRAM GB", "Mac RAM GB", "HF Downloads 30d", "GitHub Stars", "Momentum", "GitHub URL"];
+      const csv = [
+        headers.join(","),
+        ...rows.map(m => [
+          `"${m.name}"`, `"${m.category}"`, `"${m.replaces_saas}"`, m.commercial_status,
+          `"${m.code_license}"`, `"${m.weights_license}"`, `"${m.geo_restrictions}"`,
+          m.min_vram_gb, m.mac_ram_gb, m.hf_dl, m.stars, m.momentum, `https://github.com/${m.github_repo}`
+        ].join(","))
+      ].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "open-voice-video-ai-radar.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    (function init() {
+      document.getElementById("disclaimer-text").textContent = RADAR_DATA.meta.disclaimer;
+      document.getElementById("footer-run-id").textContent = `Pipeline: ${RADAR_DATA.meta.run_id}`;
+
+      const cats = [...new Set(RADAR_DATA.models.map(m => m.category))].sort();
+      const catSel = document.getElementById("category-filter");
+      cats.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; catSel.appendChild(o); });
+
+      renderKPIs();
+      renderHardwarePills();
+      renderModels();
+      renderCharts();
+      renderCompare();
+      renderPapers();
+      renderAgentsAndQA();
+
+      document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+      document.getElementById("open-compare-btn").addEventListener("click", () => switchTab("compare"));
+      document.getElementById("export-csv-btn").addEventListener("click", exportCSV);
+
+      document.getElementById("search-input").addEventListener("input", e => { state.search = e.target.value; renderModels(); });
+      document.getElementById("category-filter").addEventListener("change", e => { state.category = e.target.value; renderModels(); });
+      document.getElementById("sort-select").addEventListener("change", e => { state.sort = e.target.value; renderModels(); });
+      document.getElementById("commercial-only").addEventListener("change", e => { state.commercialOnly = e.target.checked; renderModels(); });
+      document.getElementById("comfy-only").addEventListener("change", e => { state.comfyOnly = e.target.checked; renderModels(); });
+      document.getElementById("cloning-only").addEventListener("change", e => { state.cloningOnly = e.target.checked; renderModels(); });
+      document.getElementById("fits-only").addEventListener("change", e => { state.fitsOnly = e.target.checked; renderModels(); });
+
+      document.getElementById("reset-filters-btn").addEventListener("click", () => {
+        state.hardware = "all"; state.fitsOnly = false; state.search = ""; state.category = "ALL";
+        state.sort = "momentum"; state.commercialOnly = false; state.comfyOnly = false; state.cloningOnly = false;
+        document.getElementById("search-input").value = "";
+        document.getElementById("category-filter").value = "ALL";
+        document.getElementById("sort-select").value = "momentum";
+        document.getElementById("commercial-only").checked = false;
+        document.getElementById("comfy-only").checked = false;
+        document.getElementById("cloning-only").checked = false;
+        document.getElementById("fits-only").checked = false;
+        renderHardwarePills();
+        renderModels();
+      });
+
+      document.getElementById("mobile-filter-toggle").addEventListener("click", () => {
+        document.getElementById("filter-controls").classList.toggle("hidden");
+        document.getElementById("filter-controls").classList.toggle("flex");
+      });
+
+      document.querySelectorAll(".preset-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          state.compareSlugs = b.dataset.preset.split(",");
+          renderModels();
+          renderCompare();
+        });
+      });
+
+      document.querySelectorAll(".qa-filter-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          state.qaFilter = b.dataset.qa;
+          document.querySelectorAll(".qa-filter-btn").forEach(x => {
+            x.classList.toggle("tab-active", x.dataset.qa === state.qaFilter);
+            x.classList.toggle("tab-inactive", x.dataset.qa !== state.qaFilter);
+          });
+          renderAgentsAndQA();
+        });
+      });
+
+      document.getElementById("modal-close").addEventListener("click", () => document.getElementById("detail-modal").classList.add("hidden"));
+      document.getElementById("detail-modal").addEventListener("click", e => {
+        if (e.target.id === "detail-modal") document.getElementById("detail-modal").classList.add("hidden");
+      });
+    })();
+  </script>
+</body>
+</html>

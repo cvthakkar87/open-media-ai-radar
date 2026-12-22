@@ -1,0 +1,12 @@
+# Local binary caches (Git tracks tiny append-only data/history/*.jsonl instead)
+data/radar.db
+data/radar.db-journal
+data/radar.db-wal
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+venv/
+.env

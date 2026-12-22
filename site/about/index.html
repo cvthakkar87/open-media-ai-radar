@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About &amp; Methodology — Open Voice &amp; Video AI Radar</title>
+  <meta name="description" content="How our automated 5-agent pipeline indexes Hugging Face, GitHub, and arXiv daily for open-source voice and video AI models." />
+  <link rel="canonical" href="https://voicevideoradar.com/about/" />
+  <meta property="og:title" content="About &amp; Methodology — Open Voice &amp; Video AI Radar" />
+  <meta property="og:description" content="How our automated 5-agent pipeline indexes Hugging Face, GitHub, and arXiv daily for open-source voice and video AI models." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://voicevideoradar.com/about/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://voicevideoradar.com/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://voicevideoradar.com/about/"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">Open Voice &amp; Video AI Radar</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../">All Models</a>
+        <a href="../hardware/">Can My PC Run It?</a>
+        <a href="../compare/">Comparisons</a>
+        <a href="../category/video-generation/">Video AI</a>
+        <a href="../category/voice-cloning/">Voice AI</a>
+        <a href="../category/music-audio-gen/">Music AI</a>
+        <a href="../alerts/">Pro Alerts</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>/</span><span>About</span></nav>
+    <main>
+      
+    <h1>About Open Voice &amp; Video AI Radar &amp; Our Automated Methodology</h1>
+    <p class="lead">We maintain an independent, daily-updated index of open-source Voice (TTS, Voice Cloning, STT, Speech-to-Speech), Video Generation, and Music AI models so creators and developers can quickly verify commercial licensing and local hardware compatibility.</p>
+
+    <h2>How Our 5-Agent Automated Pipeline Works</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Agent</th><th>Responsibility</th><th>Public Data Sources</th></tr></thead>
+        <tbody><tr><td><strong>Agent 0: HF Discovery Scout</strong></td><td>Autonomously discovers trending Voice, Video &amp; Music models on HF</td><td class="mono">Hugging Face Hub API + Model Cards</td></tr><tr><td><strong>Agent 1: Media Paper Scout</strong></td><td>Scouts fresh TTS, Voice Cloning, STT &amp; Video Gen papers daily</td><td class="mono">arXiv API (cs.SD · eess.AS · cs.CV)</td></tr><tr><td><strong>Agent 2: Repo &amp; Hardware Analyst</strong></td><td>Enriches seed + discovered models with live stats &amp; 6-device fit</td><td class="mono">GitHub API · Hugging Face API</td></tr><tr><td><strong>Agent 3: Central Authority QA</strong></td><td>Flags non-commercial weight traps, geo/rev caps &amp; stale repos</td><td class="mono">Deterministic + Model-Card Gate</td></tr><tr><td><strong>Agent 4: Dashboard Synthesizer</strong></td><td>Computes momentum rankings &amp; triggers programmatic SEO build</td><td class="mono">SQLite History · Static SEO Builder</td></tr></tbody>
+      </table>
+    </div>
+
+    <h2>Hardware Compatibility &amp; License Auditing Standards</h2>
+    <div class="card">
+      <p style="margin-top:0;"><strong>Hardware Fit Verdicts:</strong> Minimum and recommended VRAM/RAM estimates are derived from model parameter counts, <code>safetensors</code> weight footprints, and standard 4-bit/FP8 quantization overhead. Actual performance varies by driver, backend (ComfyUI, vLLM, MLX), and clip length.</p>
+      <p><strong>Split License Auditing:</strong> Many open-source repositories pair permissive code (MIT / Apache-2.0) with non-commercial, revenue-capped, or geographically restricted weights. We explicitly separate code and weights licensing and flag non-commercial traps, though this index does not constitute legal advice.</p>
+      <p style="margin-bottom:0;"><strong>FTC Affiliate &amp; Ad Disclosure:</strong> This site is free to use and supported by display advertising and affiliate partnerships (such as Cloud GPU providers and Amazon Associates). When you click a cloud GPU or hardware upgrade link marked sponsored, we may earn a small commission at no extra cost to you.</p>
+    </div>
+    
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Open Voice &amp; Video AI Radar</strong> · Automated daily index of open-source Voice, Video &amp; Music AI models (Hugging Face, GitHub, arXiv).
+        <br />Always verify official repository LICENSE files before commercial distribution. Some cloud GPU &amp; hardware links are affiliate links. Updated 2026-12-22.
+      </div>
+      <div>
+        <a href="../about/">About</a> ·
+        <a href="../privacy/">Privacy Policy</a> ·
+        <a href="../contact/">Contact</a> ·
+        <a href="../alerts/">Pro Alerts</a> ·
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  
+</body>
+</html>

@@ -1,0 +1,2 @@
+# Replace with your Google AdSense publisher ID in monetization.json (e.g. ca-pub-1234567890123456)
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

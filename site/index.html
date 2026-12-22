@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Voice &amp; Video AI Radar (2026) — Free License &amp; GPU Compatibility Index</title>
+  <meta name="description" content="Live directory of open-source TTS, voice cloning, speech-to-text, music, and AI video models auto-discovered daily and audited for commercial licensing and exact Mac/GPU compatibility." />
+  <link rel="canonical" href="https://voicevideoradar.com/" />
+  <meta property="og:title" content="Open Voice &amp; Video AI Radar (2026) — Free License &amp; GPU Compatibility Index" />
+  <meta property="og:description" content="Live directory of open-source TTS, voice cloning, speech-to-text, music, and AI video models auto-discovered daily and audited for commercial licensing and exact Mac/GPU compatibility." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://voicevideoradar.com/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  
+  
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">Open Voice &amp; Video AI Radar</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./">All Models</a>
+        <a href="hardware/">Can My PC Run It?</a>
+        <a href="compare/">Comparisons</a>
+        <a href="category/video-generation/">Video AI</a>
+        <a href="category/voice-cloning/">Voice AI</a>
+        <a href="category/music-audio-gen/">Music AI</a>
+        <a href="alerts/">Pro Alerts</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    
+    <main>
+      
+    <section style="padding:24px 0 8px;">
+      <h1>Open Voice, Audio &amp; Video AI Model Radar (2026)</h1>
+      <p class="lead">
+        Compare open-source alternatives to ElevenLabs, Sora, Runway, Suno, and Deepgram—auto-discovered from Hugging Face and audited daily for non-commercial weight traps, EU/UK geographic bans, and exact Mac/GPU compatibility.
+      </p>
+      
+    <div class="grid grid-4" style="margin-bottom:20px;">
+      <div class="card"><div class="kpi-label">HF Downloads (30d)</div><div class="kpi-value">55.0M</div><div class="kpi-sub">Live weight pulls across open repos</div></div>
+      <div class="card"><div class="kpi-label">Tracked Models</div><div class="kpi-value">52</div><div class="kpi-sub">34 auto-discovered via HF Agent</div></div>
+      <div class="card"><div class="kpi-label">Commercial-Safe</div><div class="kpi-value">31 / 52</div><div class="kpi-sub">8 NC traps · 13 geo/rev caps</div></div>
+      <div class="card"><div class="kpi-label">SEO Pages Live</div><div class="kpi-value">755</div><div class="kpi-sub">312 fit · 371 compare pages</div></div>
+    </div>
+    
+    </section>
+
+    <section class="card" style="margin-bottom:22px;">
+      <h2 style="margin-top:0;">Can My Machine Run It? — Browse by Hardware</h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:0;">Pick your laptop, Mac, or GPU to see every voice, music, and video AI model that runs locally vs. needs cloud compute.</p>
+      <div class="pill-grid"><a class="pill-link" href="hardware/cpu-laptop/"><strong>CPU Laptop</strong> · 8–16 GB System RAM</a><a class="pill-link" href="hardware/macbook-16gb/"><strong>MacBook 16GB</strong> · 16 GB Apple Silicon Unified Memory</a><a class="pill-link" href="hardware/mac-studio-32gb/"><strong>Mac 32GB+</strong> · 32 GB+ Apple Silicon Unified Memory</a><a class="pill-link" href="hardware/rtx-4060-8gb/"><strong>RTX 8GB</strong> · 8 GB Dedicated NVIDIA VRAM (RTX 3060 / 4060 / 5060)</a><a class="pill-link" href="hardware/rtx-4080-16gb/"><strong>RTX 16GB</strong> · 16 GB Dedicated NVIDIA VRAM (RTX 4070 Ti Super / 4080 / 5070 Ti)</a><a class="pill-link" href="hardware/rtx-4090-24gb/"><strong>RTX 24GB+</strong> · 24–32 GB Dedicated NVIDIA VRAM (RTX 3090 / 4090 / 5090 / L40S)</a></div>
+    </section>
+
+    <section>
+      <h2>Live Open Model Index (52 Models)</h2>
+      <div class="filter-bar">
+        <input id="home-search" type="search" placeholder="Filter by model, 'ElevenLabs', 'Sora', 'Suno', Apache-2.0..." />
+        <select id="home-cat">
+          <option value="ALL">All Categories</option>
+          <option value="Video Generation">Video Generation</option><option value="Text-to-Speech">Text-to-Speech</option><option value="Voice Cloning">Voice Cloning</option><option value="Speech-to-Text">Speech-to-Text</option><option value="Speech-to-Speech">Speech-to-Speech</option><option value="Music &amp; Audio Gen">Music &amp; Audio Gen</option>
+        </select>
+        <label style="font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+          <input id="home-comm" type="checkbox" /> Commercial-Safe Only
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model &amp; Replaces</th>
+              <th>Category</th>
+              <th>License Verdict</th>
+              <th>Hardware Floor</th>
+              <th class="num">HF 30d</th>
+              <th class="num">GitHub ★</th>
+              <th class="num">Score</th>
+              <th>Quick Fit Check</th>
+            </tr>
+          </thead>
+          <tbody id="home-tbody">
+            <tr data-search="omnivoice voice cloning elevenlabs / openai tts open code / custom k2-fsa community license"
+                data-cat="Voice Cloning"
+                data-comm="geo_or_revenue_cap">
+              <td>
+                <a href="models/omnivoice/"><strong>OmniVoice</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: ElevenLabs / OpenAI TTS</div>
+              </td>
+              <td><a href="category/voice-cloning/">Voice Cloning</a></td>
+              <td><span class="badge badge-warning">Geo / Revenue Cap</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Open Code / Custom / k2-fsa Community License</div></td>
+              <td class="mono">4 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">3.0M</td>
+              <td class="num">18,688</td>
+              <td class="num"><strong>91.1</strong></td>
+              <td><a href="can-it-run/macbook-16gb/omnivoice/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/omnivoice/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="f5-tts voice cloning elevenlabs / playht mit cc-by-nc-4.0 (emilia dataset inherited)"
+                data-cat="Voice Cloning"
+                data-comm="split_non_commercial">
+              <td>
+                <a href="models/f5-tts/"><strong>F5-TTS</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: ElevenLabs / PlayHT</div>
+              </td>
+              <td><a href="category/voice-cloning/">Voice Cloning</a></td>
+              <td><span class="badge badge-danger">Split: Non-Commercial Weights</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">MIT / CC-BY-NC-4.0 (Emilia Dataset</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">1.1M</td>
+              <td class="num">15,799</td>
+              <td class="num"><strong>88.8</strong></td>
+              <td><a href="can-it-run/macbook-16gb/f5-tts/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/f5-tts/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="whisper-large-v3-turbo speech-to-text deepgram / assemblyai mit mit"
+                data-cat="Speech-to-Text"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/whisper-large-v3-turbo/"><strong>whisper-large-v3-turbo</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Deepgram / AssemblyAI</div>
+              </td>
+              <td><a href="category/speech-to-text/">Speech-to-Text</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">MIT / MIT</div></td>
+              <td class="mono">4 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">4.5M</td>
+              <td class="num">115,344</td>
+              <td class="num"><strong>87.0</strong></td>
+              <td><a href="can-it-run/macbook-16gb/whisper-large-v3-turbo/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/whisper-large-v3-turbo/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="chatterbox voice cloning elevenlabs voice clone mit mit"
+                data-cat="Voice Cloning"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/chatterbox/"><strong>Chatterbox</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: ElevenLabs Voice Clone</div>
+              </td>
+              <td><a href="category/voice-cloning/">Voice Cloning</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">MIT / MIT</div></td>
+              <td class="mono">6 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">4.4M</td>
+              <td class="num">29,126</td>
+              <td class="num"><strong>86.0</strong></td>
+              <td><a href="can-it-run/macbook-16gb/chatterbox/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/chatterbox/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="ltx-2.3 video generation runway / veo / pika custom / unspecified custom / unspecified"
+                data-cat="Video Generation"
+                data-comm="geo_or_revenue_cap">
+              <td>
+                <a href="models/ltx-2-3/"><strong>LTX-2.3</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Runway / Veo / Pika</div>
+              </td>
+              <td><a href="category/video-generation/">Video Generation</a></td>
+              <td><span class="badge badge-warning">Geo / Revenue Cap</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Custom / Unspecified / Custom / Unspecified</div></td>
+              <td class="mono">16 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 32GB+</div></td>
+              <td class="num">1.5M</td>
+              <td class="num">10,781</td>
+              <td class="num"><strong>83.1</strong></td>
+              <td><a href="can-it-run/macbook-16gb/ltx-2-3/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/ltx-2-3/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="ltx-video / ltx-2 video generation runway / veo / pika apache-2.0 ltx open model license (free &lt; $10m revenue)"
+                data-cat="Video Generation"
+                data-comm="geo_or_revenue_cap">
+              <td>
+                <a href="models/ltx-video/"><strong>LTX-Video / LTX-2</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Runway / Veo / Pika</div>
+              </td>
+              <td><a href="category/video-generation/">Video Generation</a></td>
+              <td><span class="badge badge-warning">Geo / Revenue Cap</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / LTX Open Model License (Free</div></td>
+              <td class="mono">12 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 24GB+</div></td>
+              <td class="num">3.7M</td>
+              <td class="num">11,796</td>
+              <td class="num"><strong>81.5</strong></td>
+              <td><a href="can-it-run/macbook-16gb/ltx-video/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/ltx-video/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="vibevoice-1.5b text-to-speech elevenlabs / openai tts mit mit"
+                data-cat="Text-to-Speech"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/vibevoice-1-5b/"><strong>VibeVoice-1.5B</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: ElevenLabs / OpenAI TTS</div>
+              </td>
+              <td><a href="category/text-to-speech/">Text-to-Speech</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">MIT / MIT</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">49.3k</td>
+              <td class="num">57,894</td>
+              <td class="num"><strong>81.4</strong></td>
+              <td><a href="can-it-run/macbook-16gb/vibevoice-1-5b/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/vibevoice-1-5b/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="kokoro-82m text-to-speech elevenlabs / openai tts apache-2.0 apache-2.0"
+                data-cat="Text-to-Speech"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/kokoro-82m/"><strong>Kokoro-82M</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: ElevenLabs / OpenAI TTS</div>
+              </td>
+              <td><a href="category/text-to-speech/">Text-to-Speech</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / Apache-2.0</div></td>
+              <td class="mono">CPU / 0 GB<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 8GB+</div></td>
+              <td class="num">13.7M</td>
+              <td class="num">10,969</td>
+              <td class="num"><strong>79.0</strong></td>
+              <td><a href="can-it-run/macbook-16gb/kokoro-82m/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/kokoro-82m/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="phi-4-multimodal-instruct speech-to-text deepgram / assemblyai mit mit"
+                data-cat="Speech-to-Text"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/phi-4-multimodal-instruct/"><strong>Phi-4-multimodal-instruct</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Deepgram / AssemblyAI</div>
+              </td>
+              <td><a href="category/speech-to-text/">Speech-to-Text</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">MIT / MIT</div></td>
+              <td class="mono">12 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 24GB+</div></td>
+              <td class="num">71.9k</td>
+              <td class="num">3,913</td>
+              <td class="num"><strong>77.4</strong></td>
+              <td><a href="can-it-run/macbook-16gb/phi-4-multimodal-instruct/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/phi-4-multimodal-instruct/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="wan2.1-t2v-14b video generation sora / runway / kling apache-2.0 apache-2.0"
+                data-cat="Video Generation"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/wan2-1-t2v-14b/"><strong>Wan2.1-T2V-14B</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Sora / Runway / Kling</div>
+              </td>
+              <td><a href="category/video-generation/">Video Generation</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / Apache-2.0</div></td>
+              <td class="mono">16 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 32GB+</div></td>
+              <td class="num">209.3k</td>
+              <td class="num">17,778</td>
+              <td class="num"><strong>76.2</strong></td>
+              <td><a href="can-it-run/macbook-16gb/wan2-1-t2v-14b/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/wan2-1-t2v-14b/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="wan 2.2 video generation sora / runway gen-3 / kling apache-2.0 apache-2.0"
+                data-cat="Video Generation"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/wan-2-2/"><strong>Wan 2.2</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Sora / Runway Gen-3 / Kling</div>
+              </td>
+              <td><a href="category/video-generation/">Video Generation</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / Apache-2.0</div></td>
+              <td class="mono">16 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 32GB+</div></td>
+              <td class="num">7.9k</td>
+              <td class="num">20,541</td>
+              <td class="num"><strong>76.2</strong></td>
+              <td><a href="can-it-run/macbook-16gb/wan-2-2/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/wan-2-2/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="fish speech / s2 voice cloning elevenlabs pro apache-2.0 cc-by-nc-sa-4.0 (non-commercial weights)"
+                data-cat="Voice Cloning"
+                data-comm="split_non_commercial">
+              <td>
+                <a href="models/fish-speech/"><strong>Fish Speech / S2</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: ElevenLabs Pro</div>
+              </td>
+              <td><a href="category/voice-cloning/">Voice Cloning</a></td>
+              <td><span class="badge badge-danger">Split: Non-Commercial Weights</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / CC-BY-NC-SA-4.0 (Non-Commerc</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">—</td>
+              <td class="num">34,282</td>
+              <td class="num"><strong>75.1</strong></td>
+              <td><a href="can-it-run/macbook-16gb/fish-speech/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/fish-speech/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="chattts text-to-speech suno / udio / elevenlabs sfx open / review repo cc-by-nc-4.0"
+                data-cat="Text-to-Speech"
+                data-comm="split_non_commercial">
+              <td>
+                <a href="models/chattts/"><strong>ChatTTS</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Suno / Udio / ElevenLabs SFX</div>
+              </td>
+              <td><a href="category/text-to-speech/">Text-to-Speech</a></td>
+              <td><span class="badge badge-danger">Split: Non-Commercial Weights</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Open / Review Repo / CC-BY-NC-4.0</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">6.4k</td>
+              <td class="num">40,069</td>
+              <td class="num"><strong>74.5</strong></td>
+              <td><a href="can-it-run/macbook-16gb/chattts/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/chattts/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="faster-whisper speech-to-text deepgram / assemblyai mit mit"
+                data-cat="Speech-to-Text"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/faster-whisper/"><strong>Faster-Whisper</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Deepgram / AssemblyAI</div>
+              </td>
+              <td><a href="category/speech-to-text/">Speech-to-Text</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">MIT / MIT</div></td>
+              <td class="mono">CPU / 0 GB<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 8GB+</div></td>
+              <td class="num">—</td>
+              <td class="num">27,712</td>
+              <td class="num"><strong>74.2</strong></td>
+              <td><a href="can-it-run/macbook-16gb/faster-whisper/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/faster-whisper/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="cosyvoice 3 voice cloning elevenlabs multilingual apache-2.0 apache-2.0"
+                data-cat="Voice Cloning"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/cosyvoice/"><strong>CosyVoice 3</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: ElevenLabs Multilingual</div>
+              </td>
+              <td><a href="category/voice-cloning/">Voice Cloning</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / Apache-2.0</div></td>
+              <td class="mono">4 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">—</td>
+              <td class="num">24,861</td>
+              <td class="num"><strong>73.9</strong></td>
+              <td><a href="can-it-run/macbook-16gb/cosyvoice/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/cosyvoice/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="hunyuanvideo video generation sora / runway / kling tencent hunyuan community license tencent community license (geo &amp; mau caps)"
+                data-cat="Video Generation"
+                data-comm="geo_or_revenue_cap">
+              <td>
+                <a href="models/hunyuanvideo/"><strong>HunyuanVideo</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Sora / Runway / Kling</div>
+              </td>
+              <td><a href="category/video-generation/">Video Generation</a></td>
+              <td><span class="badge badge-warning">Geo / Revenue Cap</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Tencent Hunyuan Community License / Tencent Community License (G</div></td>
+              <td class="mono">14 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 32GB+</div></td>
+              <td class="num">10.8k</td>
+              <td class="num">12,962</td>
+              <td class="num"><strong>73.6</strong></td>
+              <td><a href="can-it-run/macbook-16gb/hunyuanvideo/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/hunyuanvideo/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="stable-video-diffusion-img2vid-xt video generation runway / veo / pika open / review repo other"
+                data-cat="Video Generation"
+                data-comm="split_non_commercial">
+              <td>
+                <a href="models/stable-video-diffusion-img2vid-xt/"><strong>stable-video-diffusion-img2vid-xt</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Runway / Veo / Pika</div>
+              </td>
+              <td><a href="category/video-generation/">Video Generation</a></td>
+              <td><span class="badge badge-danger">Split: Non-Commercial Weights</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Open / Review Repo / OTHER</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">126.4k</td>
+              <td class="num">27,380</td>
+              <td class="num"><strong>73.0</strong></td>
+              <td><a href="can-it-run/macbook-16gb/stable-video-diffusion-img2vid-xt/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/stable-video-diffusion-img2vid-xt/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="ltx-2.5 video generation runway / veo / pika custom / unspecified custom / unspecified"
+                data-cat="Video Generation"
+                data-comm="geo_or_revenue_cap">
+              <td>
+                <a href="models/ltx-2-5/"><strong>LTX-2.5</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Runway / Veo / Pika</div>
+              </td>
+              <td><a href="category/video-generation/">Video Generation</a></td>
+              <td><span class="badge badge-warning">Geo / Revenue Cap</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Custom / Unspecified / Custom / Unspecified</div></td>
+              <td class="mono">16 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 32GB+</div></td>
+              <td class="num">3.5M</td>
+              <td class="num">—</td>
+              <td class="num"><strong>70.1</strong></td>
+              <td><a href="can-it-run/macbook-16gb/ltx-2-5/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/ltx-2-5/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="voxtral-mini-4b-realtime-2602 speech-to-text deepgram / assemblyai apache-2.0 apache-2.0"
+                data-cat="Speech-to-Text"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/voxtral-mini-4b-realtime-2602/"><strong>Voxtral-Mini-4B-Realtime-2602</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Deepgram / AssemblyAI</div>
+              </td>
+              <td><a href="category/speech-to-text/">Speech-to-Text</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / Apache-2.0</div></td>
+              <td class="mono">12 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 24GB+</div></td>
+              <td class="num">1.4M</td>
+              <td class="num">—</td>
+              <td class="num"><strong>66.7</strong></td>
+              <td><a href="can-it-run/macbook-16gb/voxtral-mini-4b-realtime-2602/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/voxtral-mini-4b-realtime-2602/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="dia 1.6b text-to-speech notebooklm audio / elevenlabs apache-2.0 apache-2.0"
+                data-cat="Text-to-Speech"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/dia/"><strong>Dia 1.6B</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: NotebookLM Audio / ElevenLabs</div>
+              </td>
+              <td><a href="category/text-to-speech/">Text-to-Speech</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / Apache-2.0</div></td>
+              <td class="mono">10 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">3.8k</td>
+              <td class="num">19,449</td>
+              <td class="num"><strong>66.3</strong></td>
+              <td><a href="can-it-run/macbook-16gb/dia/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/dia/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="moonshine speech-to-text deepgram edge / apple dictation mit mit (english) / moonshine community (non-en)"
+                data-cat="Speech-to-Text"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/moonshine/"><strong>Moonshine</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Deepgram Edge / Apple Dictation</div>
+              </td>
+              <td><a href="category/speech-to-text/">Speech-to-Text</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">MIT / MIT (English) / Moonshine Co</div></td>
+              <td class="mono">CPU / 0 GB<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 8GB+</div></td>
+              <td class="num">—</td>
+              <td class="num">11,765</td>
+              <td class="num"><strong>64.6</strong></td>
+              <td><a href="can-it-run/macbook-16gb/moonshine/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/moonshine/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="voxcpm2 voice cloning elevenlabs / openai tts apache-2.0 apache-2.0"
+                data-cat="Voice Cloning"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/voxcpm2/"><strong>VoxCPM2</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: ElevenLabs / OpenAI TTS</div>
+              </td>
+              <td><a href="category/voice-cloning/">Voice Cloning</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / Apache-2.0</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">1.4M</td>
+              <td class="num">—</td>
+              <td class="num"><strong>63.3</strong></td>
+              <td><a href="can-it-run/macbook-16gb/voxcpm2/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/voxcpm2/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="drama-3 voice cloning elevenlabs / openai tts open code / custom fishaudio community license"
+                data-cat="Voice Cloning"
+                data-comm="geo_or_revenue_cap">
+              <td>
+                <a href="models/drama-3/"><strong>drama-3</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: ElevenLabs / OpenAI TTS</div>
+              </td>
+              <td><a href="category/voice-cloning/">Voice Cloning</a></td>
+              <td><span class="badge badge-warning">Geo / Revenue Cap</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Open Code / Custom / fishaudio Community License</div></td>
+              <td class="mono">24 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 32GB+</div></td>
+              <td class="num">181.3k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>62.7</strong></td>
+              <td><a href="can-it-run/macbook-16gb/drama-3/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/drama-3/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="moshi speech-to-speech openai realtime voice apache-2.0 / mit cc-by-4.0"
+                data-cat="Speech-to-Speech"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/moshi/"><strong>Moshi</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: OpenAI Realtime Voice</div>
+              </td>
+              <td><a href="category/speech-to-speech/">Speech-to-Speech</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / MIT / CC-BY-4.0</div></td>
+              <td class="mono">16 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 24GB+</div></td>
+              <td class="num">—</td>
+              <td class="num">11,738</td>
+              <td class="num"><strong>61.2</strong></td>
+              <td><a href="can-it-run/macbook-16gb/moshi/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/moshi/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="orpheus tts text-to-speech elevenlabs / hume voice apache-2.0 apache-2.0"
+                data-cat="Text-to-Speech"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/orpheus-tts/"><strong>Orpheus TTS</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: ElevenLabs / Hume Voice</div>
+              </td>
+              <td><a href="category/text-to-speech/">Text-to-Speech</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / Apache-2.0</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">10.7k</td>
+              <td class="num">6,441</td>
+              <td class="num"><strong>61.1</strong></td>
+              <td><a href="can-it-run/macbook-16gb/orpheus-tts/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/orpheus-tts/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="coqui xtts-v2 voice cloning elevenlabs legacy mpl-2.0 coqui public model license (non-commercial)"
+                data-cat="Voice Cloning"
+                data-comm="archived_non_commercial">
+              <td>
+                <a href="models/coqui-xtts/"><strong>Coqui XTTS-v2</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: ElevenLabs Legacy</div>
+              </td>
+              <td><a href="category/voice-cloning/">Voice Cloning</a></td>
+              <td><span class="badge badge-danger">Legacy Non-Commercial Trap</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">MPL-2.0 / Coqui Public Model License (</div></td>
+              <td class="mono">6 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">—</td>
+              <td class="num">46,354</td>
+              <td class="num"><strong>60.0</strong></td>
+              <td><a href="can-it-run/macbook-16gb/coqui-xtts/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/coqui-xtts/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="cohere-transcribe-2.0 speech-to-text deepgram / assemblyai apache-2.0 apache-2.0"
+                data-cat="Speech-to-Text"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/cohere-transcribe-2-0/"><strong>cohere-transcribe-2.0</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Deepgram / AssemblyAI</div>
+              </td>
+              <td><a href="category/speech-to-text/">Speech-to-Text</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / Apache-2.0</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">52.3k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>59.7</strong></td>
+              <td><a href="can-it-run/macbook-16gb/cohere-transcribe-2-0/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/cohere-transcribe-2-0/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="qwen3-tts voice cloning elevenlabs / cartesia apache-2.0 apache-2.0"
+                data-cat="Voice Cloning"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/qwen3-tts/"><strong>Qwen3-TTS</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: ElevenLabs / Cartesia</div>
+              </td>
+              <td><a href="category/voice-cloning/">Voice Cloning</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / Apache-2.0</div></td>
+              <td class="mono">4 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">—</td>
+              <td class="num">15,374</td>
+              <td class="num"><strong>59.2</strong></td>
+              <td><a href="can-it-run/macbook-16gb/qwen3-tts/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/qwen3-tts/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="parakeet-tdt-0.6b-v2 speech-to-text deepgram / assemblyai cc-by-4.0 cc-by-4.0"
+                data-cat="Speech-to-Text"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/parakeet-tdt-0-6b-v2/"><strong>parakeet-tdt-0.6b-v2</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Deepgram / AssemblyAI</div>
+              </td>
+              <td><a href="category/speech-to-text/">Speech-to-Text</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">CC-BY-4.0 / CC-BY-4.0</div></td>
+              <td class="mono">4 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">123.1k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>58.1</strong></td>
+              <td><a href="can-it-run/macbook-16gb/parakeet-tdt-0-6b-v2/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/parakeet-tdt-0-6b-v2/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="speaker-diarization-3.1 speech-to-text deepgram / assemblyai mit mit"
+                data-cat="Speech-to-Text"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/speaker-diarization-3-1/"><strong>speaker-diarization-3.1</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Deepgram / AssemblyAI</div>
+              </td>
+              <td><a href="category/speech-to-text/">Speech-to-Text</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">MIT / MIT</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">5.6M</td>
+              <td class="num">—</td>
+              <td class="num"><strong>58.0</strong></td>
+              <td><a href="can-it-run/macbook-16gb/speaker-diarization-3-1/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/speaker-diarization-3-1/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="speaker-diarization-community-1 speech-to-text deepgram / assemblyai cc-by-4.0 cc-by-4.0"
+                data-cat="Speech-to-Text"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/speaker-diarization-community-1/"><strong>speaker-diarization-community-1</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Deepgram / AssemblyAI</div>
+              </td>
+              <td><a href="category/speech-to-text/">Speech-to-Text</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">CC-BY-4.0 / CC-BY-4.0</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">5.0M</td>
+              <td class="num">—</td>
+              <td class="num"><strong>57.7</strong></td>
+              <td><a href="can-it-run/macbook-16gb/speaker-diarization-community-1/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/speaker-diarization-community-1/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="whisper-large-v3 speech-to-text deepgram / assemblyai apache-2.0 apache-2.0"
+                data-cat="Speech-to-Text"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/whisper-large-v3/"><strong>whisper-large-v3</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Deepgram / AssemblyAI</div>
+              </td>
+              <td><a href="category/speech-to-text/">Speech-to-Text</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / Apache-2.0</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">3.1M</td>
+              <td class="num">—</td>
+              <td class="num"><strong>56.7</strong></td>
+              <td><a href="can-it-run/macbook-16gb/whisper-large-v3/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/whisper-large-v3/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="ace-music-v1-flash music &amp; audio gen suno / udio / elevenlabs sfx custom / unspecified custom / unspecified"
+                data-cat="Music &amp; Audio Gen"
+                data-comm="geo_or_revenue_cap">
+              <td>
+                <a href="models/ace-music-v1-flash/"><strong>ACE-Music-V1-Flash</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Suno / Udio / ElevenLabs SFX</div>
+              </td>
+              <td><a href="category/music-audio-gen/">Music &amp; Audio Gen</a></td>
+              <td><span class="badge badge-warning">Geo / Revenue Cap</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Custom / Unspecified / Custom / Unspecified</div></td>
+              <td class="mono">4 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">13.5k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>56.7</strong></td>
+              <td><a href="can-it-run/macbook-16gb/ace-music-v1-flash/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/ace-music-v1-flash/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="cohere-transcribe-03-2026 speech-to-text deepgram / assemblyai apache-2.0 apache-2.0"
+                data-cat="Speech-to-Text"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/cohere-transcribe-03-2026/"><strong>cohere-transcribe-03-2026</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Deepgram / AssemblyAI</div>
+              </td>
+              <td><a href="category/speech-to-text/">Speech-to-Text</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / Apache-2.0</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">81.4k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>56.6</strong></td>
+              <td><a href="can-it-run/macbook-16gb/cohere-transcribe-03-2026/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/cohere-transcribe-03-2026/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="skyreels-v2 video generation runway / sora film clips skywork open license (apache-2.0 based) skywork open license (commercial allowed)"
+                data-cat="Video Generation"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/skyreels-v2/"><strong>SkyReels-V2</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Runway / Sora Film Clips</div>
+              </td>
+              <td><a href="category/video-generation/">Video Generation</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Skywork Open License (Apache-2.0 based) / Skywork Open License (Commer</div></td>
+              <td class="mono">24 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 48GB+</div></td>
+              <td class="num">—</td>
+              <td class="num">7,889</td>
+              <td class="num"><strong>56.1</strong></td>
+              <td><a href="can-it-run/macbook-16gb/skyreels-v2/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/skyreels-v2/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="cogvideox 1.5 video generation runway / luma dream machine apache-2.0 cogvideox model license (registration / terms)"
+                data-cat="Video Generation"
+                data-comm="geo_or_revenue_cap">
+              <td>
+                <a href="models/cogvideox/"><strong>CogVideoX 1.5</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Runway / Luma Dream Machine</div>
+              </td>
+              <td><a href="category/video-generation/">Video Generation</a></td>
+              <td><span class="badge badge-warning">Geo / Revenue Cap</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / CogVideoX Model License (Reg</div></td>
+              <td class="mono">16 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 32GB+</div></td>
+              <td class="num">—</td>
+              <td class="num">13,421</td>
+              <td class="num"><strong>54.2</strong></td>
+              <td><a href="can-it-run/macbook-16gb/cogvideox/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/cogvideox/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="vibevoice-asr speech-to-text deepgram / assemblyai mit mit"
+                data-cat="Speech-to-Text"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/vibevoice-asr/"><strong>VibeVoice-ASR</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Deepgram / AssemblyAI</div>
+              </td>
+              <td><a href="category/speech-to-text/">Speech-to-Text</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">MIT / MIT</div></td>
+              <td class="mono">24 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 32GB+</div></td>
+              <td class="num">725.5k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>53.7</strong></td>
+              <td><a href="can-it-run/macbook-16gb/vibevoice-asr/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/vibevoice-asr/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="parakeet-tdt-0.6b-v3 speech-to-text deepgram / assemblyai cc-by-4.0 cc-by-4.0"
+                data-cat="Speech-to-Text"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/parakeet-tdt-0-6b-v3/"><strong>parakeet-tdt-0.6b-v3</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Deepgram / AssemblyAI</div>
+              </td>
+              <td><a href="category/speech-to-text/">Speech-to-Text</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">CC-BY-4.0 / CC-BY-4.0</div></td>
+              <td class="mono">4 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">447.7k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>52.6</strong></td>
+              <td><a href="can-it-run/macbook-16gb/parakeet-tdt-0-6b-v3/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/parakeet-tdt-0-6b-v3/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="qwen3-asr speech-to-text deepgram nova / whisper api apache-2.0 apache-2.0"
+                data-cat="Speech-to-Text"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/qwen3-asr/"><strong>Qwen3-ASR</strong></a>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Deepgram Nova / Whisper API</div>
+              </td>
+              <td><a href="category/speech-to-text/">Speech-to-Text</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / Apache-2.0</div></td>
+              <td class="mono">4 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">—</td>
+              <td class="num">4,063</td>
+              <td class="num"><strong>51.1</strong></td>
+              <td><a href="can-it-run/macbook-16gb/qwen3-asr/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/qwen3-asr/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="sulphur-2-base video generation sora / runway / kling custom / unspecified custom / unspecified"
+                data-cat="Video Generation"
+                data-comm="geo_or_revenue_cap">
+              <td>
+                <a href="models/sulphur-2-base/"><strong>Sulphur-2-base</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Sora / Runway / Kling</div>
+              </td>
+              <td><a href="category/video-generation/">Video Generation</a></td>
+              <td><span class="badge badge-warning">Geo / Revenue Cap</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Custom / Unspecified / Custom / Unspecified</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">81.3k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>50.0</strong></td>
+              <td><a href="can-it-run/macbook-16gb/sulphur-2-base/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/sulphur-2-base/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="supertonic-3 voice cloning elevenlabs / openai tts openrail openrail"
+                data-cat="Voice Cloning"
+                data-comm="geo_or_revenue_cap">
+              <td>
+                <a href="models/supertonic-3/"><strong>supertonic-3</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: ElevenLabs / OpenAI TTS</div>
+              </td>
+              <td><a href="category/voice-cloning/">Voice Cloning</a></td>
+              <td><span class="badge badge-warning">Geo / Revenue Cap</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">openrail / openrail</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">136.3k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>49.4</strong></td>
+              <td><a href="can-it-run/macbook-16gb/supertonic-3/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/supertonic-3/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="ace-step1.5 music &amp; audio gen suno / udio / elevenlabs sfx mit mit"
+                data-cat="Music &amp; Audio Gen"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/ace-step1-5/"><strong>Ace-Step1.5</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Suno / Udio / ElevenLabs SFX</div>
+              </td>
+              <td><a href="category/music-audio-gen/">Music &amp; Audio Gen</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">MIT / MIT</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">135.2k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>49.3</strong></td>
+              <td><a href="can-it-run/macbook-16gb/ace-step1-5/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/ace-step1-5/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="yue2-3b music &amp; audio gen suno / udio / elevenlabs sfx open / review repo cc-by-nc-4.0"
+                data-cat="Music &amp; Audio Gen"
+                data-comm="split_non_commercial">
+              <td>
+                <a href="models/yue2-3b/"><strong>YuE2-3B</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Suno / Udio / ElevenLabs SFX</div>
+              </td>
+              <td><a href="category/music-audio-gen/">Music &amp; Audio Gen</a></td>
+              <td><span class="badge badge-danger">Split: Non-Commercial Weights</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Open / Review Repo / CC-BY-NC-4.0</div></td>
+              <td class="mono">12 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 24GB+</div></td>
+              <td class="num">18.2k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>49.2</strong></td>
+              <td><a href="can-it-run/macbook-16gb/yue2-3b/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/yue2-3b/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="s2-pro text-to-speech elevenlabs / openai tts open / review repo other"
+                data-cat="Text-to-Speech"
+                data-comm="split_non_commercial">
+              <td>
+                <a href="models/s2-pro/"><strong>s2-pro</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: ElevenLabs / OpenAI TTS</div>
+              </td>
+              <td><a href="category/text-to-speech/">Text-to-Speech</a></td>
+              <td><span class="badge badge-danger">Split: Non-Commercial Weights</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Open / Review Repo / OTHER</div></td>
+              <td class="mono">12 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 24GB+</div></td>
+              <td class="num">74.0k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>48.9</strong></td>
+              <td><a href="can-it-run/macbook-16gb/s2-pro/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/s2-pro/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="seamless-m4t-v2-large speech-to-text deepgram / assemblyai open / review repo cc-by-nc-4.0"
+                data-cat="Speech-to-Text"
+                data-comm="split_non_commercial">
+              <td>
+                <a href="models/seamless-m4t-v2-large/"><strong>seamless-m4t-v2-large</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Deepgram / AssemblyAI</div>
+              </td>
+              <td><a href="category/speech-to-text/">Speech-to-Text</a></td>
+              <td><span class="badge badge-danger">Split: Non-Commercial Weights</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Open / Review Repo / CC-BY-NC-4.0</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">376.7k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>47.6</strong></td>
+              <td><a href="can-it-run/macbook-16gb/seamless-m4t-v2-large/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/seamless-m4t-v2-large/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="minimax-music3 music &amp; audio gen suno / udio / elevenlabs sfx custom / unspecified custom / unspecified"
+                data-cat="Music &amp; Audio Gen"
+                data-comm="geo_or_revenue_cap">
+              <td>
+                <a href="models/minimax-music3/"><strong>MiniMax-Music3</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Suno / Udio / ElevenLabs SFX</div>
+              </td>
+              <td><a href="category/music-audio-gen/">Music &amp; Audio Gen</a></td>
+              <td><span class="badge badge-warning">Geo / Revenue Cap</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Custom / Unspecified / Custom / Unspecified</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">5.8k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>47.2</strong></td>
+              <td><a href="can-it-run/macbook-16gb/minimax-music3/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/minimax-music3/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="vibevoice-realtime-0.5b voice cloning elevenlabs / openai tts mit mit"
+                data-cat="Voice Cloning"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/vibevoice-realtime-0-5b/"><strong>VibeVoice-Realtime-0.5B</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: ElevenLabs / OpenAI TTS</div>
+              </td>
+              <td><a href="category/voice-cloning/">Voice Cloning</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">MIT / MIT</div></td>
+              <td class="mono">4 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">60.3k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>44.0</strong></td>
+              <td><a href="can-it-run/macbook-16gb/vibevoice-realtime-0-5b/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/vibevoice-realtime-0-5b/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="stable-video-diffusion-img2vid video generation runway / veo / pika custom / unspecified custom / unspecified"
+                data-cat="Video Generation"
+                data-comm="geo_or_revenue_cap">
+              <td>
+                <a href="models/stable-video-diffusion-img2vid/"><strong>stable-video-diffusion-img2vid</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Runway / Veo / Pika</div>
+              </td>
+              <td><a href="category/video-generation/">Video Generation</a></td>
+              <td><span class="badge badge-warning">Geo / Revenue Cap</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Custom / Unspecified / Custom / Unspecified</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">45.3k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>42.9</strong></td>
+              <td><a href="can-it-run/macbook-16gb/stable-video-diffusion-img2vid/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/stable-video-diffusion-img2vid/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="stable-audio-open-1.0 music &amp; audio gen suno / udio / elevenlabs sfx custom / unspecified custom / unspecified"
+                data-cat="Music &amp; Audio Gen"
+                data-comm="geo_or_revenue_cap">
+              <td>
+                <a href="models/stable-audio-open-1-0/"><strong>stable-audio-open-1.0</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Suno / Udio / ElevenLabs SFX</div>
+              </td>
+              <td><a href="category/music-audio-gen/">Music &amp; Audio Gen</a></td>
+              <td><span class="badge badge-warning">Geo / Revenue Cap</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Custom / Unspecified / Custom / Unspecified</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">21.4k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>42.9</strong></td>
+              <td><a href="can-it-run/macbook-16gb/stable-audio-open-1-0/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/stable-audio-open-1-0/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="wan2.2-ti2v-5b video generation sora / runway / kling apache-2.0 apache-2.0"
+                data-cat="Video Generation"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/wan2-2-ti2v-5b/"><strong>Wan2.2-TI2V-5B</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: Sora / Runway / Kling</div>
+              </td>
+              <td><a href="category/video-generation/">Video Generation</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / Apache-2.0</div></td>
+              <td class="mono">12 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 24GB+</div></td>
+              <td class="num">22.4k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>41.7</strong></td>
+              <td><a href="can-it-run/macbook-16gb/wan2-2-ti2v-5b/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/wan2-2-ti2v-5b/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="bark text-to-speech elevenlabs / openai tts mit mit"
+                data-cat="Text-to-Speech"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/bark/"><strong>bark</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: ElevenLabs / OpenAI TTS</div>
+              </td>
+              <td><a href="category/text-to-speech/">Text-to-Speech</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">MIT / MIT</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">11.7k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>40.7</strong></td>
+              <td><a href="can-it-run/macbook-16gb/bark/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/bark/">RTX 8GB?</a></td>
+            </tr>
+            
+            <tr data-search="csm-1b text-to-speech elevenlabs / openai tts apache-2.0 apache-2.0"
+                data-cat="Text-to-Speech"
+                data-comm="commercial_safe">
+              <td>
+                <a href="models/csm-1b/"><strong>csm-1b</strong></a> <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>
+                <div style="font-size:12px;color:var(--muted);">Replaces: ElevenLabs / OpenAI TTS</div>
+              </td>
+              <td><a href="category/text-to-speech/">Text-to-Speech</a></td>
+              <td><span class="badge badge-success">Commercial-Safe (US &amp; EU)</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">Apache-2.0 / Apache-2.0</div></td>
+              <td class="mono">8 GB min<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac 16GB+</div></td>
+              <td class="num">4.8k</td>
+              <td class="num">—</td>
+              <td class="num"><strong>39.9</strong></td>
+              <td><a href="can-it-run/macbook-16gb/csm-1b/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/csm-1b/">RTX 8GB?</a></td>
+            </tr>
+            </tbody>
+        </table>
+      </div>
+    </section>
+
+    
+    <div class="sponsor-slot">
+      <div>
+        <strong>Run Wan 2.2 or LTX-2.5 without buying a GPU:</strong> <span class="mono">RTX 4090 from ~$0.35/hr</span>
+        <div class="sponsor-meta">Affiliate disclosure: Some hardware and cloud GPU links may earn a commission at no extra cost to you.</div>
+      </div>
+      <div class="btn-row" style="margin-top:0;">
+        <a class="btn btn-primary" href="https://www.runpod.io/?ref=YOUR_AFFILIATE_ID" target="_blank" rel="sponsored noopener">Launch on RunPod Cloud GPUs &rarr;</a>
+        <a class="btn" href="https://vast.ai/?ref_id=YOUR_AFFILIATE_ID" target="_blank" rel="sponsored noopener">Vast.ai Spot GPUs</a>
+      </div>
+    </div>
+    
+    
+
+    <section>
+      <h2>Popular Head-to-Head Comparisons</h2>
+      <div class="pill-grid"><a class="pill-link" href="compare/cogvideox-vs-hunyuanvideo/">CogVideoX 1.5 vs HunyuanVideo</a><a class="pill-link" href="compare/cogvideox-vs-ltx-2-3/">CogVideoX 1.5 vs LTX-2.3</a><a class="pill-link" href="compare/cogvideox-vs-ltx-2-5/">CogVideoX 1.5 vs LTX-2.5</a><a class="pill-link" href="compare/cogvideox-vs-ltx-video/">CogVideoX 1.5 vs LTX-Video / LTX-2</a><a class="pill-link" href="compare/cogvideox-vs-skyreels-v2/">CogVideoX 1.5 vs SkyReels-V2</a><a class="pill-link" href="compare/cogvideox-vs-stable-video-diffusion-img2vid/">CogVideoX 1.5 vs stable-video-diffusion-img2vid</a><a class="pill-link" href="compare/cogvideox-vs-stable-video-diffusion-img2vid-xt/">CogVideoX 1.5 vs stable-video-diffusion-img2vid-xt</a><a class="pill-link" href="compare/cogvideox-vs-sulphur-2-base/">CogVideoX 1.5 vs Sulphur-2-base</a><a class="pill-link" href="compare/cogvideox-vs-wan-2-2/">CogVideoX 1.5 vs Wan 2.2</a><a class="pill-link" href="compare/cogvideox-vs-wan2-1-t2v-14b/">CogVideoX 1.5 vs Wan2.1-T2V-14B</a><a class="pill-link" href="compare/cogvideox-vs-wan2-2-ti2v-5b/">CogVideoX 1.5 vs Wan2.2-TI2V-5B</a><a class="pill-link" href="compare/hunyuanvideo-vs-ltx-2-3/">HunyuanVideo vs LTX-2.3</a><a class="pill-link" href="compare/hunyuanvideo-vs-ltx-2-5/">HunyuanVideo vs LTX-2.5</a><a class="pill-link" href="compare/hunyuanvideo-vs-ltx-video/">HunyuanVideo vs LTX-Video / LTX-2</a><a class="pill-link" href="compare/hunyuanvideo-vs-skyreels-v2/">HunyuanVideo vs SkyReels-V2</a></div>
+      <div class="btn-row"><a class="btn" href="compare/">Browse All 371 Comparisons &rarr;</a></div>
+    </section>
+    
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Open Voice &amp; Video AI Radar</strong> · Automated daily index of open-source Voice, Video &amp; Music AI models (Hugging Face, GitHub, arXiv).
+        <br />Always verify official repository LICENSE files before commercial distribution. Some cloud GPU &amp; hardware links are affiliate links. Updated 2026-12-22.
+      </div>
+      <div>
+        <a href="about/">About</a> ·
+        <a href="privacy/">Privacy Policy</a> ·
+        <a href="contact/">Contact</a> ·
+        <a href="alerts/">Pro Alerts</a> ·
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  
+    <script>
+      (function(){
+        const s = document.getElementById('home-search');
+        const c = document.getElementById('home-cat');
+        const cm = document.getElementById('home-comm');
+        const rows = Array.from(document.querySelectorAll('#home-tbody tr'));
+        function apply(){
+          const q = (s.value || '').trim().toLowerCase();
+          rows.forEach(r => {
+            const okQ = !q || r.dataset.search.includes(q);
+            const okC = c.value === 'ALL' || r.dataset.cat === c.value;
+            const okM = !cm.checked || r.dataset.comm === 'commercial_safe';
+            r.style.display = (okQ && okC && okM) ? '' : 'none';
+          });
+        }
+        s.addEventListener('input', apply);
+        c.addEventListener('change', apply);
+        cm.addEventListener('change', apply);
+      })();
+    </script>
+    
+</body>
+</html>

@@ -71,6 +71,10 @@ SITE_URL = (MONETIZATION.get("site_url") or "https://voicevideoradar.com").rstri
 CONTACT_EMAIL = MONETIZATION.get("contact_email") or "hello@voicevideoradar.com"
 GITHUB_REPO = (MONETIZATION.get("github_repo") or "cvthakkar87/open-media-ai-radar").strip("/")
 INDEX_LONG_TAIL = bool((MONETIZATION.get("seo") or {}).get("index_long_tail_pages", False))
+EDITORIAL_DISCLOSURE = (
+    MONETIZATION.get("editorial_disclosure")
+    or "Sponsor placements and referral links never influence model rankings, momentum scores, or license verdicts."
+)
 
 DEVICES = [
     {
@@ -137,9 +141,9 @@ def esc(val: Any) -> str:
     return html.escape(str(val if val is not None else ""), quote=True)
 
 
-def fmt_num(n: int) -> str:
+def fmt_num(n: int | None) -> str:
     if not n:
-        return "—"
+        return "Not verified yet"
     if n >= 1_000_000:
         return f"{n / 1_000_000:.1f}M"
     if n >= 1_000:
@@ -147,14 +151,76 @@ def fmt_num(n: int) -> str:
     return str(n)
 
 
+def fmt_stars(gh: dict[str, Any]) -> str:
+    stars = int(gh.get("stars") or 0)
+    if stars > 0:
+        return f"{stars:,}"
+    return "Not verified yet"
+
+
+def fmt_vram_floor(m: dict[str, Any]) -> str:
+    min_v = m.get("min_vram_gb")
+    if min_v is None:
+        return "Not verified yet"
+    if min_v == 0:
+        return "CPU / 0 GB"
+    return f"{min_v} GB min"
+
+
+def fmt_vram_pair(m: dict[str, Any]) -> str:
+    min_v = m.get("min_vram_gb")
+    rec_v = m.get("recommended_vram_gb")
+    if min_v is None or rec_v is None:
+        return "Not verified yet"
+    return f"{min_v} / {rec_v} GB"
+
+
+def fmt_mac_ram(m: dict[str, Any]) -> str:
+    mac_r = m.get("mac_ram_gb")
+    if mac_r is None:
+        return "Mac RAM: Not verified yet"
+    return f"Mac {mac_r} GB+"
+
+
+def get_license_source_url(m: dict[str, Any]) -> str:
+    url = (m.get("license_source_url") or "").strip()
+    if url.startswith("https://"):
+        return url
+    if m.get("huggingface_id"):
+        return f"https://huggingface.co/{m['huggingface_id']}/blob/main/README.md"
+    if m.get("github_repo"):
+        return f"https://github.com/{m['github_repo']}/blob/HEAD/LICENSE"
+    return f"{SITE_URL}/about/"
+
+
 def license_badge(status: str) -> tuple[str, str]:
     if status == "commercial_safe":
         return "Commercial-Safe (US & EU)", "badge-success"
+    if status == "needs_review":
+        return "Needs Review", "badge-warning"
     if status == "geo_or_revenue_cap":
         return "Geo / Revenue Cap", "badge-warning"
     if status == "split_non_commercial":
         return "Split: Non-Commercial Weights", "badge-danger"
     return "Legacy Non-Commercial Trap", "badge-danger"
+
+
+def render_license_verdict(m: dict[str, Any], show_licenses: bool = True) -> str:
+    lbl, cls = license_badge(m["commercial_status"])
+    src_url = get_license_source_url(m)
+    checked = m.get("license_checked_at") or TODAY_ISO
+    lic_line = ""
+    if show_licenses:
+        code_l = m.get("code_license") or "Not verified yet"
+        weights_l = m.get("weights_license") or "Not verified yet"
+        lic_line = f'<div class="lic-meta">{esc(code_l)} / {esc(str(weights_l)[:34])}</div>'
+    return (
+        f'<span class="badge {cls}">{esc(lbl)}</span>'
+        f"{lic_line}"
+        f'<div class="lic-meta">'
+        f'<a href="{esc(src_url)}" target="_blank" rel="noopener">Official LICENSE &nearr;</a>'
+        f" &middot; Checked: {esc(checked)}</div>"
+    )
 
 
 def fit_info(fit: str) -> tuple[str, str, str, str]:
@@ -171,6 +237,13 @@ def fit_info(fit: str) -> tuple[str, str, str, str]:
             "badge-warning",
             "verdict-tight",
             "Can run locally using 4-bit/FP8 quantization, CPU offload, or smaller checkpoints. Close heavy apps first.",
+        )
+    if fit == "unknown":
+        return (
+            "Not verified yet",
+            "badge-neutral",
+            "verdict-unknown",
+            "Verified parameter count or VRAM floor is not yet available from the official model card. Check the official repository before downloading.",
         )
     return (
         "NO — Needs Cloud GPU",
@@ -301,10 +374,21 @@ def render_flag_error_bar(subject: str, rel_path: str, is_auto_estimated: bool =
 
 
 def build_quantization_vram_table(m: dict[str, Any]) -> str:
-    min_v = int(m["min_vram_gb"])
-    rec_v = int(m["recommended_vram_gb"])
-    mac_r = int(m["mac_ram_gb"])
+    min_v = m.get("min_vram_gb")
+    rec_v = m.get("recommended_vram_gb")
+    mac_r = m.get("mac_ram_gb")
     params_b = m.get("estimated_params_b")
+
+    if min_v is None or rec_v is None or mac_r is None:
+        src_url = get_license_source_url(m)
+        return f"""
+        <h2>VRAM &amp; RAM Requirements <span class="badge badge-neutral" style="vertical-align:middle;margin-left:6px;">Not verified yet</span></h2>
+        <div class="card">
+          <p style="margin:0;color:var(--muted);">
+            <strong>Not verified yet.</strong> No verified <code>safetensors</code> parameter count or curated VRAM benchmark is published for this model yet. We do not guess hardware requirements—check the <a href="{esc(src_url)}" target="_blank" rel="noopener">official model card &nearr;</a> or flag a real benchmark via GitHub below.
+          </p>
+        </div>
+        """
 
     if min_v == 0:
         fp16_v = "2–4 GB VRAM (or CPU RAM)"
@@ -318,12 +402,12 @@ def build_quantization_vram_table(m: dict[str, Any]) -> str:
         fp8_v = f"~{fp8_est} GB VRAM"
         q4_v = f"~{q4_est} GB VRAM (with offload)" if q4_est >= 8 else f"~{q4_est} GB VRAM"
 
-    prov_label = "Heuristic Auto-Estimate" if m.get("auto_discovered") else "Curated Baseline Estimate"
+    prov_label = m.get("vram_source") or ("Heuristic Auto-Estimate" if m.get("auto_discovered") else "Curated Baseline Estimate")
     comfy_txt = "Supported (GGUF / FP8 nodes available)" if m.get("supports_comfyui") else "Python / CLI / vLLM runtime"
     return f"""
     <h2>Quantization-Adjusted VRAM &amp; RAM Breakdown <span class="badge badge-neutral" style="vertical-align:middle;margin-left:6px;">{esc(prov_label)}</span></h2>
     <div class="table-wrap">
-      <table>
+      <table class="responsive-cards">
         <thead>
           <tr>
             <th>Precision / Format</th>
@@ -335,21 +419,21 @@ def build_quantization_vram_table(m: dict[str, Any]) -> str:
         <tbody>
           <tr>
             <td><strong>FP16 / BF16 (Full Weights)</strong></td>
-            <td class="mono">{esc(fp16_v)}</td>
-            <td class="mono">{max(mac_r, 16)} GB+</td>
-            <td>Maximum quality; cloud GPUs ({esc(m['cloud_gpu_tier'])}) or 24 GB+ local cards</td>
+            <td class="mono" data-label="NVIDIA VRAM">{esc(fp16_v)}</td>
+            <td class="mono" data-label="Mac Unified RAM">{max(mac_r, 16)} GB+</td>
+            <td data-label="Best For">Maximum quality; cloud GPUs ({esc(m['cloud_gpu_tier'])}) or 24 GB+ local cards</td>
           </tr>
           <tr>
             <td><strong>FP8 / Int8 Quantized</strong></td>
-            <td class="mono">{esc(fp8_v)}</td>
-            <td class="mono">{mac_r} GB+</td>
-            <td>Near-lossless consumer sweet spot ({esc(comfy_txt)})</td>
+            <td class="mono" data-label="NVIDIA VRAM">{esc(fp8_v)}</td>
+            <td class="mono" data-label="Mac Unified RAM">{mac_r} GB+</td>
+            <td data-label="Best For">Near-lossless consumer sweet spot ({esc(comfy_txt)})</td>
           </tr>
           <tr>
             <td><strong>Q4 / GGUF + CPU Offload</strong></td>
-            <td class="mono">{esc(q4_v)}</td>
-            <td class="mono">{max(8, min(mac_r, 16))} GB+</td>
-            <td>Minimum local floor on consumer laptops &amp; 8–16 GB cards (slower generation)</td>
+            <td class="mono" data-label="NVIDIA VRAM">{esc(q4_v)}</td>
+            <td class="mono" data-label="Mac Unified RAM">{max(8, min(mac_r, 16))} GB+</td>
+            <td data-label="Best For">Minimum local floor on consumer laptops &amp; 8–16 GB cards (slower generation)</td>
           </tr>
         </tbody>
       </table>
@@ -374,7 +458,7 @@ def build_quickstart_block(m: dict[str, Any]) -> str:
     if m.get("supports_comfyui"):
         lines.append("")
         lines.append("# ComfyUI tip: place quantized FP8/GGUF weights in ComfyUI/models/ and restart ComfyUI.")
-    snippet = "\n".join(lines) if lines else f"# Visit official model page for installation instructions."
+    snippet = "\n".join(lines) if lines else "# Visit official model page for installation instructions."
     code_id = f"qs-{m['slug']}"
     return f"""
     <h2>Quickstart Commands</h2>
@@ -385,6 +469,42 @@ def build_quickstart_block(m: dict[str, Any]) -> str:
       </div>
       <pre id="{esc(code_id)}">{esc(snippet)}</pre>
     </div>
+    """
+
+
+def render_newsletter_section() -> str:
+    nl = MONETIZATION.get("newsletter") or {}
+    headline = nl.get("headline") or "New commercial-safe models, once a week. No spam."
+    connected = bool(nl.get("connected"))
+    action_url = (nl.get("form_action_url") or "").strip()
+    if connected and action_url:
+        return f"""
+        <section class="newsletter-card" aria-label="Weekly Email Digest">
+          <div>
+            <div class="kpi-label">Weekly Commercial-Safe Digest</div>
+            <h2 style="margin:6px 0 4px;">{esc(headline)}</h2>
+            <div style="font-size:13.5px;color:var(--muted);">One concise email summarizing newly audited Apache-2.0 / MIT voice, video, and music drops plus license changes.</div>
+          </div>
+          <form class="newsletter-form" action="{esc(action_url)}" method="post" target="_blank">
+            <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" />
+            <button type="submit" class="btn btn-primary">Subscribe Free &rarr;</button>
+          </form>
+        </section>
+        """
+    # Honest non-fake fallback when no email provider is connected yet
+    mailto_nl = f"mailto:{CONTACT_EMAIL}?subject=" + urllib.parse.quote("Weekly Digest — VoiceVideoRadar")
+    return f"""
+    <section class="newsletter-card" aria-label="Weekly Email Digest">
+      <div>
+        <div class="kpi-label">Weekly Commercial-Safe Digest</div>
+        <h2 style="margin:6px 0 4px;">{esc(headline)}</h2>
+        <div style="font-size:13.5px;color:var(--muted);">Automated weekly signup is launching soon (no email provider connected yet—we don't use fake forms). Email us to join the early list or watch our GitHub repo for daily updates.</div>
+      </div>
+      <div class="btn-row" style="margin-top:0;">
+        <a class="btn btn-primary" href="{esc(mailto_nl)}">Join Early via Email &rarr;</a>
+        <a class="btn" href="https://github.com/{esc(GITHUB_REPO)}" target="_blank" rel="noopener">Watch GitHub Diffs</a>
+      </div>
+    </section>
     """
 
 
@@ -487,7 +607,7 @@ def render_page(
     <div class="container footer-grid">
       <div>
         <strong>{esc(SITE_NAME)}</strong> · Automated daily index of open-source Voice, Video &amp; Music AI models (Hugging Face, GitHub, arXiv).
-        <br />Always verify official repository LICENSE files before commercial distribution. Some cloud GPU links are affiliate links. Updated {TODAY_ISO}.
+        <br />{esc(EDITORIAL_DISCLOSURE)} Always verify official repository LICENSE files before commercial use. Checked: {TODAY_ISO}.
       </div>
       <div>
         <a href="{esc(root_prefix)}about/">About</a> ·
@@ -566,41 +686,42 @@ def generate_homepage(data: dict[str, Any], pairs: list[tuple[dict[str, Any], di
     kpi_html = f"""
     <div class="grid grid-4" style="margin-bottom:20px;">
       <div class="card"><div class="kpi-label">HF Downloads (30d)</div><div class="kpi-value">{fmt_num(stats['total_hf_downloads_30d'])}</div><div class="kpi-sub">Live weight pulls across open repos</div></div>
-      <div class="card"><div class="kpi-label">Tracked Models</div><div class="kpi-value">{stats['total_models']}</div><div class="kpi-sub">{auto_count} auto-discovered via HF Agent</div></div>
-      <div class="card"><div class="kpi-label">Commercial-Safe</div><div class="kpi-value">{stats['commercial_safe_count']} / {stats['total_models']}</div><div class="kpi-sub">{stats['non_commercial_trap_count']} NC traps · {stats['geo_or_rev_cap_count']} geo/rev caps</div></div>
+      <div class="card"><div class="kpi-label">Model Families</div><div class="kpi-value">{stats['total_models']}</div><div class="kpi-sub">{stats.get('merged_variants_count', 0)} checkpoints grouped inside pages</div></div>
+      <div class="card"><div class="kpi-label">Commercial-Safe</div><div class="kpi-value">{stats['commercial_safe_count']} / {stats['total_models']}</div><div class="kpi-sub">{stats.get('needs_review_count', 0)} Needs Review · {stats['non_commercial_trap_count']} NC traps</div></div>
       <div class="card"><div class="kpi-label">{pages_kpi_lbl}</div><div class="kpi-value">{pages_kpi_val}</div><div class="kpi-sub">{pages_kpi_sub}</div></div>
     </div>
     """
 
-    hw_pills = "".join(
-        f'<a class="pill-link" href="hardware/{d["slug"]}/"><strong>{esc(d["short"])}</strong> · {esc(d["spec"].split("·")[0].strip())}</a>'
-        for d in DEVICES
-    )
-
     rows_html = []
     for m in models:
-        lbl, cls = license_badge(m["commercial_status"])
         gh = m["live_metrics"]["github"]
         hf = m["live_metrics"]["huggingface"]
-        vram_txt = "CPU / 0 GB" if m["min_vram_gb"] == 0 else f'{m["min_vram_gb"]} GB min'
+        vram_txt = fmt_vram_floor(m)
+        mac_txt = fmt_mac_ram(m)
+        var_count = len(m.get("variants") or [])
+        var_tag = f' <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">+{var_count} variant{"s" if var_count != 1 else ""}</span>' if var_count else ""
         auto_tag = ' <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">HF Auto</span>' if m.get("auto_discovered") else ""
-        stars_disp = f"{gh['stars']:,}" if gh["stars"] > 0 else "—"
+        stars_disp = fmt_stars(gh)
+        hf_disp = fmt_num(hf["downloads_30d"])
+        hw_fit_map = m.get("hardware_fit") or {}
+        fit_keys = ",".join(k for k, v in hw_fit_map.items() if v in ("smooth", "tight"))
         rows_html.append(
             f"""
-            <tr data-search="{esc((m['name'] + ' ' + m['category'] + ' ' + m['replaces_saas'] + ' ' + m['code_license'] + ' ' + m['weights_license']).lower())}"
+            <tr data-search="{esc((m['name'] + ' ' + m['category'] + ' ' + m['replaces_saas'] + ' ' + str(m['code_license']) + ' ' + str(m['weights_license'])).lower())}"
                 data-cat="{esc(m['category'])}"
-                data-comm="{esc(m['commercial_status'])}">
+                data-comm="{esc(m['commercial_status'])}"
+                data-hw="{esc(fit_keys)}">
               <td>
-                <a href="models/{m['slug']}/"><strong>{esc(m['name'])}</strong></a>{auto_tag}
+                <a href="models/{m['slug']}/"><strong>{esc(m['name'])}</strong></a>{var_tag}{auto_tag}
                 <div style="font-size:12px;color:var(--muted);">Replaces: {esc(m['replaces_saas'])}</div>
               </td>
-              <td><a href="category/{CATEGORY_SLUGS[m['category']]}/">{esc(m['category'])}</a></td>
-              <td><span class="badge {cls}">{esc(lbl)}</span><div style="font-size:12px;color:var(--muted);margin-top:3px;">{esc(m['code_license'])} / {esc(m['weights_license'][:28])}</div></td>
-              <td class="mono">{esc(vram_txt)}<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">Mac {m['mac_ram_gb']}GB+</div></td>
-              <td class="num">{fmt_num(hf['downloads_30d'])}</td>
-              <td class="num">{stars_disp}</td>
-              <td class="num"><strong>{m['live_metrics']['momentum_score']}</strong></td>
-              <td><a href="can-it-run/macbook-16gb/{m['slug']}/">Mac 16GB?</a> · <a href="can-it-run/rtx-4060-8gb/{m['slug']}/">RTX 8GB?</a></td>
+              <td data-label="Category"><a href="category/{CATEGORY_SLUGS[m['category']]}/">{esc(m['category'])}</a></td>
+              <td data-label="License Verdict">{render_license_verdict(m)}</td>
+              <td class="mono" data-label="Hardware">{esc(vram_txt)}<div style="font-size:12px;color:var(--muted);font-family:var(--font-sans);">{esc(mac_txt)}</div></td>
+              <td class="num" data-label="HF 30d">{esc(hf_disp)}</td>
+              <td class="num" data-label="GitHub Stars">{esc(stars_disp)}</td>
+              <td class="num" data-label="Score"><strong>{m['live_metrics']['momentum_score']}</strong></td>
+              <td data-label="Quick Fit"><a href="can-it-run/macbook-16gb/{m['slug']}/">Mac 16GB?</a> &middot; <a href="can-it-run/rtx-4060-8gb/{m['slug']}/">RTX 8GB?</a></td>
             </tr>
             """
         )
@@ -613,33 +734,76 @@ def generate_homepage(data: dict[str, Any], pairs: list[tuple[dict[str, Any], di
 
     body = f"""
     <section style="padding:24px 0 8px;">
-      <h1>Open Voice, Audio &amp; Video AI Model Radar ({YEAR})</h1>
+      <h1>Find open-source voice and video AI you can legally sell with &mdash; and actually run on your Mac or GPU.</h1>
       <p class="lead">
-        Compare open-source alternatives to ElevenLabs, Sora, Runway, Suno, and Deepgram—auto-discovered from Hugging Face and audited daily for non-commercial weight traps, EU/UK geographic bans, and exact Mac/GPU compatibility.
+        Audited daily from Hugging Face, GitHub, and arXiv. Every license verdict links to its official source file, ambiguous terms are flagged <strong>Needs Review</strong>, and missing benchmarks are labeled honestly instead of guessed.
       </p>
       {kpi_html}
     </section>
 
-    <section class="card" style="margin-bottom:22px;">
-      <h2 style="margin-top:0;">Can My Machine Run It? — Browse by Hardware</h2>
-      <p style="font-size:13.5px;color:var(--muted);margin-top:0;">Pick your laptop, Mac, or GPU to see every voice, music, and video AI model that runs locally vs. needs cloud compute.</p>
-      <div class="pill-grid">{hw_pills}</div>
+    <section class="start-here" aria-label="Start Here Guided Path">
+      <div class="kpi-label">Start Here &mdash; 3 Quick Choices</div>
+      <h2 style="margin:6px 0 4px;">Narrow down the right model in 10 seconds</h2>
+      <div class="start-grid">
+        <div>
+          <div class="choice-label">1. What I want to make</div>
+          <div class="choice-group" id="sh-cat">
+            <button type="button" class="choice-pill active" data-val="ALL" data-slug="">Anything</button>
+            <button type="button" class="choice-pill" data-val="Voice Cloning" data-slug="voice-cloning">Voice Cloning</button>
+            <button type="button" class="choice-pill" data-val="Text-to-Speech" data-slug="text-to-speech">Text-to-Speech</button>
+            <button type="button" class="choice-pill" data-val="Video Generation" data-slug="video-generation">Video</button>
+            <button type="button" class="choice-pill" data-val="Music &amp; Audio Gen" data-slug="music-audio-gen">Music</button>
+            <button type="button" class="choice-pill" data-val="Speech-to-Text" data-slug="speech-to-text">Speech-to-Text</button>
+          </div>
+        </div>
+        <div>
+          <div class="choice-label">2. My machine</div>
+          <div class="choice-group" id="sh-hw">
+            <button type="button" class="choice-pill active" data-val="cloud" data-slug="">Cloud / Any GPU</button>
+            <button type="button" class="choice-pill" data-val="mac16" data-slug="macbook-16gb">Mac 16 GB</button>
+            <button type="button" class="choice-pill" data-val="mac32" data-slug="mac-studio-32gb">Mac 32 GB+</button>
+            <button type="button" class="choice-pill" data-val="rtx8" data-slug="rtx-4060-8gb">RTX 8 GB</button>
+            <button type="button" class="choice-pill" data-val="rtx16" data-slug="rtx-4080-16gb">RTX 16 GB</button>
+            <button type="button" class="choice-pill" data-val="rtx24" data-slug="rtx-4090-24gb">RTX 24 GB+</button>
+            <button type="button" class="choice-pill" data-val="cpu" data-slug="cpu-laptop">CPU Laptop</button>
+          </div>
+        </div>
+        <div>
+          <div class="choice-label">3. Do I plan to sell with it?</div>
+          <div class="choice-group" id="sh-sell">
+            <button type="button" class="choice-pill active" data-val="1">Yes &mdash; Commercial-Safe Only</button>
+            <button type="button" class="choice-pill" data-val="0">No / Personal &amp; Research</button>
+          </div>
+        </div>
+      </div>
+      <div class="start-results">
+        <div id="sh-summary">Showing matching models below.</div>
+        <div class="btn-row" style="margin-top:0;" id="sh-links">
+          <a class="btn btn-primary" id="sh-jump-table" href="#model-index">Jump to Matching Models &darr;</a>
+          <a class="btn" id="sh-cat-link" href="category/video-generation/" style="display:none;">Open Category Guide &rarr;</a>
+          <a class="btn" id="sh-hw-link" href="hardware/">Open Hardware Hub &rarr;</a>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>Live Open Model Index ({len(models)} Models)</h2>
+    <section id="model-index">
+      <h2>Live Open Model Index ({len(models)} Model Families)</h2>
       <div class="filter-bar">
         <input id="home-search" type="search" placeholder="Filter by model, 'ElevenLabs', 'Sora', 'Suno', Apache-2.0..." />
         <select id="home-cat">
           <option value="ALL">All Categories</option>
           {"".join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in CATEGORY_SLUGS)}
         </select>
+        <select id="home-hw">
+          <option value="cloud">Any Machine / Cloud GPU</option>
+          {"".join(f'<option value="{esc(d["key"])}">Fits {esc(d["short"])}</option>' for d in DEVICES)}
+        </select>
         <label style="font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-          <input id="home-comm" type="checkbox" /> Commercial-Safe Only
+          <input id="home-comm" type="checkbox" checked /> Commercial-Safe Only
         </label>
       </div>
       <div class="table-wrap">
-        <table>
+        <table class="responsive-cards">
           <thead>
             <tr>
               <th>Model &amp; Replaces</th>
@@ -658,6 +822,7 @@ def generate_homepage(data: dict[str, Any], pairs: list[tuple[dict[str, Any], di
     </section>
 
     {render_cloud_affiliate_card("Wan 2.2 or LTX-2.5", "RTX 4090 from ~$0.35/hr")}
+    {render_newsletter_section()}
     {render_ad_slot("adsense_slot_inline")}
 
     <section>
@@ -672,28 +837,86 @@ def generate_homepage(data: dict[str, Any], pairs: list[tuple[dict[str, Any], di
       (function(){
         const s = document.getElementById('home-search');
         const c = document.getElementById('home-cat');
+        const hw = document.getElementById('home-hw');
         const cm = document.getElementById('home-comm');
         const rows = Array.from(document.querySelectorAll('#home-tbody tr'));
+        const catBtns = Array.from(document.querySelectorAll('#sh-cat .choice-pill'));
+        const hwBtns = Array.from(document.querySelectorAll('#sh-hw .choice-pill'));
+        const sellBtns = Array.from(document.querySelectorAll('#sh-sell .choice-pill'));
+        const summaryEl = document.getElementById('sh-summary');
+        const catLink = document.getElementById('sh-cat-link');
+        const hwLink = document.getElementById('sh-hw-link');
+        const jumpLink = document.getElementById('sh-jump-table');
+
+        function syncPills(){
+          catBtns.forEach(b => b.classList.toggle('active', b.dataset.val === c.value));
+          hwBtns.forEach(b => b.classList.toggle('active', b.dataset.val === hw.value));
+          const sellVal = cm.checked ? '1' : '0';
+          sellBtns.forEach(b => b.classList.toggle('active', b.dataset.val === sellVal));
+        }
+
         function apply(){
           const q = (s.value || '').trim().toLowerCase();
+          let shown = 0;
           rows.forEach(r => {
             const okQ = !q || r.dataset.search.includes(q);
             const okC = c.value === 'ALL' || r.dataset.cat === c.value;
             const okM = !cm.checked || r.dataset.comm === 'commercial_safe';
-            r.style.display = (okQ && okC && okM) ? '' : 'none';
+            const hwList = (r.dataset.hw || '').split(',').filter(Boolean);
+            const okH = hw.value === 'cloud' || hwList.includes(hw.value);
+            const vis = okQ && okC && okM && okH;
+            r.style.display = vis ? '' : 'none';
+            if (vis) shown++;
           });
+          syncPills();
+          const activeCat = catBtns.find(b => b.dataset.val === c.value);
+          const activeHw = hwBtns.find(b => b.dataset.val === hw.value);
+          const catSlug = activeCat ? activeCat.dataset.slug : '';
+          const hwSlug = activeHw ? activeHw.dataset.slug : '';
+          if (catSlug) {
+            catLink.href = 'category/' + catSlug + '/';
+            catLink.textContent = 'Open ' + activeCat.textContent + ' Page →';
+            catLink.style.display = '';
+          } else {
+            catLink.style.display = 'none';
+          }
+          if (hwSlug) {
+            hwLink.href = 'hardware/' + hwSlug + '/';
+            hwLink.textContent = 'Open ' + activeHw.textContent + ' Hub →';
+          } else {
+            hwLink.href = 'hardware/';
+            hwLink.textContent = 'Browse Hardware Hubs →';
+          }
+          const params = new URLSearchParams();
+          if (c.value !== 'ALL') params.set('cat', c.value);
+          if (hw.value !== 'cloud') params.set('hw', hw.value);
+          params.set('sell', cm.checked ? '1' : '0');
+          jumpLink.href = '?' + params.toString() + '#model-index';
+          summaryEl.innerHTML = '<strong>' + shown + '</strong> matching model famil' + (shown === 1 ? 'y' : 'ies') + (cm.checked ? ' (Commercial-Safe only; Needs Review excluded).' : ' (including non-commercial & Needs Review).');
         }
+
+        catBtns.forEach(b => b.addEventListener('click', () => { c.value = b.dataset.val; apply(); }));
+        hwBtns.forEach(b => b.addEventListener('click', () => { hw.value = b.dataset.val; apply(); }));
+        sellBtns.forEach(b => b.addEventListener('click', () => { cm.checked = (b.dataset.val === '1'); apply(); }));
         s.addEventListener('input', apply);
         c.addEventListener('change', apply);
+        hw.addEventListener('change', apply);
         cm.addEventListener('change', apply);
+
+        // Apply URL query parameters if user landed on a shared filtered link
+        const qp = new URLSearchParams(window.location.search);
+        if (qp.has('cat')) c.value = qp.get('cat');
+        if (qp.has('hw')) hw.value = qp.get('hw');
+        if (qp.has('sell')) cm.checked = qp.get('sell') === '1';
+        apply();
       })();
     </script>
     """
 
     html_doc = render_page(
         rel_path="/",
-        title=f"Open Voice & Video AI Radar ({YEAR}) — Free License & GPU Compatibility Index",
-        description="Live directory of open-source TTS, voice cloning, speech-to-text, music, and AI video models auto-discovered daily and audited for commercial licensing and exact Mac/GPU compatibility.",
+        title=f"Open Voice & Video AI Radar ({YEAR}) — Commercial License & Mac/GPU Index",
+        description="Find open-source voice, video, and music AI you can legally sell with and actually run on your Mac or GPU. Audited daily with official license source links.",
         body_html=body,
         extra_scripts=script,
     )
@@ -747,29 +970,61 @@ def generate_model_pages(
         gh_btn = f'<a class="btn btn-primary" href="https://github.com/{esc(m["github_repo"])}" target="_blank" rel="noopener">Open GitHub Repo &rarr;</a>' if m.get("github_repo") else ""
         hf_btn_cls = "btn" if m.get("github_repo") else "btn btn-primary"
         hf_btn = f'<a class="{hf_btn_cls}" href="https://huggingface.co/{esc(m["huggingface_id"])}" target="_blank" rel="noopener">Hugging Face Weights &rarr;</a>' if m.get("huggingface_id") else ""
-        lic_src_url = (
-            f"https://huggingface.co/{m['huggingface_id']}/blob/main/README.md"
-            if m.get("huggingface_id")
-            else f"https://github.com/{m['github_repo']}"
-        )
-        lic_src_btn = f'<a class="btn" href="{esc(lic_src_url)}" target="_blank" rel="noopener">Verify Source LICENSE / Model Card &rarr;</a>'
-        gh_kpi_val = f"{gh['stars']:,}" if gh["stars"] > 0 else f"{hf['likes']:,} likes"
-        gh_kpi_lbl = "GitHub Stars" if gh["stars"] > 0 else "HF Community Likes"
+        lic_src_url = get_license_source_url(m)
+        lic_checked = m.get("license_checked_at") or TODAY_ISO
+        lic_src_btn = f'<a class="btn" href="{esc(lic_src_url)}" target="_blank" rel="noopener">Official LICENSE Source &nearr;</a>'
+        gh_kpi_val = fmt_stars(gh) if gh.get("stars", 0) > 0 else (f"{hf['likes']:,} likes" if hf.get("likes", 0) > 0 else "Not verified yet")
+        gh_kpi_lbl = "GitHub Stars" if gh.get("stars", 0) > 0 else "HF Community Likes"
         prov_badge = (
-            '<span class="badge badge-warning">Heuristic Auto-Estimate</span>'
+            '<span class="badge badge-warning">Auto-Audited from HF</span>'
             if m.get("auto_discovered")
             else '<span class="badge badge-neutral">Curated Spec</span>'
         )
+
+        # Render grouped family variants inside the canonical parent page
+        variants = m.get("variants") or []
+        variants_html = ""
+        if variants:
+            var_rows = []
+            for v in variants:
+                v_url = (
+                    f"https://huggingface.co/{v['huggingface_id']}"
+                    if v.get("huggingface_id")
+                    else (f"https://github.com/{v['github_repo']}" if v.get("github_repo") else get_license_source_url(v))
+                )
+                v_vram = fmt_vram_pair(v)
+                var_rows.append(
+                    f"""
+                    <tr>
+                      <td><a href="{esc(v_url)}" target="_blank" rel="noopener"><strong>{esc(v['name'])}</strong> &nearr;</a><div style="font-size:12px;color:var(--muted);">{esc(v.get('huggingface_id') or v.get('github_repo') or 'Official checkpoint')}</div></td>
+                      <td data-label="License Verdict">{render_license_verdict(v)}</td>
+                      <td class="mono" data-label="Min / Rec VRAM">{esc(v_vram)}</td>
+                      <td class="num" data-label="HF 30d">{esc(fmt_num(v.get('downloads_30d')))}</td>
+                    </tr>
+                    """
+                )
+            variants_html = f"""
+            <h2>Model Family Variants &amp; Checkpoints ({len(variants)})</h2>
+            <p style="font-size:13.5px;color:var(--muted);margin-top:0;">Near-duplicate checkpoints and version releases grouped under <strong>{esc(m['name'])}</strong> so the main index stays clean.</p>
+            <div class="table-wrap">
+              <table class="responsive-cards">
+                <thead>
+                  <tr><th>Variant</th><th>License Verdict</th><th>Min / Rec VRAM</th><th class="num">HF 30d</th></tr>
+                </thead>
+                <tbody>{"".join(var_rows)}</tbody>
+              </table>
+            </div>
+            """
 
         body = f"""
         <h1>{esc(m['name'])}: License, VRAM &amp; Hardware Guide ({YEAR})</h1>
         <p class="lead">{esc(m['summary'])} {prov_badge}</p>
 
         <div class="grid grid-4">
-          <div class="card"><div class="kpi-label">Commercial Status</div><div style="margin-top:6px;"><span class="badge {cls}">{esc(lbl)}</span></div><div class="kpi-sub">{esc(m['geo_restrictions'])}</div></div>
-          <div class="card"><div class="kpi-label">Min / Rec VRAM (Est.)</div><div class="kpi-value">{m['min_vram_gb']} / {m['recommended_vram_gb']} GB</div><div class="kpi-sub">Mac {m['mac_ram_gb']} GB+ unified RAM</div></div>
-          <div class="card"><div class="kpi-label">{gh_kpi_lbl}</div><div class="kpi-value">{gh_kpi_val}</div><div class="kpi-sub">Momentum Score: {m['live_metrics']['momentum_score']}/100</div></div>
-          <div class="card"><div class="kpi-label">HF 30d Downloads</div><div class="kpi-value">{fmt_num(hf['downloads_30d'])}</div><div class="kpi-sub">Replaces: {esc(m['replaces_saas'])}</div></div>
+          <div class="card"><div class="kpi-label">Commercial Status</div><div style="margin-top:6px;">{render_license_verdict(m, show_licenses=False)}</div><div class="kpi-sub">{esc(m['geo_restrictions'])}</div></div>
+          <div class="card"><div class="kpi-label">Min / Rec VRAM</div><div class="kpi-value">{esc(fmt_vram_pair(m))}</div><div class="kpi-sub">{esc(fmt_mac_ram(m))}</div></div>
+          <div class="card"><div class="kpi-label">{gh_kpi_lbl}</div><div class="kpi-value">{esc(gh_kpi_val)}</div><div class="kpi-sub">Momentum Score: {m['live_metrics']['momentum_score']}/100</div></div>
+          <div class="card"><div class="kpi-label">HF 30d Downloads</div><div class="kpi-value">{esc(fmt_num(hf['downloads_30d']))}</div><div class="kpi-sub">Replaces: {esc(m['replaces_saas'])}</div></div>
         </div>
 
         <h2>Commercial &amp; Geographic License Audit</h2>
@@ -778,7 +1033,7 @@ def generate_model_pages(
             <div><strong>Code License:</strong> <span class="mono">{esc(m['code_license'])}</span></div>
             <div><strong>Model Weights License:</strong> {esc(m['weights_license'])}</div>
             <div><strong>Geographic / Revenue Rules:</strong> {esc(m['geo_restrictions'])}</div>
-            <div><strong>Languages:</strong> {esc(m['languages_count'])}</div>
+            <div><strong>Official Source:</strong> <a href="{esc(lic_src_url)}" target="_blank" rel="noopener">LICENSE / Model Card &nearr;</a> &middot; Checked: {esc(lic_checked)}</div>
           </div>
           <div class="quote-box"><strong>Audit Finding:</strong> {esc(m['license_notes'])}</div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">{feat_pills}</div>
@@ -790,6 +1045,7 @@ def generate_model_pages(
           </div>
         </div>
 
+        {variants_html}
         {build_quantization_vram_table(m)}
         {build_quickstart_block(m)}
 
@@ -813,14 +1069,14 @@ def generate_model_pages(
             "description": m["summary"],
             "url": f"{SITE_URL}/models/{m['slug']}/",
             "codeRepository": repo_url,
-            "license": m["weights_license"],
+            "license": lic_src_url,
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         }
 
         html_doc = render_page(
             rel_path=f"/models/{m['slug']}/",
             title=f"{m['name']} ({YEAR}): Commercial License, VRAM Requirements & Alternatives",
-            description=f"{m['name']} by {m['organization']}: {lbl}. Requires {m['min_vram_gb']}GB min VRAM (Mac {m['mac_ram_gb']}GB+). Check hardware compatibility and comparisons.",
+            description=f"{m['name']} by {m['organization']}: {lbl} (checked {lic_checked}). VRAM: {fmt_vram_floor(m)}. Check official license source, hardware compatibility, and alternatives.",
             body_html=body,
             breadcrumbs=[
                 ("Home", "/"),
@@ -862,7 +1118,7 @@ def generate_hardware_fit_pages(models: list[dict[str, Any]], sitemap_urls: list
                     <a href="../{alt['slug']}/"><strong>{esc(alt['name'])}</strong></a>
                     <span class="badge {fit_info(alt['hardware_fit'][d['key']])[1]}">{esc(fit_info(alt['hardware_fit'][d['key']])[0].replace('YES — ', ''))}</span>
                   </div>
-                  <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">{esc(alt['category'])} · Min {alt['min_vram_gb']} GB VRAM · {esc(license_badge(alt['commercial_status'])[0])}</div>
+                  <div style="font-size:12.5px;color:var(--muted);margin-top:6px;">{esc(alt['category'])} · {esc(fmt_vram_floor(alt))} · {esc(license_badge(alt['commercial_status'])[0])}</div>
                 </div>
                 """
                 for alt in alts[:4]
@@ -874,14 +1130,21 @@ def generate_hardware_fit_pages(models: list[dict[str, Any]], sitemap_urls: list
                 if od["slug"] != d["slug"]
             )
 
+            spec_line = (
+                "Not verified yet (no verified safetensors parameter count or VRAM spec yet)"
+                if m.get("min_vram_gb") is None
+                else f"{fmt_vram_floor(m)} · Recommended: {m['recommended_vram_gb']} GB VRAM · {fmt_mac_ram(m)}"
+            )
+            lic_checked = m.get("license_checked_at") or TODAY_ISO
+
             faq_items = [
                 (
                     f"Can {d['name']} run {m['name']} locally?",
-                    f"{v_title}. {m['name']} requires at least {m['min_vram_gb']} GB VRAM (recommended {m['recommended_vram_gb']} GB VRAM, or {m['mac_ram_gb']} GB+ unified RAM on Apple Silicon). {v_desc}",
+                    f"{v_title}. {m['name']} memory requirement: {spec_line}. {v_desc}",
                 ),
                 (
                     f"Is {m['name']} free for commercial use?",
-                    f"{lic_lbl}. Code license is {m['code_license']} and model weights license is {m['weights_license']}. {m['license_notes']}",
+                    f"{lic_lbl} (checked {lic_checked}). Code license is {m['code_license']} and model weights license is {m['weights_license']}. {m['license_notes']}",
                 ),
                 (
                     f"What cloud GPU should I use if my {d['short']} is too slow for {m['name']}?",
@@ -906,8 +1169,8 @@ def generate_hardware_fit_pages(models: list[dict[str, Any]], sitemap_urls: list
             }
 
             body = f"""
-            <h1>Can {esc(d['name'])} Run {esc(m['name'])}? ({YEAR} Benchmark &amp; VRAM Guide)</h1>
-            <p class="lead">Hardware compatibility verdict, exact memory requirements, commercial licensing check, and local alternatives for running <strong>{esc(m['name'])}</strong> on a <strong>{esc(d['name'])}</strong>.</p>
+            <h1>Can {esc(d['name'])} Run {esc(m['name'])}? ({YEAR} VRAM &amp; License Guide)</h1>
+            <p class="lead">Hardware compatibility verdict, verified memory requirements, commercial licensing check, and local alternatives for running <strong>{esc(m['name'])}</strong> on a <strong>{esc(d['name'])}</strong>.</p>
 
             <div class="verdict-box {v_box}">
               <div>
@@ -921,8 +1184,8 @@ def generate_hardware_fit_pages(models: list[dict[str, Any]], sitemap_urls: list
               <table>
                 <tbody>
                   <tr><th style="width:220px;">Your Hardware</th><td><strong>{esc(d['name'])}</strong> ({esc(d['spec'])})</td></tr>
-                  <tr><th>{esc(m['name'])} Minimum Spec</th><td class="mono">{'CPU-Only (0 GB VRAM)' if m['min_vram_gb'] == 0 else str(m['min_vram_gb']) + ' GB VRAM'} · Recommended: {m['recommended_vram_gb']} GB VRAM · Mac: {m['mac_ram_gb']} GB+ RAM</td></tr>
-                  <tr><th>Commercial License</th><td><span class="badge {lic_cls}">{esc(lic_lbl)}</span> — {esc(m['weights_license'])}</td></tr>
+                  <tr><th>{esc(m['name'])} Minimum Spec</th><td class="mono">{esc(spec_line)}</td></tr>
+                  <tr><th>Commercial License</th><td>{render_license_verdict(m)}</td></tr>
                   <tr><th>Replaces Paid SaaS</th><td>{esc(m['replaces_saas'])}</td></tr>
                   <tr><th>Cloud GPU Fallback</th><td class="mono">{esc(m['cloud_gpu_tier'])}</td></tr>
                   <tr><th>Device Advice</th><td>{esc(d['upgrade_note'])}</td></tr>
@@ -952,7 +1215,7 @@ def generate_hardware_fit_pages(models: list[dict[str, Any]], sitemap_urls: list
             html_doc = render_page(
                 rel_path=f"/can-it-run/{d['slug']}/{m['slug']}/",
                 title=f"Can {d['short']} Run {m['name']}? ({YEAR} VRAM & Speed Verdict)",
-                description=f"{v_title}: Check if {d['name']} can run {m['name']} locally ({m['min_vram_gb']}GB min VRAM, Mac {m['mac_ram_gb']}GB+), plus commercial license status and faster alternatives.",
+                description=f"{v_title}: Check if {d['name']} can run {m['name']} locally ({fmt_vram_floor(m)}), plus commercial license status (checked {lic_checked}) and alternatives.",
                 body_html=body,
                 breadcrumbs=[
                     ("Home", "/"),
@@ -978,6 +1241,7 @@ def generate_hardware_hubs(models: list[dict[str, Any]], sitemap_urls: list[tupl
         smooth = [m for m in models if m["hardware_fit"][d["key"]] == "smooth"]
         tight = [m for m in models if m["hardware_fit"][d["key"]] == "tight"]
         cloud = [m for m in models if m["hardware_fit"][d["key"]] == "cloud"]
+        unknown = [m for m in models if m["hardware_fit"][d["key"]] == "unknown"]
 
         hub_cards.append(
             f"""
@@ -994,19 +1258,18 @@ def generate_hardware_hubs(models: list[dict[str, Any]], sitemap_urls: list[tupl
         )
 
         rows = []
-        ordered = smooth + tight + cloud
+        ordered = smooth + tight + cloud + unknown
         for m in ordered:
             f_lbl, f_cls, _, _ = fit_info(m["hardware_fit"][d["key"]])
-            l_lbl, l_cls = license_badge(m["commercial_status"])
             rows.append(
                 f"""
                 <tr>
                   <td><a href="../../can-it-run/{d['slug']}/{m['slug']}/"><strong>{esc(m['name'])}</strong></a><div style="font-size:12px;color:var(--muted);">{esc(m['category'])}</div></td>
-                  <td><span class="badge {f_cls}">{esc(f_lbl)}</span></td>
-                  <td><span class="badge {l_cls}">{esc(l_lbl)}</span></td>
-                  <td class="mono">{m['min_vram_gb']} GB min</td>
-                  <td class="num">{m['live_metrics']['github']['stars']:,}</td>
-                  <td><a href="../../can-it-run/{d['slug']}/{m['slug']}/">Full Fit Guide &rarr;</a></td>
+                  <td data-label="{esc(d['short'])} Fit"><span class="badge {f_cls}">{esc(f_lbl)}</span></td>
+                  <td data-label="License Verdict">{render_license_verdict(m)}</td>
+                  <td class="mono" data-label="Hardware">{esc(fmt_vram_floor(m))}</td>
+                  <td class="num" data-label="GitHub Stars">{esc(fmt_stars(m['live_metrics']['github']))}</td>
+                  <td data-label="Guide"><a href="../../can-it-run/{d['slug']}/{m['slug']}/">Full Fit Guide &rarr;</a></td>
                 </tr>
                 """
             )
@@ -1018,13 +1281,13 @@ def generate_hardware_hubs(models: list[dict[str, Any]], sitemap_urls: list[tupl
         <div class="grid grid-3" style="margin-bottom:20px;">
           <div class="card"><div class="kpi-label">Runs Smoothly</div><div class="kpi-value">{len(smooth)}</div><div class="kpi-sub">Best out-of-the-box local picks</div></div>
           <div class="card"><div class="kpi-label">Tight (Quantized)</div><div class="kpi-value">{len(tight)}</div><div class="kpi-sub">Works with FP8/Q4 or offload</div></div>
-          <div class="card"><div class="kpi-label">Needs Cloud GPU</div><div class="kpi-value">{len(cloud)}</div><div class="kpi-sub">Exceeds local memory ceiling</div></div>
+          <div class="card"><div class="kpi-label">Needs Cloud GPU</div><div class="kpi-value">{len(cloud)}</div><div class="kpi-sub">{len(unknown)} not verified yet</div></div>
         </div>
 
         {render_hardware_upgrade_card(d['key'])}
 
         <div class="table-wrap">
-          <table>
+          <table class="responsive-cards">
             <thead>
               <tr><th>Model</th><th>{esc(d['short'])} Fit</th><th>Commercial License</th><th>Min VRAM</th><th class="num">GitHub ★</th><th>Guide</th></tr>
             </thead>
@@ -1074,17 +1337,17 @@ def generate_comparison_pages(
         ghb, hfb = b["live_metrics"]["github"], b["live_metrics"]["huggingface"]
 
         # Deterministic plain-English quick verdict
-        verdict_a = f"Pick <strong>{esc(a['name'])}</strong> if you want {esc(a['code_license'])}/{esc(a['weights_license'])} licensing, {a['min_vram_gb']} GB min VRAM, and {esc(a['languages_count'])}."
-        verdict_b = f"Pick <strong>{esc(b['name'])}</strong> if you want {esc(b['code_license'])}/{esc(b['weights_license'])} licensing, {b['min_vram_gb']} GB min VRAM, and {esc(b['languages_count'])}."
+        verdict_a = f"Pick <strong>{esc(a['name'])}</strong> if you want {esc(a['code_license'])}/{esc(a['weights_license'])} licensing, {esc(fmt_vram_floor(a))} VRAM, and {esc(a['languages_count'])}."
+        verdict_b = f"Pick <strong>{esc(b['name'])}</strong> if you want {esc(b['code_license'])}/{esc(b['weights_license'])} licensing, {esc(fmt_vram_floor(b))} VRAM, and {esc(b['languages_count'])}."
 
         faq_items = [
             (
                 f"Which is better for commercial use: {a['name']} or {b['name']}?",
-                f"{a['name']} is rated '{la_lbl}' ({a['weights_license']}), while {b['name']} is rated '{lb_lbl}' ({b['weights_license']}). Always confirm geographic and revenue caps before shipping commercial products.",
+                f"{a['name']} is rated '{la_lbl}' ({a['weights_license']}), while {b['name']} is rated '{lb_lbl}' ({b['weights_license']}). Always confirm geographic and revenue caps in the official LICENSE files before shipping commercial products.",
             ),
             (
                 f"Which needs less GPU VRAM: {a['name']} or {b['name']}?",
-                f"{a['name']} requires at least {a['min_vram_gb']} GB VRAM (Mac {a['mac_ram_gb']} GB+), whereas {b['name']} requires at least {b['min_vram_gb']} GB VRAM (Mac {b['mac_ram_gb']} GB+).",
+                f"{a['name']} minimum VRAM: {fmt_vram_floor(a)} ({fmt_mac_ram(a)}), whereas {b['name']} minimum VRAM: {fmt_vram_floor(b)} ({fmt_mac_ram(b)}).",
             ),
         ]
         faq_ld = {
@@ -1117,18 +1380,18 @@ def generate_comparison_pages(
             <tbody>
               <tr><th>Category</th><td>{esc(a['category'])}</td><td>{esc(b['category'])}</td></tr>
               <tr><th>Replaces Paid SaaS</th><td>{esc(a['replaces_saas'])}</td><td>{esc(b['replaces_saas'])}</td></tr>
-              <tr><th>Commercial Verdict</th><td><span class="badge {la_cls}">{esc(la_lbl)}</span></td><td><span class="badge {lb_cls}">{esc(lb_lbl)}</span></td></tr>
+              <tr><th>Commercial Verdict</th><td>{render_license_verdict(a, show_licenses=False)}</td><td>{render_license_verdict(b, show_licenses=False)}</td></tr>
               <tr><th>Code License</th><td class="mono">{esc(a['code_license'])}</td><td class="mono">{esc(b['code_license'])}</td></tr>
               <tr><th>Weights License</th><td>{esc(a['weights_license'])}</td><td>{esc(b['weights_license'])}</td></tr>
               <tr><th>Geo / Revenue Rules</th><td>{esc(a['geo_restrictions'])}</td><td>{esc(b['geo_restrictions'])}</td></tr>
-              <tr><th>Min / Rec VRAM</th><td class="mono">{a['min_vram_gb']} / {a['recommended_vram_gb']} GB</td><td class="mono">{b['min_vram_gb']} / {b['recommended_vram_gb']} GB</td></tr>
+              <tr><th>Min / Rec VRAM</th><td class="mono">{esc(fmt_vram_pair(a))}</td><td class="mono">{esc(fmt_vram_pair(b))}</td></tr>
               <tr><th>MacBook 16GB Fit</th><td><a href="../../can-it-run/macbook-16gb/{a['slug']}/">{esc(fit_info(a['hardware_fit']['mac16'])[0])}</a></td><td><a href="../../can-it-run/macbook-16gb/{b['slug']}/">{esc(fit_info(b['hardware_fit']['mac16'])[0])}</a></td></tr>
               <tr><th>RTX 4060 (8GB) Fit</th><td><a href="../../can-it-run/rtx-4060-8gb/{a['slug']}/">{esc(fit_info(a['hardware_fit']['rtx8'])[0])}</a></td><td><a href="../../can-it-run/rtx-4060-8gb/{b['slug']}/">{esc(fit_info(b['hardware_fit']['rtx8'])[0])}</a></td></tr>
               <tr><th>RTX 4080 (16GB) Fit</th><td><a href="../../can-it-run/rtx-4080-16gb/{a['slug']}/">{esc(fit_info(a['hardware_fit']['rtx16'])[0])}</a></td><td><a href="../../can-it-run/rtx-4080-16gb/{b['slug']}/">{esc(fit_info(b['hardware_fit']['rtx16'])[0])}</a></td></tr>
               <tr><th>ComfyUI Support</th><td>{'Yes' if a['supports_comfyui'] else 'No'}</td><td>{'Yes' if b['supports_comfyui'] else 'No'}</td></tr>
               <tr><th>Voice Cloning / Audio Sync</th><td>Cloning: {'Yes' if a['supports_cloning'] else 'No'} · Sync Audio: {'Yes' if a['supports_synced_audio'] else 'No'}</td><td>Cloning: {'Yes' if b['supports_cloning'] else 'No'} · Sync Audio: {'Yes' if b['supports_synced_audio'] else 'No'}</td></tr>
-              <tr><th>GitHub Stars</th><td class="mono">{gha['stars']:,}</td><td class="mono">{ghb['stars']:,}</td></tr>
-              <tr><th>Hugging Face 30d Downloads</th><td class="mono">{fmt_num(hfa['downloads_30d'])}</td><td class="mono">{fmt_num(hfb['downloads_30d'])}</td></tr>
+              <tr><th>GitHub Stars</th><td class="mono">{esc(fmt_stars(gha))}</td><td class="mono">{esc(fmt_stars(ghb))}</td></tr>
+              <tr><th>Hugging Face 30d Downloads</th><td class="mono">{esc(fmt_num(hfa['downloads_30d']))}</td><td class="mono">{esc(fmt_num(hfb['downloads_30d']))}</td></tr>
               <tr><th>Momentum Score</th><td class="mono"><strong>{a['live_metrics']['momentum_score']}</strong> / 100</td><td class="mono"><strong>{b['live_metrics']['momentum_score']}</strong> / 100</td></tr>
             </tbody>
           </table>
@@ -1146,7 +1409,7 @@ def generate_comparison_pages(
         html_doc = render_page(
             rel_path=f"/compare/{slug}/",
             title=f"{a['name']} vs {b['name']} ({YEAR}): License, VRAM & Speed Compared",
-            description=f"Compare {a['name']} ({la_lbl}, {a['min_vram_gb']}GB VRAM) vs {b['name']} ({lb_lbl}, {b['min_vram_gb']}GB VRAM) across commercial rules, Mac/RTX hardware fit, and live adoption.",
+            description=f"Compare {a['name']} ({la_lbl}, VRAM: {fmt_vram_floor(a)}) vs {b['name']} ({lb_lbl}, VRAM: {fmt_vram_floor(b)}) across commercial rules, Mac/RTX hardware fit, and live adoption.",
             body_html=body,
             breadcrumbs=[("Home", "/"), ("Comparisons", "/compare/"), (f"{a['name']} vs {b['name']}", f"/compare/{slug}/")],
             extra_json_ld=[faq_ld],
@@ -1189,25 +1452,26 @@ def generate_category_and_paper_pages(data: dict[str, Any], sitemap_urls: list[t
         subset = [m for m in models if m["category"] == cat]
         rows = []
         for m in subset:
-            lbl, cls = license_badge(m["commercial_status"])
+            var_count = len(m.get("variants") or [])
+            var_tag = f' <span class="badge badge-neutral" style="font-size:11px;padding:1px 6px;">+{var_count} variant{"s" if var_count != 1 else ""}</span>' if var_count else ""
             rows.append(
                 f"""
                 <tr>
-                  <td><a href="../../models/{m['slug']}/"><strong>{esc(m['name'])}</strong></a><div style="font-size:12px;color:var(--muted);">Replaces: {esc(m['replaces_saas'])}</div></td>
-                  <td><span class="badge {cls}">{esc(lbl)}</span></td>
-                  <td class="mono">{m['min_vram_gb']} GB min</td>
-                  <td class="num">{fmt_num(m['live_metrics']['huggingface']['downloads_30d'])}</td>
-                  <td class="num">{m['live_metrics']['github']['stars']:,}</td>
-                  <td class="num"><strong>{m['live_metrics']['momentum_score']}</strong></td>
+                  <td><a href="../../models/{m['slug']}/"><strong>{esc(m['name'])}</strong></a>{var_tag}<div style="font-size:12px;color:var(--muted);">Replaces: {esc(m['replaces_saas'])}</div></td>
+                  <td data-label="License Verdict">{render_license_verdict(m)}</td>
+                  <td class="mono" data-label="Hardware">{esc(fmt_vram_floor(m))}</td>
+                  <td class="num" data-label="HF 30d">{esc(fmt_num(m['live_metrics']['huggingface']['downloads_30d']))}</td>
+                  <td class="num" data-label="GitHub Stars">{esc(fmt_stars(m['live_metrics']['github']))}</td>
+                  <td class="num" data-label="Score"><strong>{m['live_metrics']['momentum_score']}</strong></td>
                 </tr>
                 """
             )
         body = f"""
         <h1>Best Open-Source {esc(cat)} Models ({YEAR})</h1>
-        <p class="lead">Live ranked index of open {esc(cat.lower())} models verified for commercial safety, geographic restrictions, and local VRAM floors.</p>
+        <p class="lead">Live ranked index of open {esc(cat.lower())} model families verified for commercial safety, geographic restrictions, and local VRAM floors.</p>
         <div class="table-wrap">
-          <table>
-            <thead><tr><th>Model</th><th>Commercial License</th><th>Min VRAM</th><th class="num">HF 30d</th><th class="num">GitHub ★</th><th class="num">Momentum</th></tr></thead>
+          <table class="responsive-cards">
+            <thead><tr><th>Model</th><th>Commercial License</th><th>Min VRAM</th><th class="num">HF 30d</th><th class="num">GitHub ★</th><th class="num">Score</th></tr></thead>
             <tbody>{"".join(rows)}</tbody>
           </table>
         </div>
@@ -1269,16 +1533,19 @@ def generate_trust_and_monetization_pages(data: dict[str, Any], sitemap_urls: li
     <h1>{esc(headline)}</h1>
     <p class="lead">{esc(summary)}</p>
 
+    <div class="quote-box"><strong>Editorial Independence Policy:</strong> {esc(EDITORIAL_DISCLOSURE)}</div>
+
     <div class="grid grid-2" style="margin-top:20px;">
       <div class="card" style="border-color:var(--primary);">
         <div class="kpi-label" style="color:var(--primary);">GPU Cloud &amp; Inference API Sponsors</div>
-        <h2 style="margin:8px 0 10px;">Native Placement — Ad-Block Immune</h2>
-        <p style="color:var(--muted);">Developers and local-AI creators run ad blockers at 40%+ rates. Native, clearly labeled cloud-run CTAs on &ldquo;Tight / Needs Cloud GPU&rdquo; verdicts reach high-intent builders right when local VRAM runs out.</p>
+        <h2 style="margin:8px 0 10px;">Clearly Labeled Native Placements</h2>
+        <p style="color:var(--muted);">Place a clearly labeled cloud-run option on &ldquo;Tight / Needs Cloud GPU&rdquo; compatibility guides or category hubs. We publish zero unverified traffic promises—live Cloudflare Web Analytics can be shared on request.</p>
         <ul style="padding-left:18px;color:var(--muted);line-height:1.8;">
           <li>Category-wide sponsorship (e.g., Video Generation or Voice Cloning)</li>
-          <li>Hardware Hub placement (e.g., RTX 8 GB / MacBook 16 GB overflow)</li>
-          <li>Daily index covering {stats['total_models']}+ verified open Voice, Video &amp; Music models</li>
+          <li>Hardware Hub placement (e.g., RTX 8 GB / MacBook 16 GB guides)</li>
+          <li>Daily automated index covering {stats['total_models']} canonical model families ({stats.get('total_audited_entries', stats['total_models'])} checkpoints audited)</li>
           <li>Strictly open-source media &amp; developer infrastructure partners only</li>
+          <li>Zero influence over model rankings, momentum scores, or license verdicts</li>
         </ul>
         <div class="btn-row">
           <a class="btn btn-primary" href="{esc(mailto_sponsor)}">Inquire About Sponsorship &rarr;</a>

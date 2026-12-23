@@ -276,13 +276,29 @@ class HuggingFaceDiscoveryAgent:
         # 2. License & commercial trap classification
         raw_lic = next((t.split(":", 1)[1] for t in tags if t.startswith("license:")), "")
         code_lic, weights_lic, comm_status, geo_note, lic_notes = self._classify_license(raw_lic, readme_low, c["org"])
+        # Official Hugging Face license source URL (prefer LICENSE file if present in siblings, else README.md)
+        siblings = detail.get("siblings") or []
+        lic_file = next(
+            (s.get("rfilename") for s in siblings if isinstance(s, dict) and str(s.get("rfilename", "")).upper() in ("LICENSE", "LICENSE.MD", "LICENSE.TXT")),
+            None,
+        )
+        license_source_url = (
+            f"https://huggingface.co/{hf_id}/blob/main/{lic_file}"
+            if lic_file
+            else f"https://huggingface.co/{hf_id}/blob/main/README.md"
+        )
 
-        # 3. Deterministic parameter / weight size -> VRAM & Mac RAM floor
-        params_b = self._estimate_params_billions(detail, c["repo_name"], readme_low)
-        min_vram, rec_vram, mac_ram, cloud_tier = self._estimate_hardware(params_b, cat)
+        # 3. Verified parameter count -> VRAM & Mac RAM floor (NEVER invent/guess if absent!)
+        params_b, params_source = self._extract_verified_params_billions(detail, c["repo_name"])
+        if params_b is not None:
+            min_vram, rec_vram, mac_ram, cloud_tier = self._estimate_hardware(params_b, cat)
+            vram_verified = True
+        else:
+            min_vram, rec_vram, mac_ram, cloud_tier = None, None, None, "Not verified yet"
+            vram_verified = False
 
-        # 4. Extract GitHub repo & arXiv paper link from README
-        gh_repo = self._extract_github_repo(readme)
+        # 4. Extract GitHub repo & arXiv paper link from README (strictly rejecting 3rd-party framework links)
+        gh_repo = self._extract_github_repo(readme, c["org"], c["repo_name"])
         arxiv_match = re.search(r"https?://arxiv\.org/(?:abs|pdf)/[0-9]{4}\.[0-9]{4,5}", readme)
         paper_url = arxiv_match.group(0) if arxiv_match else f"https://huggingface.co/{hf_id}"
 
@@ -301,9 +317,10 @@ class HuggingFaceDiscoveryAgent:
         elif lang_tags:
             langs = ", ".join(t.upper() for t in lang_tags[:4])
         else:
-            langs = "English / Prompt-based"
+            langs = "Not verified yet"
 
         pretty_name = self._prettify_name(c["repo_name"])
+        today_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
 
         return {
             "slug": slug,
@@ -315,15 +332,19 @@ class HuggingFaceDiscoveryAgent:
             "github_repo": gh_repo,
             "huggingface_id": hf_id,
             "paper_url": paper_url,
-            "release_date": c["created_at"] or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
+            "release_date": c["created_at"] or today_iso,
             "code_license": code_lic,
             "weights_license": weights_lic,
             "commercial_status": comm_status,
             "geo_restrictions": geo_note,
             "license_notes": lic_notes,
+            "license_source_url": license_source_url,
+            "license_checked_at": today_iso,
             "min_vram_gb": min_vram,
             "recommended_vram_gb": rec_vram,
             "mac_ram_gb": mac_ram,
+            "vram_verified": vram_verified,
+            "vram_source": params_source,
             "cloud_gpu_tier": cloud_tier,
             "supports_comfyui": supports_comfyui,
             "supports_streaming": supports_streaming,
@@ -331,7 +352,7 @@ class HuggingFaceDiscoveryAgent:
             "supports_synced_audio": supports_synced_audio,
             "languages_count": langs,
             "auto_discovered": True,
-            "discovered_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
+            "discovered_at": today_iso,
             "estimated_params_b": params_b,
             "hf_discovery_likes": c["likes"],
             "hf_discovery_downloads": c["downloads"],
@@ -340,16 +361,24 @@ class HuggingFaceDiscoveryAgent:
     @staticmethod
     def _classify_license(raw_lic: str, readme_low: str, org: str) -> tuple[str, str, str, str, str]:
         lic = raw_lic.lower().strip()
+        research_caveats = (
+            "cc-by-nc",
+            "non-commercial only",
+            "research purposes only",
+            "research only",
+            "not intended for commercial",
+            "intended for research",
+            "for research use only",
+        )
         if lic in ("mit", "apache-2.0", "bsd-3-clause", "bsd-2-clause", "cc-by-4.0"):
             spdx = lic.upper() if lic != "apache-2.0" else "Apache-2.0"
-            # Double-check README for non-commercial dataset caveat
-            if "cc-by-nc" in readme_low or "non-commercial only" in readme_low:
+            if any(k in readme_low for k in research_caveats):
                 return (
                     spdx,
-                    "Mixed / Non-Commercial Caveat",
-                    "split_non_commercial",
-                    "Review model card terms",
-                    f"Auto-audit detected non-commercial terms inside the {org} model card despite {spdx} metadata. Verify before commercial use.",
+                    "Mixed / Research or NC Caveat",
+                    "needs_review",
+                    "Review model card caveats",
+                    f"NEEDS REVIEW: Model card contains research-only or non-commercial caveat language despite {spdx} metadata tag. Excluded from Commercial-Safe until verified.",
                 )
             return (
                 spdx,
@@ -359,67 +388,73 @@ class HuggingFaceDiscoveryAgent:
                 f"Hugging Face metadata confirms permissive {spdx} license for code and model weights.",
             )
 
-        if "nc" in lic or "non-commercial" in readme_low or "research only" in readme_low or "cc-by-nc" in readme_low:
-            disp = raw_lic.upper() if raw_lic else "Non-Commercial / Research Only"
+        if "nc" in lic or "non-commercial" in readme_low or "cc-by-nc" in readme_low:
+            disp = raw_lic.upper() if raw_lic and raw_lic != "other" else "Non-Commercial / Research Only"
             return (
-                "Open / Review Repo",
+                "Not verified yet",
                 disp,
                 "split_non_commercial",
                 "Non-commercial research only",
-                f"Auto-audit flagged non-commercial or research-only language in the {org} model card. Commercial apps require a separate agreement.",
+                f"Auto-audit flagged non-commercial language in the {org} model card. Commercial apps require a separate agreement.",
+            )
+
+        if any(k in readme_low for k in ("research purposes only", "research only", "for research use only")):
+            disp = raw_lic if raw_lic and raw_lic != "other" else "Research Only (Check Card)"
+            return (
+                "Not verified yet",
+                disp,
+                "needs_review",
+                "Research-only language detected",
+                f"NEEDS REVIEW: Research-only language detected in the {org} model card. Verify official license file before commercial use.",
             )
 
         if any(k in readme_low for k in ("million", "revenue", "mau", "european union", "community license", "stability ai community")):
             disp = raw_lic if raw_lic and raw_lic != "other" else f"{org} Community License"
             geo = "Revenue / MAU or Territory Cap (see card)"
-            if "european union" in readme_low or "eu" in readme_low and "exclude" in readme_low:
+            if "european union" in readme_low or ("eu" in readme_low and "exclude" in readme_low):
                 geo = "Territory / EU restrictions apply"
             return (
-                "Open Code / Custom",
+                "Not verified yet",
                 disp,
                 "geo_or_revenue_cap",
                 geo,
-                f"Custom community license detected ({disp}). Typically free for indie creators/small startups below revenue/MAU caps; verify official LICENSE file.",
+                f"Custom community license detected ({disp}). Verify territory and revenue/MAU caps in the official LICENSE file.",
             )
 
-        # Fallback: unspecified / custom license -> conservative cap warning so we never falsely claim commercial_safe!
-        disp = raw_lic if raw_lic and raw_lic != "other" else "Custom / Unspecified"
+        # Ambiguous, missing, openrail, or unspecified license -> ALWAYS Needs Review (never Commercial-Safe!)
+        disp = raw_lic if raw_lic and raw_lic != "other" else "Not verified yet"
         return (
             disp,
             disp,
-            "geo_or_revenue_cap",
-            "Verify official HF license file",
-            f"Automated QA marked license as '{disp}' because no standard MIT/Apache SPDX tag was verified. Review the official Hugging Face model card before commercial use.",
+            "needs_review",
+            "Ambiguous or missing license metadata",
+            f"NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: '{raw_lic or 'missing'}'). Excluded from Commercial-Safe.",
         )
 
     @staticmethod
-    def _estimate_params_billions(detail: dict[str, Any], repo_name: str, readme_low: str) -> float:
+    def _extract_verified_params_billions(detail: dict[str, Any], repo_name: str) -> tuple[float | None, str]:
         # 1. Exact safetensors parameter count from HF API if available
         st_total = (detail.get("safetensors") or {}).get("total")
         if isinstance(st_total, (int, float)) and st_total > 0:
-            return round(st_total / 1e9, 2)
+            pb = round(st_total / 1e9, 2)
+            return pb, f"Derived from safetensors ({pb}B params)"
 
-        # 2. Parse explicit parameter token from repo name (e.g., 14B, 1.7B, 0.6B, 500M)
+        # 2. Explicit parameter token in official repo name (e.g., 14B, 1.7B, 0.6B, 500M)
         m_b = re.search(r"(?<![a-z0-9])(\d+(?:\.\d+)?)\s*b(?![a-z0-9])", repo_name.lower())
         if m_b:
-            return float(m_b.group(1))
+            pb = float(m_b.group(1))
+            return pb, f"Derived from model name ({pb}B params)"
         m_m = re.search(r"(?<![a-z0-9])(\d+(?:\.\d+)?)\s*m(?![a-z0-9])", repo_name.lower())
         if m_m:
-            return round(float(m_m.group(1)) / 1000.0, 2)
+            pb = round(float(m_m.group(1)) / 1000.0, 2)
+            return pb, f"Derived from model name ({pb}B params)"
 
-        # 3. Fallback heuristic from common model scale keywords
-        low = repo_name.lower()
-        if "turbo" in low or "small" in low or "nano" in low or "mini" in low or "flash" in low:
-            return 0.8
-        if "large" in low or "pro" in low or "xt" in low:
-            return 3.0
-        if "video" in low or "ltx" in low or "vidu" in low or "pika" in low or "wan" in low:
-            return 10.0
-        return 1.5
+        # 3. Never guess VRAM when parameter count is unverified!
+        return None, "Not verified yet"
 
     @staticmethod
     def _estimate_hardware(params_b: float, category: str) -> tuple[int, int, int, str]:
-        """Deterministic VRAM & Apple Silicon unified RAM estimator based on model size & modality."""
+        """Deterministic VRAM & Apple Silicon unified RAM baseline from verified parameter count."""
         if category == "Video Generation":
             if params_b <= 2.5:
                 return 8, 12, 16, "1x RTX 4060 / L4 (~$0.20/hr)"
@@ -441,18 +476,35 @@ class HuggingFaceDiscoveryAgent:
         return 24, 32, 32, "1x RTX 4090 / A100 (~$0.40/hr)"
 
     @staticmethod
-    def _extract_github_repo(readme: str) -> str | None:
+    def _extract_github_repo(readme: str, hf_org: str = "", repo_name: str = "") -> str | None:
+        # Block third-party runtimes/frameworks/assets so we never attribute another project's stars to a model
+        skip_prefixes = (
+            "huggingface/", "pytorch/", "comfyanonymous/", "comfy-org/", "gradio-app/",
+            "user-attachments/", "vllm-project/", "sgl-project/", "ggerganov/", "ggml-org/",
+            "ml-explore/", "ollama/", "lmstudio-ai/", "tensorflow/", "jax-ml/", "onnx/",
+        )
+        org_tok = re.sub(r"[^a-z0-9]", "", hf_org.lower())[:5]
+        name_tok = re.sub(r"[^a-z0-9]", "", repo_name.lower())[:5]
         matches = re.findall(r"https?://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)", readme)
         for m in matches:
             clean = m.rstrip(".,);/").replace(".git", "")
             low = clean.lower()
-            if any(skip in low for skip in ("huggingface/", "pytorch/", "comfyanonymous/", "gradio-app/", "issues", "pull")):
+            if any(low.startswith(p) for p in skip_prefixes):
                 continue
-            return clean
+            if any(bad in low for bad in ("/issues", "/pull", "/blob", "/tree", "/releases", "cookbook", "awesome-")):
+                continue
+            gh_org, gh_repo = low.split("/", 1)
+            gh_org_norm = re.sub(r"[^a-z0-9]", "", gh_org)
+            gh_repo_norm = re.sub(r"[^a-z0-9]", "", gh_repo)
+            # Require either matching org prefix or matching model name token so unrelated links aren't attached
+            if (org_tok and (org_tok in gh_org_norm or gh_org_norm in org_tok)) or (
+                name_tok and name_tok in gh_repo_norm
+            ):
+                return clean
         return None
 
     @staticmethod
-    def _extract_summary(readme: str, repo_name: str, org: str, cat: str, params_b: float) -> str:
+    def _extract_summary(readme: str, repo_name: str, org: str, cat: str, params_b: float | None) -> str:
         # Strip YAML frontmatter
         cleaned = re.sub(r"^---.*?---\s*", "", readme, flags=re.S)
         for para in re.split(r"\n\s*\n", cleaned):
@@ -464,7 +516,12 @@ class HuggingFaceDiscoveryAgent:
             line = re.sub(r"[*_`]", "", line).strip()
             if len(line) >= 45 and not line.lower().startswith(("bib", "@article", "@misc", "pip install", "git clone")):
                 return (line[:195].rsplit(" ", 1)[0] + "...") if len(line) > 195 else line
-        size_str = f" (~{params_b}B params)" if params_b >= 0.5 else f" (~{int(params_b * 1000)}M params)"
+        if params_b is None:
+            size_str = ""
+        elif params_b >= 0.5:
+            size_str = f" (~{params_b}B params)"
+        else:
+            size_str = f" (~{int(params_b * 1000)}M params)"
         return f"Open-weight {cat.lower()} model{size_str} released by {org} on Hugging Face for local and cloud deployment."
 
     @staticmethod

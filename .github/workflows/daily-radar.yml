@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   refresh-and-build-seo-site:
@@ -22,11 +23,13 @@ jobs:
           python-version: "3.12"
 
       - name: Run 5-Agent Autonomous Data Pipeline
+        id: pipeline
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 agents/pipeline.py
 
       - name: Regenerate Multi-Page Programmatic SEO Site + Sitemap
+        id: build
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://voicevideoradar.com' }}
           INDEX_LONG_TAIL: ${{ vars.INDEX_LONG_TAIL }}
@@ -37,14 +40,44 @@ jobs:
           RUNPOD_AFFILIATE_URL: ${{ vars.RUNPOD_AFFILIATE_URL }}
         run: python3 scripts/generate_seo_site.py
 
-      - name: Commit updated data and static SEO site
+      - name: Verify All Links, Sources & License Safety (Blocks Deploy on Error)
+        id: verify
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://voicevideoradar.com' }}
+          MONTHLY_VISITS: ${{ vars.MONTHLY_VISITS }}
+          MONTHLY_REVENUE_USD: ${{ vars.MONTHLY_REVENUE_USD }}
+        run: python3 scripts/verify_site.py
+
+      - name: Commit Verified Data, Reports, and Static SEO Site
+        if: success()
         run: |
           git config user.name "media-ai-radar-bot[bot]"
           git config user.email "bot@open-media-ai-radar.local"
-          git add data/radar_data.json data/discovered_models.json data/history/ site/
+          git add data/radar_data.json data/discovered_models.json data/history/ data/reports/ site/
           if ! git diff --cached --quiet; then
-            git commit -m "chore(seo): daily automated 5-agent refresh & site rebuild $(date -u +%Y-%m-%d)"
+            git commit -m "chore(seo): daily automated 5-agent refresh & verified rebuild $(date -u +%Y-%m-%d)"
             git push
           else
             echo "No changes today."
           fi
+
+      - name: Exception-Only Alert (Silent Unless License Change, Outage, Failure, or Milestone)
+        if: always() && (failure() || steps.verify.outputs.alert_triggered == 'true')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALERT_SUMMARY: ${{ steps.verify.outputs.alert_summary || 'Pipeline or build step failed (deploy blocked)' }}
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          TITLE="[Alert] VoiceVideoRadar ($TODAY): $ALERT_SUMMARY"
+          EXISTING=$(gh issue list --repo "${{ github.repository }}" --state open --search "in:title \"[Alert] VoiceVideoRadar ($TODAY)\"" --json number --jq 'length')
+          if [ "$EXISTING" -gt 0 ]; then
+            echo "Alert issue already opened today; skipping duplicate."
+            exit 0
+          fi
+          if [ -f data/reports/latest_report.md ]; then
+            BODY_FILE="data/reports/latest_report.md"
+          else
+            echo "Daily pipeline or build failed before report generation on $TODAY. Deploy was blocked. Check run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /tmp/alert_body.md
+            BODY_FILE="/tmp/alert_body.md"
+          fi
+          gh issue create --repo "${{ github.repository }}" --title "$TITLE" --body-file "$BODY_FILE"

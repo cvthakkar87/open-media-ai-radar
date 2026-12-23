@@ -38,6 +38,7 @@ from agents.hf_discovery import HuggingFaceDiscoveryAgent  # noqa: E402
 SEED_PATH = ROOT_DIR / "seed_models.json"
 DATA_DIR = ROOT_DIR / "data"
 HISTORY_DIR = DATA_DIR / "history"
+REPORTS_DIR = DATA_DIR / "reports"
 OUTPUT_JSON = DATA_DIR / "radar_data.json"
 SQLITE_DB = DATA_DIR / "radar.db"
 SCHEMA_VERSION = 1
@@ -283,6 +284,9 @@ class RepoHardwareLicenseAgent:
             elif prior and prior["hf_downloads"] > 0:
                 live_hf["downloads_30d"] = prior["hf_downloads"]
 
+        live_gh["verified"] = bool(repo and (live_gh["http_status"] == 200 or live_gh["used_cache_fallback"]))
+        live_hf["verified"] = bool(hf_id and (live_hf["http_status"] == 200 or live_hf["downloads_30d"] > 0))
+
         days_since_push = self._days_since(live_gh["pushed_at"])
         momentum = self._compute_momentum(
             stars=live_gh["stars"],
@@ -294,10 +298,26 @@ class RepoHardwareLicenseAgent:
         if live_gh["used_cache_fallback"] and prior and prior["momentum_score"] > momentum:
             momentum = prior["momentum_score"]
 
+        min_v = seed.get("min_vram_gb")
+        rec_v = seed.get("recommended_vram_gb")
+        mac_r = seed.get("mac_ram_gb")
+        vram_verified = bool(
+            seed.get("vram_verified", not seed.get("auto_discovered"))
+            and isinstance(min_v, int)
+            and isinstance(rec_v, int)
+            and isinstance(mac_r, int)
+        )
+        record["vram_verified"] = vram_verified
+        record.setdefault("vram_source", "Curated spec" if not seed.get("auto_discovered") else "Not verified yet")
+        if not vram_verified:
+            record["min_vram_gb"] = None
+            record["recommended_vram_gb"] = None
+            record["mac_ram_gb"] = None
+
         record["hardware_fit"] = self._compute_hardware_fit(
-            min_vram=seed["min_vram_gb"],
-            rec_vram=seed["recommended_vram_gb"],
-            mac_ram=seed["mac_ram_gb"],
+            min_vram=record["min_vram_gb"],
+            rec_vram=record["recommended_vram_gb"],
+            mac_ram=record["mac_ram_gb"],
         )
         record["live_metrics"] = {
             "github": live_gh,
@@ -309,7 +329,9 @@ class RepoHardwareLicenseAgent:
         return record
 
     @staticmethod
-    def _compute_hardware_fit(min_vram: int, rec_vram: int, mac_ram: int) -> dict[str, str]:
+    def _compute_hardware_fit(min_vram: int | None, rec_vram: int | None, mac_ram: int | None) -> dict[str, str]:
+        if min_vram is None or rec_vram is None or mac_ram is None:
+            return {key: "unknown" for key in HARDWARE_PROFILES}
         fit: dict[str, str] = {}
         for key, prof in HARDWARE_PROFILES.items():
             if prof["is_mac"]:
@@ -367,14 +389,60 @@ class RepoHardwareLicenseAgent:
 
 
 # ---------------------------------------------------------------------------
-# AGENT 3: Central Authority QA Gatekeeper
+# AGENT 3: Central Authority QA Gatekeeper & Family Deduplicator
 # ---------------------------------------------------------------------------
+PERMISSIVE_SPDX = {
+    "mit",
+    "apache-2.0",
+    "bsd-3-clause",
+    "bsd-2-clause",
+    "cc-by-4.0",
+    "apache-2.0 / mit",
+}
+
+# Explicit near-duplicate variant -> canonical parent family mapping
+EXPLICIT_VARIANT_PARENT = {
+    "wan2-1-t2v-14b": "wan-2-2",
+    "wan2-2-ti2v-5b": "wan-2-2",
+    "ltx-2-3": "ltx-video",
+    "ltx-2-5": "ltx-video",
+    "s2-pro": "fish-speech",
+    "whisper-large-v3": "whisper-large-v3-turbo",
+    "parakeet-tdt-0-6b-v2": "parakeet-tdt-0-6b-v3",
+    "cohere-transcribe-03-2026": "cohere-transcribe-2-0",
+    "speaker-diarization-community-1": "speaker-diarization-3-1",
+    "stable-video-diffusion-img2vid": "stable-video-diffusion-img2vid-xt",
+    "vibevoice-realtime-0-5b": "vibevoice-1-5b",
+}
+
+
 class CentralAuthorityQAAgent:
     NAME = "Agent 3: Central Authority QA"
+
+    @staticmethod
+    def _resolve_license_source_url(m: dict[str, Any]) -> str | None:
+        existing = (m.get("license_source_url") or "").strip()
+        if existing.startswith("https://"):
+            return existing
+        hf_id = m.get("huggingface_id")
+        gh_repo = m.get("github_repo")
+        if hf_id:
+            return f"https://huggingface.co/{hf_id}/blob/main/README.md"
+        if gh_repo:
+            return f"https://github.com/{gh_repo}/blob/HEAD/LICENSE"
+        return None
+
+    @staticmethod
+    def _is_standard_permissive(lic: str | None) -> bool:
+        if not lic:
+            return False
+        norm = lic.strip().lower()
+        return norm in PERMISSIVE_SPDX
 
     def audit(self, run_id: str, enriched: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         approved: list[dict[str, Any]] = []
         logs: list[dict[str, Any]] = []
+        today_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
 
         for m in enriched:
             checks_passed = 0
@@ -384,6 +452,11 @@ class CentralAuthorityQAAgent:
             gh = m["live_metrics"]["github"]
             hf = m["live_metrics"]["huggingface"]
             days = m["live_metrics"]["days_since_push"]
+
+            # Always attach verified official license source URL and check date
+            lic_url = self._resolve_license_source_url(m)
+            m["license_source_url"] = lic_url
+            m["license_checked_at"] = today_iso
 
             # Check 1: At least one primary source verified live (GitHub OR Hugging Face)
             gh_ok = gh["http_status"] == 200 or gh.get("used_cache_fallback")
@@ -400,14 +473,51 @@ class CentralAuthorityQAAgent:
                 checks_failed += 1
                 notes.append("No reachable GitHub or HF source")
 
-            # Check 2: Split license metadata present
-            if m.get("code_license") and m.get("weights_license"):
+            # Check 2: Strict License Safety Guardrail (NEVER label ambiguous/conflicting/missing as commercial_safe)
+            code_lic = (m.get("code_license") or "").strip()
+            weights_lic = (m.get("weights_license") or "").strip()
+            geo = (m.get("geo_restrictions") or "None").strip()
+            lic_notes_low = (m.get("license_notes") or "").lower()
+            detected_spdx = (gh.get("detected_spdx") or "").strip()
+
+            downgrade_reasons: list[str] = []
+            if m.get("commercial_status") == "commercial_safe":
+                if not lic_url:
+                    downgrade_reasons.append("missing official LICENSE source URL")
+                if not self._is_standard_permissive(code_lic):
+                    downgrade_reasons.append(f"non-standard/ambiguous code license ({code_lic or 'missing'})")
+                if not self._is_standard_permissive(weights_lic):
+                    downgrade_reasons.append(f"non-standard/ambiguous weights license ({weights_lic or 'missing'})")
+                if geo.lower() not in ("none", ""):
+                    downgrade_reasons.append(f"geo/term restriction present ({geo})")
+                if any(k in lic_notes_low for k in ("non-commercial", "research only", "community license", "needs review", "nc-4.0")):
+                    downgrade_reasons.append("caveat language found in license notes")
+                if detected_spdx and detected_spdx not in ("NOASSERTION", "NONE") and not self._is_standard_permissive(detected_spdx):
+                    downgrade_reasons.append(f"GitHub SPDX conflict ({detected_spdx})")
+
+                if downgrade_reasons:
+                    m["commercial_status"] = "needs_review"
+                    reason_str = "; ".join(downgrade_reasons)
+                    m["license_notes"] = (
+                        f"NEEDS REVIEW: Automatically downgraded from Commercial-Safe ({reason_str}). "
+                        f"Verify official LICENSE file before commercial use."
+                    )
+                    notes.append(f"Downgraded -> Needs Review ({reason_str})")
+
+            # Also ensure any vague Custom / Unspecified / openrail status is normalized to needs_review
+            if m.get("commercial_status") == "geo_or_revenue_cap":
+                if weights_lic.lower() in ("custom / unspecified", "not verified yet", "openrail", "other", ""):
+                    m["commercial_status"] = "needs_review"
+                    notes.append("Normalized unspecified/openrail license -> Needs Review")
+
+            if code_lic and weights_lic and lic_url:
                 checks_passed += 1
             else:
                 checks_failed += 1
 
-            # Check 3: Hardware VRAM bounds valid
-            if isinstance(m.get("min_vram_gb"), int) and m["min_vram_gb"] >= 0:
+            # Check 3: Hardware VRAM bounds valid (either verified non-negative int OR explicitly None/unverified)
+            min_v = m.get("min_vram_gb")
+            if min_v is None or (isinstance(min_v, int) and min_v >= 0):
                 checks_passed += 1
             else:
                 checks_failed += 1
@@ -415,13 +525,16 @@ class CentralAuthorityQAAgent:
             # Check 4: Provenance tag
             if m.get("auto_discovered"):
                 notes.append("Auto-discovered via HF")
-            if gh.get("detected_spdx") and gh["detected_spdx"] not in ("NOASSERTION", "NONE"):
-                notes.append(f"SPDX={gh['detected_spdx']}")
+            if detected_spdx and detected_spdx not in ("NOASSERTION", "NONE"):
+                notes.append(f"SPDX={detected_spdx}")
             checks_passed += 1
 
             verdict = "APPROVED"
             if checks_failed >= 2:
                 verdict = "REJECTED_UNVERIFIED"
+            elif m["commercial_status"] == "needs_review":
+                verdict = "NEEDS_REVIEW"
+                notes.append("Excluded from Commercial-Safe filter")
             elif m["commercial_status"] in ("split_non_commercial", "archived_non_commercial"):
                 verdict = "FLAGGED_LICENSE_TRAP"
                 notes.append("Non-commercial weights warning attached")
@@ -452,6 +565,82 @@ class CentralAuthorityQAAgent:
 
         return approved, logs
 
+    @staticmethod
+    def group_model_families(models: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
+        """Merges near-duplicate checkpoints/variants into 1 canonical family entry with variants listed inside."""
+        by_slug = {m["slug"]: m for m in models}
+        children_by_parent: dict[str, list[dict[str, Any]]] = {}
+        absorbed_slugs: set[str] = set()
+
+        # 1. Explicit known variant -> parent mapping
+        for var_slug, parent_slug in EXPLICIT_VARIANT_PARENT.items():
+            if var_slug in by_slug and parent_slug in by_slug and var_slug != parent_slug:
+                children_by_parent.setdefault(parent_slug, []).append(by_slug[var_slug])
+                absorbed_slugs.add(var_slug)
+
+        # 2. Automatic version/size variant grouping for future HF discoveries (same org + same category + shared root)
+        remaining = [m for m in models if m["slug"] not in absorbed_slugs]
+        by_root: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+        for m in remaining:
+            # Strip trailing version/size tokens like -v2, -v3, -1-5b, -0-5b, -14b, -5b, -turbo, -xt, -2026
+            root = re.sub(
+                r"(-(v\d+(\.\d+)?|\d+(\-\d+)?[bm]|turbo|xt|realtime|base|flash|pro|mini|large|small|\d{2}-\d{4}))+$",
+                "",
+                m["slug"],
+            )
+            org_key = re.sub(r"[^a-z0-9]", "", (m.get("organization") or "").lower())[:8]
+            if len(root) >= 4:
+                by_root.setdefault((org_key, m["category"], root), []).append(m)
+
+        for group in by_root.values():
+            if len(group) <= 1:
+                continue
+            # Prefer curated seed, else highest momentum + downloads
+            group_sorted = sorted(
+                group,
+                key=lambda x: (
+                    not bool(x.get("auto_discovered")),
+                    x["live_metrics"]["momentum_score"],
+                    x["live_metrics"]["huggingface"]["downloads_30d"],
+                ),
+                reverse=True,
+            )
+            parent = group_sorted[0]
+            for child in group_sorted[1:]:
+                if child["slug"] not in absorbed_slugs:
+                    children_by_parent.setdefault(parent["slug"], []).append(child)
+                    absorbed_slugs.add(child["slug"])
+
+        canonical: list[dict[str, Any]] = []
+        for m in models:
+            if m["slug"] in absorbed_slugs:
+                continue
+            rec = dict(m)
+            variants = children_by_parent.get(m["slug"], [])
+            rec["variants"] = [
+                {
+                    "slug": v["slug"],
+                    "name": v["name"],
+                    "huggingface_id": v.get("huggingface_id"),
+                    "github_repo": v.get("github_repo"),
+                    "commercial_status": v["commercial_status"],
+                    "code_license": v["code_license"],
+                    "weights_license": v["weights_license"],
+                    "license_source_url": v.get("license_source_url"),
+                    "license_checked_at": v.get("license_checked_at"),
+                    "min_vram_gb": v.get("min_vram_gb"),
+                    "recommended_vram_gb": v.get("recommended_vram_gb"),
+                    "mac_ram_gb": v.get("mac_ram_gb"),
+                    "vram_verified": v.get("vram_verified", False),
+                    "downloads_30d": v["live_metrics"]["huggingface"]["downloads_30d"],
+                    "stars": v["live_metrics"]["github"]["stars"],
+                }
+                for v in sorted(variants, key=lambda x: x["live_metrics"]["huggingface"]["downloads_30d"], reverse=True)
+            ]
+            canonical.append(rec)
+
+        return canonical, len(absorbed_slugs)
+
 
 # ---------------------------------------------------------------------------
 # AGENT 4: Dashboard & Catalog Synthesizer
@@ -462,14 +651,19 @@ class DashboardSynthesizerAgent:
     def publish(
         self,
         run_id: str,
-        models: list[dict[str, Any]],
+        all_approved: list[dict[str, Any]],
+        canonical_models: list[dict[str, Any]],
+        merged_variants_count: int,
         papers: list[dict[str, Any]],
         audit_logs: list[dict[str, Any]],
         discovery_summary: dict[str, Any],
+        source_health: dict[str, Any],
     ) -> dict[str, Any]:
         DATA_DIR.mkdir(parents=True, exist_ok=True)
+        REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+
         models_sorted = sorted(
-            models,
+            canonical_models,
             key=lambda x: (
                 x["live_metrics"]["momentum_score"],
                 x["live_metrics"]["huggingface"]["downloads_30d"],
@@ -482,12 +676,15 @@ class DashboardSynthesizerAgent:
         total_hf_dl = sum(m["live_metrics"]["huggingface"]["downloads_30d"] for m in models_sorted)
         commercial_safe = sum(1 for m in models_sorted if m["commercial_status"] == "commercial_safe")
         geo_rev_cap = sum(1 for m in models_sorted if m["commercial_status"] == "geo_or_revenue_cap")
+        needs_review = sum(1 for m in models_sorted if m["commercial_status"] == "needs_review")
         nc_traps = sum(
             1 for m in models_sorted if m["commercial_status"] in ("split_non_commercial", "archived_non_commercial")
         )
         auto_count = sum(1 for m in models_sorted if m.get("auto_discovered"))
         comfy_ready = sum(1 for m in models_sorted if m.get("supports_comfyui"))
-        consumer_16gb = sum(1 for m in models_sorted if m["min_vram_gb"] <= 16)
+        consumer_16gb = sum(
+            1 for m in models_sorted if m.get("min_vram_gb") is not None and m["min_vram_gb"] <= 16
+        )
 
         payload = {
             "meta": {
@@ -501,13 +698,17 @@ class DashboardSynthesizerAgent:
                 ),
             },
             "discovery_summary": discovery_summary,
+            "data_source_health": source_health,
             "stats": {
                 "total_models": len(models_sorted),
+                "total_audited_entries": len(all_approved),
+                "merged_variants_count": merged_variants_count,
                 "curated_seed_count": len(models_sorted) - auto_count,
                 "auto_discovered_count": auto_count,
                 "total_github_stars": total_stars,
                 "total_hf_downloads_30d": total_hf_dl,
                 "commercial_safe_count": commercial_safe,
+                "needs_review_count": needs_review,
                 "geo_or_rev_cap_count": geo_rev_cap,
                 "non_commercial_trap_count": nc_traps,
                 "comfyui_ready_count": comfy_ready,
@@ -519,34 +720,34 @@ class DashboardSynthesizerAgent:
                     "agent": HuggingFaceDiscoveryAgent.NAME,
                     "role": "Autonomously discovers trending Voice, Video & Music models on HF",
                     "sources": "Hugging Face Hub API + Model Cards",
-                    "output": f"{discovery_summary['total_discovered_catalog']} discovered · {discovery_summary['rejected_spam_or_repackage']} spam/GGUF blocked",
-                    "status": "healthy",
+                    "output": f"{discovery_summary['total_discovered_catalog']} discovered · {discovery_summary['rejected_spam_or_repackage']} spam/GGUF/restricted blocked",
+                    "status": "healthy" if source_health["huggingface_ok"] else "degraded",
                 },
                 {
                     "agent": MediaPaperScoutAgent.NAME,
                     "role": "Scouts fresh TTS, Voice Cloning, STT & Video Gen papers daily",
                     "sources": "arXiv API (cs.SD · eess.AS · cs.CV)",
                     "output": f"{len(papers)} recent papers indexed",
-                    "status": "healthy",
+                    "status": "healthy" if source_health["arxiv_ok"] else "degraded",
                 },
                 {
                     "agent": RepoHardwareLicenseAgent.NAME,
                     "role": "Enriches seed + discovered models with live stats & 6-device fit",
                     "sources": "GitHub API · Hugging Face API",
-                    "output": f"{len(models_sorted)} models · {total_hf_dl:,} HF dl/30d",
-                    "status": "healthy",
+                    "output": f"{len(models_sorted)} families ({merged_variants_count} merged variants) · {total_hf_dl:,} HF dl/30d",
+                    "status": "healthy" if (source_health["github_ok"] and source_health["huggingface_ok"]) else "degraded",
                 },
                 {
                     "agent": CentralAuthorityQAAgent.NAME,
-                    "role": "Flags non-commercial weight traps, geo/rev caps & stale repos",
+                    "role": "Enforces strict license safety, flags Needs Review & groups model families",
                     "sources": "Deterministic + Model-Card Gate",
-                    "output": f"{len(models_sorted)}/{len(audit_logs)} passed · {nc_traps + geo_rev_cap} license alerts",
+                    "output": f"{len(all_approved)}/{len(audit_logs)} passed · {needs_review} Needs Review · {nc_traps + geo_rev_cap} license alerts",
                     "status": "healthy",
                 },
                 {
                     "agent": self.NAME,
-                    "role": "Computes momentum rankings & triggers programmatic SEO build",
-                    "sources": "SQLite History · Static SEO Builder",
+                    "role": "Logs append-only history & publishes verified radar_data.json",
+                    "sources": "Append-Only JSONL History · Static SEO Builder",
                     "output": "Published radar_data.json",
                     "status": "healthy",
                 },
@@ -557,11 +758,37 @@ class DashboardSynthesizerAgent:
         }
 
         prior_snapshots = RepoHardwareLicenseAgent._load_prior_snapshots()
-        self._check_anomaly_guard(models_sorted, prior_snapshots)
+        # Run anomaly guard against full approved catalog (apples-to-apples with historical snapshots)
+        self._check_anomaly_guard(all_approved, prior_snapshots)
 
         OUTPUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-        self._append_history_archives(models_sorted, papers, prior_snapshots)
-        self._save_sqlite(models_sorted)
+        archive_meta = self._append_history_archives(all_approved, papers, prior_snapshots)
+        self._save_sqlite(all_approved)
+
+        # Save structured run metadata for post-build verification and exception-only alerts
+        needs_review_list = [
+            {
+                "slug": m["slug"],
+                "name": m["name"],
+                "code_license": m["code_license"],
+                "weights_license": m["weights_license"],
+                "reason": m.get("license_notes", ""),
+                "license_source_url": m.get("license_source_url"),
+            }
+            for m in models_sorted
+            if m["commercial_status"] == "needs_review"
+        ]
+        run_meta = {
+            "run_id": run_id,
+            "date": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
+            "generated_at": payload["meta"]["generated_at"],
+            "stats": payload["stats"],
+            "data_source_health": source_health,
+            "new_events": archive_meta["events_logged"],
+            "new_papers_archived": archive_meta["new_papers_archived"],
+            "needs_review_models": needs_review_list,
+        }
+        (REPORTS_DIR / "latest_run_meta.json").write_text(json.dumps(run_meta, indent=2), encoding="utf-8")
         return payload
 
     @staticmethod
@@ -596,7 +823,7 @@ class DashboardSynthesizerAgent:
         models: list[dict[str, Any]],
         papers: list[dict[str, Any]],
         prior: dict[str, dict[str, Any]],
-    ) -> dict[str, int]:
+    ) -> dict[str, Any]:
         """Writes tiny Git-friendly append-only JSONL files: monthly snapshots, change_events, and permanent papers."""
         HISTORY_DIR.mkdir(parents=True, exist_ok=True)
         now = dt.datetime.now(dt.timezone.utc)
@@ -631,7 +858,8 @@ class DashboardSynthesizerAgent:
                 "momentum_score": m["live_metrics"]["momentum_score"],
                 "commercial_status": m["commercial_status"],
                 "weights_license": m["weights_license"],
-                "min_vram_gb": m["min_vram_gb"],
+                "license_source_url": m.get("license_source_url"),
+                "min_vram_gb": m.get("min_vram_gb"),
                 "archived": bool(gh.get("archived", False)),
                 "pushed_at": gh.get("pushed_at"),
                 "qa_verdict": m["qa_verdict"],
@@ -671,10 +899,12 @@ class DashboardSynthesizerAgent:
                                 "schema_version": SCHEMA_VERSION,
                                 "date": today,
                                 "slug": slug,
+                                "name": m["name"],
                                 "event_type": "model_added",
                                 "category": m["category"],
                                 "commercial_status": m["commercial_status"],
-                                "min_vram_gb": m["min_vram_gb"],
+                                "min_vram_gb": m.get("min_vram_gb"),
+                                "license_source_url": m.get("license_source_url"),
                             }
                         )
                         existing_event_keys.add(key)
@@ -683,7 +913,7 @@ class DashboardSynthesizerAgent:
                 cur_vals = {
                     "commercial_status": m["commercial_status"],
                     "weights_license": m["weights_license"],
-                    "min_vram_gb": m["min_vram_gb"],
+                    "min_vram_gb": m.get("min_vram_gb"),
                     "archived": bool(m["live_metrics"]["github"].get("archived", False)),
                 }
                 for field, ev_type in tracked_fields:
@@ -697,9 +927,11 @@ class DashboardSynthesizerAgent:
                                     "schema_version": SCHEMA_VERSION,
                                     "date": today,
                                     "slug": slug,
+                                    "name": m["name"],
                                     "event_type": ev_type,
                                     "old_value": old_v,
                                     "new_value": new_v,
+                                    "license_source_url": m.get("license_source_url"),
                                 }
                             )
                             existing_event_keys.add(key)
@@ -736,6 +968,7 @@ class DashboardSynthesizerAgent:
         return {
             "snapshots_in_month": len(ordered_snaps),
             "new_change_events": len(new_events),
+            "events_logged": new_events,
             "new_papers_archived": added_papers,
         }
 
@@ -784,13 +1017,15 @@ def main() -> int:
     print(
         f"   Scanned {discovery_summary['scanned_unique_repos']} HF repos -> "
         f"{discovery_summary['total_discovered_catalog']} verified discoveries "
-        f"(blocked {discovery_summary['rejected_spam_or_repackage']} spam/GGUF mirrors, "
+        f"(blocked {discovery_summary['rejected_spam_or_repackage']} spam/GGUF/restricted, "
         f"{discovery_summary['rejected_duplicates']} duplicates)."
     )
 
     seeds = json.loads(SEED_PATH.read_text(encoding="utf-8"))
     for s in seeds:
         s.setdefault("auto_discovered", False)
+        s.setdefault("vram_verified", True)
+        s.setdefault("vram_source", "Curated spec")
 
     # Merge curated seed catalog + autonomous HF discoveries (seed takes precedence on slug collision)
     merged_by_slug = {s["slug"]: s for s in seeds}
@@ -806,10 +1041,22 @@ def main() -> int:
     print(f"-> Agent 2 (Repo & Hardware Analyst) across {len(catalog)} total models ({len(seeds)} seed + {len(catalog)-len(seeds)} auto-discovered)...")
     analyst = RepoHardwareLicenseAgent()
     enriched = []
+    gh_attempted = 0
+    gh_200 = 0
+    hf_attempted = 0
+    hf_200 = 0
     for idx, item in enumerate(catalog, 1):
         rec = analyst.enrich_model(item)
         gh = rec["live_metrics"]["github"]
         hf = rec["live_metrics"]["huggingface"]
+        if item.get("github_repo"):
+            gh_attempted += 1
+            if gh["http_status"] == 200:
+                gh_200 += 1
+        if item.get("huggingface_id"):
+            hf_attempted += 1
+            if hf["http_status"] == 200:
+                hf_200 += 1
         tag = "AUTO" if item.get("auto_discovered") else "SEED"
         print(
             f"   [{idx:02d}/{len(catalog)}] [{tag}] {item['name']:<30} "
@@ -818,16 +1065,40 @@ def main() -> int:
         enriched.append(rec)
         time.sleep(0.08)
 
-    print("-> Agent 3 (Central Authority QA Gatekeeper)...")
-    approved, logs = CentralAuthorityQAAgent().audit(run_id, enriched)
-    print(f"   QA gate approved {len(approved)}/{len(enriched)} models.")
+    source_health = {
+        "github_ok": (gh_attempted == 0) or (gh_200 > 0) or (not analyst.gh_rate_limited),
+        "github_200_count": gh_200,
+        "github_attempted": gh_attempted,
+        "github_rate_limited": analyst.gh_rate_limited,
+        "huggingface_ok": (discovery_summary["scanned_unique_repos"] > 0) and (hf_attempted == 0 or hf_200 > 0),
+        "huggingface_200_count": hf_200,
+        "huggingface_attempted": hf_attempted,
+        "arxiv_ok": len(papers) > 0,
+        "arxiv_papers_count": len(papers),
+    }
 
-    print("-> Agent 4 (Dashboard Synthesizer)...")
-    payload = DashboardSynthesizerAgent().publish(run_id, approved, papers, logs, discovery_summary)
+    print("-> Agent 3 (Central Authority QA Gatekeeper & Family Deduplicator)...")
+    qa = CentralAuthorityQAAgent()
+    approved, logs = qa.audit(run_id, enriched)
+    canonical, merged_count = qa.group_model_families(approved)
+    print(f"   QA gate approved {len(approved)}/{len(enriched)} entries -> {len(canonical)} canonical model families ({merged_count} variants merged).")
+
+    print("-> Agent 4 (Dashboard Synthesizer & Archiver)...")
+    payload = DashboardSynthesizerAgent().publish(
+        run_id=run_id,
+        all_approved=approved,
+        canonical_models=canonical,
+        merged_variants_count=merged_count,
+        papers=papers,
+        audit_logs=logs,
+        discovery_summary=discovery_summary,
+        source_health=source_health,
+    )
     print(
-        f"[DONE] Published {OUTPUT_JSON} ({payload['stats']['total_models']} models, "
-        f"{payload['stats']['total_github_stars']:,} GitHub stars, "
-        f"{payload['stats']['total_hf_downloads_30d']:,} HF downloads/30d)."
+        f"[DONE] Published {OUTPUT_JSON} ({payload['stats']['total_models']} canonical families, "
+        f"{payload['stats']['merged_variants_count']} merged variants, "
+        f"{payload['stats']['commercial_safe_count']} Commercial-Safe, "
+        f"{payload['stats']['needs_review_count']} Needs Review)."
     )
     return 0
 

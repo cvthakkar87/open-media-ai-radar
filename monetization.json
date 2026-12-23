@@ -2,8 +2,15 @@
   "site_url": "https://voicevideoradar.com",
   "contact_email": "hello@voicevideoradar.com",
   "github_repo": "cvthakkar87/open-media-ai-radar",
+  "editorial_disclosure": "Sponsor placements and referral links never influence model rankings, momentum scores, or license verdicts.",
   "seo": {
     "index_long_tail_pages": false
+  },
+  "newsletter": {
+    "connected": false,
+    "provider": "",
+    "form_action_url": "",
+    "headline": "New commercial-safe models, once a week. No spam."
   },
   "ads": {
     "provider": "adsense",
@@ -15,7 +22,7 @@
   },
   "affiliates": {
     "enabled": true,
-    "disclosure_short": "Disclosure: Cloud GPU links may include referral links that earn a commission at no extra cost to you.",
+    "disclosure_short": "Disclosure: Cloud GPU referral links may earn a commission at no extra cost to you. Sponsor placements never change model rankings or license verdicts.",
     "cloud_gpu": {
       "primary_name": "Vast.ai Spot GPUs",
       "primary_url": "https://cloud.vast.ai/?ref_id=934170",
@@ -58,8 +65,11 @@
   "sponsorship": {
     "enabled": true,
     "headline": "Sponsor a Category, Hardware Hub, or Model Index",
-    "summary": "Reach open-source AI creators and developers at the exact moment they check VRAM floors, commercial licenses, and cloud GPU options.",
-    "contact_subject": "Sponsorship Inquiry — Open Voice & Video AI Radar",
-    "free_newsletter_url": ""
+    "summary": "Clearly labeled placements for Cloud GPU hosts, serverless inference APIs, and local AI developer tools. Sponsor placements never influence model rankings or license verdicts.",
+    "contact_subject": "Sponsorship Inquiry — Open Voice & Video AI Radar"
+  },
+  "milestones": {
+    "monthly_visits_alert": 10000,
+    "monthly_revenue_usd_alert": 100
   }
 }

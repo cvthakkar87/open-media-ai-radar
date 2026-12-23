@@ -1,0 +1,449 @@
+{
+  "run_id": "media-20261223-130809",
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T13:08:34.252710+00:00",
+  "stats": {
+    "total_models": 41,
+    "total_audited_entries": 52,
+    "merged_variants_count": 11,
+    "curated_seed_count": 18,
+    "auto_discovered_count": 23,
+    "total_github_stars": 811471,
+    "total_hf_downloads_30d": 41509466,
+    "commercial_safe_count": 20,
+    "needs_review_count": 9,
+    "geo_or_rev_cap_count": 5,
+    "non_commercial_trap_count": 7,
+    "comfyui_ready_count": 18,
+    "consumer_16gb_count": 31,
+    "fresh_papers_count": 10
+  },
+  "data_source_health": {
+    "github_ok": true,
+    "github_200_count": 40,
+    "github_attempted": 40,
+    "github_rate_limited": false,
+    "huggingface_ok": true,
+    "huggingface_200_count": 42,
+    "huggingface_attempted": 42,
+    "arxiv_ok": true,
+    "arxiv_papers_count": 10
+  },
+  "new_events": [
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "moonshine",
+      "name": "Moonshine",
+      "event_type": "commercial_status_changed",
+      "old_value": "commercial_safe",
+      "new_value": "needs_review",
+      "license_source_url": "https://github.com/usefulsensors/moonshine/blob/HEAD/LICENSE"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "skyreels-v2",
+      "name": "SkyReels-V2",
+      "event_type": "commercial_status_changed",
+      "old_value": "commercial_safe",
+      "new_value": "needs_review",
+      "license_source_url": "https://github.com/SkyworkAI/SkyReels-V2/blob/HEAD/LICENSE"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "skyreels-v2",
+      "name": "SkyReels-V2",
+      "event_type": "weights_license_changed",
+      "old_value": "Skywork Open License (Commercial Allowed)",
+      "new_value": "Skywork Open License (Custom)",
+      "license_source_url": "https://github.com/SkyworkAI/SkyReels-V2/blob/HEAD/LICENSE"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "ltx-2-5",
+      "name": "LTX-2.5",
+      "event_type": "commercial_status_changed",
+      "old_value": "geo_or_revenue_cap",
+      "new_value": "needs_review",
+      "license_source_url": "https://huggingface.co/Lightricks/LTX-2.5/blob/main/README.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "ltx-2-5",
+      "name": "LTX-2.5",
+      "event_type": "weights_license_changed",
+      "old_value": "Custom / Unspecified",
+      "new_value": "Not verified yet",
+      "license_source_url": "https://huggingface.co/Lightricks/LTX-2.5/blob/main/README.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "ltx-2-5",
+      "name": "LTX-2.5",
+      "event_type": "min_vram_changed",
+      "old_value": 16,
+      "new_value": null,
+      "license_source_url": "https://huggingface.co/Lightricks/LTX-2.5/blob/main/README.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "speaker-diarization-community-1",
+      "name": "speaker-diarization-community-1",
+      "event_type": "min_vram_changed",
+      "old_value": 8,
+      "new_value": null,
+      "license_source_url": "https://huggingface.co/pyannote/speaker-diarization-community-1/blob/main/README.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "speaker-diarization-3-1",
+      "name": "speaker-diarization-3.1",
+      "event_type": "min_vram_changed",
+      "old_value": 8,
+      "new_value": null,
+      "license_source_url": "https://huggingface.co/pyannote/speaker-diarization-3.1/blob/main/README.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "stable-video-diffusion-img2vid-xt",
+      "name": "stable-video-diffusion-img2vid-xt",
+      "event_type": "weights_license_changed",
+      "old_value": "OTHER",
+      "new_value": "Non-Commercial / Research Only",
+      "license_source_url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt/blob/main/LICENSE.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "vibevoice-1-5b",
+      "name": "VibeVoice-1.5B",
+      "event_type": "commercial_status_changed",
+      "old_value": "commercial_safe",
+      "new_value": "needs_review",
+      "license_source_url": "https://huggingface.co/microsoft/VibeVoice-1.5B/blob/main/README.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "vibevoice-1-5b",
+      "name": "VibeVoice-1.5B",
+      "event_type": "weights_license_changed",
+      "old_value": "MIT",
+      "new_value": "Mixed / Research or NC Caveat",
+      "license_source_url": "https://huggingface.co/microsoft/VibeVoice-1.5B/blob/main/README.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "sulphur-2-base",
+      "name": "Sulphur-2-base",
+      "event_type": "commercial_status_changed",
+      "old_value": "geo_or_revenue_cap",
+      "new_value": "needs_review",
+      "license_source_url": "https://huggingface.co/SulphurAI/Sulphur-2-base/blob/main/LICENSE.txt"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "sulphur-2-base",
+      "name": "Sulphur-2-base",
+      "event_type": "weights_license_changed",
+      "old_value": "Custom / Unspecified",
+      "new_value": "Not verified yet",
+      "license_source_url": "https://huggingface.co/SulphurAI/Sulphur-2-base/blob/main/LICENSE.txt"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "sulphur-2-base",
+      "name": "Sulphur-2-base",
+      "event_type": "min_vram_changed",
+      "old_value": 8,
+      "new_value": null,
+      "license_source_url": "https://huggingface.co/SulphurAI/Sulphur-2-base/blob/main/LICENSE.txt"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "stable-audio-open-1-0",
+      "name": "stable-audio-open-1.0",
+      "event_type": "commercial_status_changed",
+      "old_value": "geo_or_revenue_cap",
+      "new_value": "needs_review",
+      "license_source_url": "https://huggingface.co/stabilityai/stable-audio-open-1.0/blob/main/LICENSE.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "stable-audio-open-1-0",
+      "name": "stable-audio-open-1.0",
+      "event_type": "weights_license_changed",
+      "old_value": "Custom / Unspecified",
+      "new_value": "Not verified yet",
+      "license_source_url": "https://huggingface.co/stabilityai/stable-audio-open-1.0/blob/main/LICENSE.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "ltx-2-3",
+      "name": "LTX-2.3",
+      "event_type": "commercial_status_changed",
+      "old_value": "geo_or_revenue_cap",
+      "new_value": "needs_review",
+      "license_source_url": "https://huggingface.co/Lightricks/LTX-2.3/blob/main/README.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "ltx-2-3",
+      "name": "LTX-2.3",
+      "event_type": "weights_license_changed",
+      "old_value": "Custom / Unspecified",
+      "new_value": "Not verified yet",
+      "license_source_url": "https://huggingface.co/Lightricks/LTX-2.3/blob/main/README.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "ltx-2-3",
+      "name": "LTX-2.3",
+      "event_type": "min_vram_changed",
+      "old_value": 16,
+      "new_value": null,
+      "license_source_url": "https://huggingface.co/Lightricks/LTX-2.3/blob/main/README.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "chattts",
+      "name": "ChatTTS",
+      "event_type": "min_vram_changed",
+      "old_value": 8,
+      "new_value": null,
+      "license_source_url": "https://huggingface.co/2Noise/ChatTTS/blob/main/README.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "s2-pro",
+      "name": "s2-pro",
+      "event_type": "weights_license_changed",
+      "old_value": "OTHER",
+      "new_value": "Non-Commercial / Research Only",
+      "license_source_url": "https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "bark",
+      "name": "bark",
+      "event_type": "commercial_status_changed",
+      "old_value": "commercial_safe",
+      "new_value": "needs_review",
+      "license_source_url": "https://huggingface.co/suno/bark/blob/main/README.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "bark",
+      "name": "bark",
+      "event_type": "weights_license_changed",
+      "old_value": "MIT",
+      "new_value": "Mixed / Research or NC Caveat",
+      "license_source_url": "https://huggingface.co/suno/bark/blob/main/README.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "bark",
+      "name": "bark",
+      "event_type": "min_vram_changed",
+      "old_value": 8,
+      "new_value": null,
+      "license_source_url": "https://huggingface.co/suno/bark/blob/main/README.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "minimax-music3",
+      "name": "MiniMax-Music3",
+      "event_type": "commercial_status_changed",
+      "old_value": "geo_or_revenue_cap",
+      "new_value": "needs_review",
+      "license_source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "minimax-music3",
+      "name": "MiniMax-Music3",
+      "event_type": "weights_license_changed",
+      "old_value": "Custom / Unspecified",
+      "new_value": "Not verified yet",
+      "license_source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "ace-music-v1-flash",
+      "name": "ACE-Music-V1-Flash",
+      "event_type": "commercial_status_changed",
+      "old_value": "geo_or_revenue_cap",
+      "new_value": "needs_review",
+      "license_source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "ace-music-v1-flash",
+      "name": "ACE-Music-V1-Flash",
+      "event_type": "weights_license_changed",
+      "old_value": "Custom / Unspecified",
+      "new_value": "Not verified yet",
+      "license_source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "ace-music-v1-flash",
+      "name": "ACE-Music-V1-Flash",
+      "event_type": "min_vram_changed",
+      "old_value": 4,
+      "new_value": null,
+      "license_source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "supertonic-3",
+      "name": "supertonic-3",
+      "event_type": "commercial_status_changed",
+      "old_value": "geo_or_revenue_cap",
+      "new_value": "needs_review",
+      "license_source_url": "https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "supertonic-3",
+      "name": "supertonic-3",
+      "event_type": "min_vram_changed",
+      "old_value": 8,
+      "new_value": null,
+      "license_source_url": "https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "stable-video-diffusion-img2vid",
+      "name": "stable-video-diffusion-img2vid",
+      "event_type": "commercial_status_changed",
+      "old_value": "geo_or_revenue_cap",
+      "new_value": "needs_review",
+      "license_source_url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid/blob/main/LICENSE.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "stable-video-diffusion-img2vid",
+      "name": "stable-video-diffusion-img2vid",
+      "event_type": "weights_license_changed",
+      "old_value": "Custom / Unspecified",
+      "new_value": "Research Only (Check Card)",
+      "license_source_url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid/blob/main/LICENSE.md"
+    },
+    {
+      "schema_version": 1,
+      "date": "2026-12-23",
+      "slug": "ace-step1-5",
+      "name": "Ace-Step1.5",
+      "event_type": "min_vram_changed",
+      "old_value": 8,
+      "new_value": null,
+      "license_source_url": "https://huggingface.co/ACE-Music/Ace-Step1.5/blob/main/README.md"
+    }
+  ],
+  "new_papers_archived": 0,
+  "needs_review_models": [
+    {
+      "slug": "vibevoice-1-5b",
+      "name": "VibeVoice-1.5B",
+      "code_license": "MIT",
+      "weights_license": "Mixed / Research or NC Caveat",
+      "reason": "NEEDS REVIEW: Model card contains research-only or non-commercial caveat language despite MIT metadata tag. Excluded from Commercial-Safe until verified.",
+      "license_source_url": "https://huggingface.co/microsoft/VibeVoice-1.5B/blob/main/README.md"
+    },
+    {
+      "slug": "ace-music-v1-flash",
+      "name": "ACE-Music-V1-Flash",
+      "code_license": "Not verified yet",
+      "weights_license": "Not verified yet",
+      "reason": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'other'). Excluded from Commercial-Safe.",
+      "license_source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE"
+    },
+    {
+      "slug": "supertonic-3",
+      "name": "supertonic-3",
+      "code_license": "openrail",
+      "weights_license": "openrail",
+      "reason": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'openrail'). Excluded from Commercial-Safe.",
+      "license_source_url": "https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE"
+    },
+    {
+      "slug": "bark",
+      "name": "bark",
+      "code_license": "MIT",
+      "weights_license": "Mixed / Research or NC Caveat",
+      "reason": "NEEDS REVIEW: Model card contains research-only or non-commercial caveat language despite MIT metadata tag. Excluded from Commercial-Safe until verified.",
+      "license_source_url": "https://huggingface.co/suno/bark/blob/main/README.md"
+    },
+    {
+      "slug": "moonshine",
+      "name": "Moonshine",
+      "code_license": "MIT",
+      "weights_license": "MIT (English) / Moonshine Community (Non-EN)",
+      "reason": "NEEDS REVIEW: English weights and code are MIT, but select non-English weights use the Moonshine Community License. Verify exact language checkpoint terms before commercial use.",
+      "license_source_url": "https://github.com/usefulsensors/moonshine/blob/HEAD/LICENSE"
+    },
+    {
+      "slug": "minimax-music3",
+      "name": "MiniMax-Music3",
+      "code_license": "Not verified yet",
+      "weights_license": "Not verified yet",
+      "reason": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'missing'). Excluded from Commercial-Safe.",
+      "license_source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE"
+    },
+    {
+      "slug": "skyreels-v2",
+      "name": "SkyReels-V2",
+      "code_license": "Skywork Open License (Custom)",
+      "weights_license": "Skywork Open License (Custom)",
+      "reason": "NEEDS REVIEW: Uses a custom Skywork Open License rather than a standard SPDX MIT/Apache-2.0 license. Verify acceptable-use and attribution clauses in the official LICENSE file before commercial use.",
+      "license_source_url": "https://github.com/SkyworkAI/SkyReels-V2/blob/HEAD/LICENSE"
+    },
+    {
+      "slug": "sulphur-2-base",
+      "name": "Sulphur-2-base",
+      "code_license": "Not verified yet",
+      "weights_license": "Not verified yet",
+      "reason": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'missing'). Excluded from Commercial-Safe.",
+      "license_source_url": "https://huggingface.co/SulphurAI/Sulphur-2-base/blob/main/LICENSE.txt"
+    },
+    {
+      "slug": "stable-audio-open-1-0",
+      "name": "stable-audio-open-1.0",
+      "code_license": "Not verified yet",
+      "weights_license": "Not verified yet",
+      "reason": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'other'). Excluded from Commercial-Safe.",
+      "license_source_url": "https://huggingface.co/stabilityai/stable-audio-open-1.0/blob/main/LICENSE.md"
+    }
+  ]
+}

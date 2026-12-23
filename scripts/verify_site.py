@@ -1,0 +1,370 @@
+#!/usr/bin/env python3
+"""
+Post-build Quality Gate, Run Reporter & Exception-Only Alert Evaluator
+
+Runs after scripts/generate_seo_site.py and BEFORE any commit/deploy:
+  1. Verifies 0 broken internal links across all generated HTML pages.
+  2. Verifies key pages exist, are non-empty, and contain valid JSON-LD/meta/H1.
+  3. Verifies every model page has official upstream source links, Official LICENSE link, and "Checked: YYYY-MM-DD".
+  4. Verifies zero Needs Review / non-commercial models leak into data-comm="commercial_safe".
+  5. Verifies zero noindex URLs appear in sitemap.xml and zero unverified claims/placeholders exist.
+  6. Writes concise reports to data/reports/latest_report.md and data/reports/run-YYYY-MM-DD.json.
+  7. Evaluates exception-only alert triggers (license verdict changed, build/verify failed,
+     data source stopped responding, or traffic/revenue milestone crossed) and writes
+     data/reports/latest_alert.json + GITHUB_OUTPUT.
+
+Exits non-zero on ANY hard verification failure so CI blocks commit & deploy.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import re
+import sys
+from pathlib import Path
+from typing import Any
+from urllib.parse import urljoin, urlparse
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+DATA_JSON = ROOT / "data" / "radar_data.json"
+REPORTS_DIR = ROOT / "data" / "reports"
+RUN_META_PATH = REPORTS_DIR / "latest_run_meta.json"
+MONETIZATION_PATH = ROOT / "monetization.json"
+
+FORBIDDEN_STRINGS = (
+    "1,000,000+ annual users",
+    "run ad blockers at 40%+",
+    "YOUR_AFFILIATE_ID",
+    "YOUR_AMAZON_TAG",
+    "YOUR_STRIPE_PAYMENT_LINK",
+)
+
+KEY_FILES = [
+    "index.html",
+    "hardware/index.html",
+    "sponsor/index.html",
+    "about/index.html",
+    "privacy/index.html",
+    "contact/index.html",
+    "papers/index.html",
+    "sitemap.xml",
+    "robots.txt",
+    "ads.txt",
+    "_headers",
+    "assets/styles.css",
+]
+
+
+def write_github_output(kv: dict[str, str]) -> None:
+    out_file = os.getenv("GITHUB_OUTPUT")
+    if not out_file:
+        return
+    with Path(out_file).open("a", encoding="utf-8") as fh:
+        for k, v in kv.items():
+            fh.write(f"{k}={v}\n")
+
+
+def main() -> int:
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    today_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    mon = json.loads(MONETIZATION_PATH.read_text(encoding="utf-8")) if MONETIZATION_PATH.exists() else {}
+    site_url = (os.getenv("SITE_URL") or mon.get("site_url") or "https://voicevideoradar.com").rstrip("/")
+
+    hard_errors: list[str] = []
+    broken_links: list[dict[str, str]] = []
+    missing_source_pages: list[str] = []
+    jsonld_errors: list[str] = []
+    h1_errors: list[str] = []
+    meta_errors: list[str] = []
+    noindex_in_sitemap: list[str] = []
+    forbidden_hits: list[str] = []
+
+    # 1. Check key files
+    for req in KEY_FILES:
+        p = SITE / req
+        if not p.exists() or p.stat().st_size == 0:
+            hard_errors.append(f"Missing or empty key file: site/{req}")
+
+    if not DATA_JSON.exists():
+        hard_errors.append("Missing data/radar_data.json")
+        data: dict[str, Any] = {"models": [], "stats": {}, "data_source_health": {}}
+    else:
+        data = json.loads(DATA_JSON.read_text(encoding="utf-8"))
+
+    models = data.get("models") or []
+    if not models:
+        hard_errors.append("Catalog has 0 models in data/radar_data.json")
+
+    # 2. Parse sitemap.xml
+    sitemap_urls: list[str] = []
+    if (SITE / "sitemap.xml").exists():
+        try:
+            ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+            sitemap_urls = [
+                el.text
+                for el in ET.parse(SITE / "sitemap.xml").findall("sm:url/sm:loc", ns)
+                if el.text
+            ]
+        except Exception as exc:
+            hard_errors.append(f"Invalid sitemap.xml: {exc}")
+    sitemap_set = set(sitemap_urls)
+
+    # 3. Scan every HTML file
+    html_files = sorted(SITE.rglob("*.html")) if SITE.exists() else []
+    href_re = re.compile(r'<a\s+([^>]*?)href="([^"]+)"([^>]*?)>', re.I)
+    ld_re = re.compile(r'<script\s+type="application/ld\+json">(.*?)</script>', re.S | re.I)
+    h1_re = re.compile(r"<h1\b[^>]*>.*?</h1>", re.S | re.I)
+    title_re = re.compile(r"<title>([^<]+)</title>", re.I)
+    desc_re = re.compile(r'<meta\s+name="description"\s+content="([^"]+)"', re.I)
+    canon_re = re.compile(r'<link\s+rel="canonical"\s+href="([^"]+)"', re.I)
+    checked_re = re.compile(r"Checked:\s*\d{4}-\d{2}-\d{2}")
+
+    indexed_count = 0
+    noindex_count = 0
+
+    for f in html_files:
+        txt = f.read_text(encoding="utf-8")
+        rel = "/" + str(f.relative_to(SITE))
+        url_path = "/" if rel == "/index.html" else rel.replace("/index.html", "/")
+        full_url = f"{site_url}{url_path}"
+
+        is_noindex = 'content="noindex, follow"' in txt
+        if is_noindex:
+            noindex_count += 1
+            if full_url in sitemap_set:
+                noindex_in_sitemap.append(url_path)
+        else:
+            indexed_count += 1
+
+        if len(h1_re.findall(txt)) != 1:
+            h1_errors.append(rel)
+        if not title_re.search(txt) or not desc_re.search(txt) or not canon_re.search(txt):
+            meta_errors.append(rel)
+
+        for block in ld_re.findall(txt):
+            try:
+                json.loads(block)
+            except Exception as exc:
+                jsonld_errors.append(f"{rel}: {exc}")
+
+        for bad in FORBIDDEN_STRINGS:
+            if bad in txt:
+                forbidden_hits.append(f"{rel} contains '{bad}'")
+
+        # Model page strict source & license checks
+        if url_path.startswith("/models/"):
+            has_upstream = ("https://huggingface.co/" in txt) or ("https://github.com/" in txt)
+            has_lic_link = "Official LICENSE" in txt
+            has_checked = bool(checked_re.search(txt))
+            if not (has_upstream and has_lic_link and has_checked):
+                missing_source_pages.append(url_path)
+
+        # Internal link check
+        for _, href, _ in href_re.findall(txt):
+            if href.startswith(("http://", "https://", "mailto:", "#", "javascript:")):
+                continue
+            resolved = urlparse(urljoin(f"{site_url}{rel}", href)).path
+            target = SITE / resolved.lstrip("/")
+            if resolved.endswith("/"):
+                target = target / "index.html"
+            if not target.exists():
+                broken_links.append({"page": rel, "href": href})
+
+    # 4. Verify Needs Review / non-commercial models never leak into commercial_safe
+    unsafe_leaks: list[str] = []
+    for m in models:
+        if m.get("commercial_status") == "commercial_safe":
+            if not m.get("license_source_url") or not m.get("license_checked_at"):
+                unsafe_leaks.append(f"{m['slug']} missing license_source_url or license_checked_at")
+            if (m.get("geo_restrictions") or "None").strip().lower() not in ("none", ""):
+                unsafe_leaks.append(f"{m['slug']} has geo_restrictions but marked commercial_safe")
+
+    if broken_links:
+        hard_errors.append(f"Found {len(broken_links)} broken internal links")
+    if missing_source_pages:
+        hard_errors.append(f"{len(missing_source_pages)} model pages missing source link, LICENSE link, or Checked date")
+    if jsonld_errors:
+        hard_errors.append(f"{len(jsonld_errors)} JSON-LD parse errors")
+    if h1_errors:
+        hard_errors.append(f"{len(h1_errors)} pages with invalid H1 count")
+    if meta_errors:
+        hard_errors.append(f"{len(meta_errors)} pages missing title/description/canonical")
+    if noindex_in_sitemap:
+        hard_errors.append(f"{len(noindex_in_sitemap)} noindex pages present inside sitemap.xml")
+    if forbidden_hits:
+        hard_errors.append(f"{len(forbidden_hits)} forbidden unverified claims/placeholders found")
+    if unsafe_leaks:
+        hard_errors.append(f"{len(unsafe_leaks)} unsafe license leaks: {', '.join(unsafe_leaks[:5])}")
+
+    # 5. Load pipeline run metadata & evaluate exception-only alert triggers
+    run_meta: dict[str, Any] = {}
+    if RUN_META_PATH.exists():
+        run_meta = json.loads(RUN_META_PATH.read_text(encoding="utf-8"))
+
+    events = run_meta.get("new_events") or []
+    models_added = [e for e in events if e.get("event_type") == "model_added"]
+    license_changes = [
+        e for e in events if e.get("event_type") in ("commercial_status_changed", "weights_license_changed")
+    ]
+    other_changes = [
+        e for e in events if e.get("event_type") not in ("model_added", "commercial_status_changed", "weights_license_changed")
+    ]
+    needs_review = run_meta.get("needs_review_models") or [
+        {
+            "slug": m["slug"],
+            "name": m["name"],
+            "code_license": m.get("code_license"),
+            "weights_license": m.get("weights_license"),
+            "license_source_url": m.get("license_source_url"),
+        }
+        for m in models
+        if m.get("commercial_status") == "needs_review"
+    ]
+    source_health = run_meta.get("data_source_health") or data.get("data_source_health") or {}
+
+    alert_reasons: list[str] = []
+    if hard_errors:
+        alert_reasons.append(f"Build/verification failed ({len(hard_errors)} hard errors)")
+    if license_changes:
+        alert_reasons.append(f"{len(license_changes)} license verdict(s) changed")
+    degraded_sources = [
+        name
+        for key, name in (("github_ok", "GitHub API"), ("huggingface_ok", "Hugging Face API"), ("arxiv_ok", "arXiv API"))
+        if source_health and source_health.get(key) is False
+    ]
+    if degraded_sources:
+        alert_reasons.append(f"Data source(s) stopped responding: {', '.join(degraded_sources)}")
+
+    # Optional traffic/revenue milestone check (only triggers when live analytics env vars are connected)
+    milestone_status = "Not connected yet (TODO: add Cloudflare Analytics / Vast.ai API token to evaluate)"
+    cur_visits = os.getenv("MONTHLY_VISITS")
+    cur_rev = os.getenv("MONTHLY_REVENUE_USD")
+    milestones = mon.get("milestones") or {}
+    if cur_visits and cur_visits.isdigit():
+        thresh_v = int(milestones.get("monthly_visits_alert", 10000))
+        if int(cur_visits) >= thresh_v:
+            alert_reasons.append(f"Traffic milestone crossed: {int(cur_visits):,} monthly visits (>= {thresh_v:,})")
+        milestone_status = f"Checked ({int(cur_visits):,} monthly visits vs {thresh_v:,} threshold)"
+    if cur_rev:
+        try:
+            rev_val = float(cur_rev)
+            thresh_r = float(milestones.get("monthly_revenue_usd_alert", 100))
+            if rev_val >= thresh_r:
+                alert_reasons.append(f"Revenue milestone crossed: ${rev_val:,.2f}/mo (>= ${thresh_r:,.2f})")
+            milestone_status += f" · ${rev_val:,.2f}/mo revenue"
+        except ValueError:
+            pass
+
+    alert_triggered = bool(alert_reasons)
+
+    # 6. Write concise daily report (Markdown + JSON)
+    report_json = {
+        "date": today_iso,
+        "run_id": run_meta.get("run_id") or data.get("meta", {}).get("run_id"),
+        "verification_passed": len(hard_errors) == 0,
+        "hard_errors": hard_errors,
+        "pages_published": {
+            "total_html": len(html_files),
+            "indexed_sitemap": len(sitemap_urls),
+            "noindex_long_tail": noindex_count,
+        },
+        "models_summary": {
+            "canonical_families": len(models),
+            "merged_variants": data.get("stats", {}).get("merged_variants_count", 0),
+            "commercial_safe": data.get("stats", {}).get("commercial_safe_count", 0),
+            "needs_review": len(needs_review),
+        },
+        "models_added": models_added,
+        "license_verdicts_changed": license_changes,
+        "other_changes": other_changes,
+        "broken_links_count": len(broken_links),
+        "broken_links_sample": broken_links[:10],
+        "missing_source_pages": missing_source_pages,
+        "needs_review_models": needs_review,
+        "data_source_health": source_health,
+        "milestone_status": milestone_status,
+        "alert_triggered": alert_triggered,
+        "alert_reasons": alert_reasons,
+    }
+
+    (REPORTS_DIR / f"run-{today_iso}.json").write_text(json.dumps(report_json, indent=2), encoding="utf-8")
+    (REPORTS_DIR / "latest_alert.json").write_text(
+        json.dumps({"date": today_iso, "alert_triggered": alert_triggered, "alert_reasons": alert_reasons}, indent=2),
+        encoding="utf-8",
+    )
+
+    md_lines = [
+        f"# VoiceVideoRadar Automated Run Report — {today_iso}",
+        "",
+        f"- **Verification Status:** {'PASSED' if not hard_errors else 'FAILED (deploy blocked)'}",
+        f"- **Alert Status:** {'ALERT TRIGGERED — ' + '; '.join(alert_reasons) if alert_triggered else 'Silent (no exceptions)'}",
+        f"- **Pages Published:** {len(html_files)} total HTML ({len(sitemap_urls)} indexed in `sitemap.xml`, {noindex_count} `noindex, follow` long-tail)",
+        f"- **Model Families:** {len(models)} canonical families ({data.get('stats', {}).get('merged_variants_count', 0)} near-duplicate variants grouped inside pages)",
+        f"- **Broken Internal Links Found:** {len(broken_links)}",
+        f"- **Models Added Today:** {len(models_added)}",
+        f"- **License Verdicts Changed Today:** {len(license_changes)}",
+        f"- **Flagged `Needs Review`:** {len(needs_review)} (excluded from Commercial-Safe filter)",
+        f"- **Data Sources:** GitHub={'OK' if source_health.get('github_ok', True) else 'DOWN'} · Hugging Face={'OK' if source_health.get('huggingface_ok', True) else 'DOWN'} · arXiv={'OK' if source_health.get('arxiv_ok', True) else 'DOWN'}",
+        f"- **Traffic/Revenue Milestones:** {milestone_status}",
+        "",
+    ]
+
+    if hard_errors:
+        md_lines.append("## Hard Verification Errors (Deploy Blocked)")
+        for err in hard_errors:
+            md_lines.append(f"- {err}")
+        md_lines.append("")
+
+    if license_changes:
+        md_lines.append("## License Verdicts Changed")
+        for ev in license_changes:
+            md_lines.append(
+                f"- **{ev.get('name', ev.get('slug'))}** (`{ev.get('event_type')}`): `{ev.get('old_value')}` -> `{ev.get('new_value')}` ([source]({ev.get('license_source_url') or ''}))"
+            )
+        md_lines.append("")
+
+    if models_added:
+        md_lines.append("## Models Added")
+        for ev in models_added:
+            md_lines.append(
+                f"- **{ev.get('name', ev.get('slug'))}** ({ev.get('category')}) — `{ev.get('commercial_status')}`"
+            )
+        md_lines.append("")
+
+    if needs_review:
+        md_lines.append("## Models Flagged `Needs Review`")
+        for nr in needs_review:
+            md_lines.append(
+                f"- **{nr['name']}** (`{nr.get('code_license')}` / `{nr.get('weights_license')}`) — [Official Source]({nr.get('license_source_url') or ''})"
+            )
+        md_lines.append("")
+
+    (REPORTS_DIR / "latest_report.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+
+    write_github_output(
+        {
+            "alert_triggered": "true" if alert_triggered else "false",
+            "alert_summary": "; ".join(alert_reasons) if alert_reasons else "none",
+            "verification_passed": "true" if not hard_errors else "false",
+        }
+    )
+
+    print(
+        f"[VERIFY] Status={'PASSED' if not hard_errors else 'FAILED'} | "
+        f"HTML={len(html_files)} | Sitemap={len(sitemap_urls)} | BrokenLinks={len(broken_links)} | "
+        f"LicenseChanges={len(license_changes)} | NeedsReview={len(needs_review)} | "
+        f"Alert={'YES (' + '; '.join(alert_reasons) + ')' if alert_triggered else 'SILENT'}"
+    )
+    if hard_errors:
+        for e in hard_errors:
+            print(f"  [ERROR] {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

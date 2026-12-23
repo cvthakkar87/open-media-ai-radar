@@ -183,6 +183,65 @@ def main() -> int:
             if (m.get("geo_restrictions") or "None").strip().lower() not in ("none", ""):
                 unsafe_leaks.append(f"{m['slug']} has geo_restrictions but marked commercial_safe")
 
+    # 4b. Verify license category counts sum exactly to total model families (data + rendered homepage)
+    breakdown_errors: list[str] = []
+    known_statuses = {
+        "commercial_safe",
+        "geo_or_revenue_cap",
+        "needs_review",
+        "split_non_commercial",
+        "archived_non_commercial",
+    }
+    unrecognized_statuses = [
+        f"{m.get('slug')}:{m.get('commercial_status')}"
+        for m in models
+        if m.get("commercial_status") not in known_statuses
+    ]
+    if unrecognized_statuses:
+        breakdown_errors.append(f"Unrecognized commercial_status values: {', '.join(unrecognized_statuses[:5])}")
+
+    data_safe = sum(1 for m in models if m.get("commercial_status") == "commercial_safe")
+    data_cond = sum(1 for m in models if m.get("commercial_status") == "geo_or_revenue_cap")
+    data_nr = sum(1 for m in models if m.get("commercial_status") == "needs_review")
+    data_nc = sum(
+        1 for m in models if m.get("commercial_status") in ("split_non_commercial", "archived_non_commercial")
+    )
+    data_sum = data_safe + data_cond + data_nr + data_nc
+    if data_sum != len(models):
+        breakdown_errors.append(f"Data category counts sum to {data_sum} != total families {len(models)}")
+
+    stats = data.get("stats") or {}
+    stats_total = int(stats.get("total_models", -1))
+    stats_sum = (
+        int(stats.get("commercial_safe_count", 0))
+        + int(stats.get("geo_or_rev_cap_count", 0))
+        + int(stats.get("needs_review_count", 0))
+        + int(stats.get("non_commercial_trap_count", 0))
+    )
+    if stats_total != len(models) or stats_sum != stats_total:
+        breakdown_errors.append(
+            f"stats breakdown mismatch: sum={stats_sum}, stats.total_models={stats_total}, len(models)={len(models)}"
+        )
+
+    index_path = SITE / "index.html"
+    if index_path.exists():
+        index_html = index_path.read_text(encoding="utf-8")
+        m_sub = re.search(r'<div[^>]*data-license-counts="true"[^>]*>(.*?)</div>', index_html, re.S | re.I)
+        if not m_sub:
+            breakdown_errors.append("Homepage missing data-license-counts breakdown element")
+        else:
+            rendered_sub = m_sub.group(1)
+            rendered_nums = [int(n) for n in re.findall(r"(\d+)\s+[A-Za-z]", rendered_sub)]
+            if not rendered_nums or sum(rendered_nums) != len(models):
+                breakdown_errors.append(
+                    f"Homepage license breakdown '{rendered_sub.strip()}' sums to {sum(rendered_nums)} != {len(models)} total families"
+                )
+            expected_rendered = [data_safe, data_cond, data_nr, data_nc]
+            if rendered_nums[:4] != expected_rendered:
+                breakdown_errors.append(
+                    f"Homepage breakdown counts {rendered_nums} != expected [safe={data_safe}, cond={data_cond}, nr={data_nr}, nc={data_nc}]"
+                )
+
     if broken_links:
         hard_errors.append(f"Found {len(broken_links)} broken internal links")
     if missing_source_pages:
@@ -199,6 +258,8 @@ def main() -> int:
         hard_errors.append(f"{len(forbidden_hits)} forbidden unverified claims/placeholders found")
     if unsafe_leaks:
         hard_errors.append(f"{len(unsafe_leaks)} unsafe license leaks: {', '.join(unsafe_leaks[:5])}")
+    if breakdown_errors:
+        hard_errors.extend(breakdown_errors)
 
     # 5. Load pipeline run metadata & evaluate exception-only alert triggers
     run_meta: dict[str, Any] = {}
@@ -275,8 +336,10 @@ def main() -> int:
         "models_summary": {
             "canonical_families": len(models),
             "merged_variants": data.get("stats", {}).get("merged_variants_count", 0),
-            "commercial_safe": data.get("stats", {}).get("commercial_safe_count", 0),
-            "needs_review": len(needs_review),
+            "commercial_safe": data_safe,
+            "conditional_capped": data_cond,
+            "needs_review": data_nr,
+            "non_commercial_traps": data_nc,
         },
         "models_added": models_added,
         "license_verdicts_changed": license_changes,
@@ -304,6 +367,7 @@ def main() -> int:
         f"- **Alert Status:** {'ALERT TRIGGERED — ' + '; '.join(alert_reasons) if alert_triggered else 'Silent (no exceptions)'}",
         f"- **Pages Published:** {len(html_files)} total HTML ({len(sitemap_urls)} indexed in `sitemap.xml`, {noindex_count} `noindex, follow` long-tail)",
         f"- **Model Families:** {len(models)} canonical families ({data.get('stats', {}).get('merged_variants_count', 0)} near-duplicate variants grouped inside pages)",
+        f"- **License Breakdown ({data_sum}/{len(models)}):** {data_safe} Commercial-Safe · {data_cond} Conditional/Capped · {data_nr} Needs Review · {data_nc} NC traps",
         f"- **Broken Internal Links Found:** {len(broken_links)}",
         f"- **Models Added Today:** {len(models_added)}",
         f"- **License Verdicts Changed Today:** {len(license_changes)}",

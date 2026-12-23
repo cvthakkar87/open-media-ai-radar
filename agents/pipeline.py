@@ -510,6 +510,16 @@ class CentralAuthorityQAAgent:
                     m["commercial_status"] = "needs_review"
                     notes.append("Normalized unspecified/openrail license -> Needs Review")
 
+            if m.get("commercial_status") not in (
+                "commercial_safe",
+                "geo_or_revenue_cap",
+                "needs_review",
+                "split_non_commercial",
+                "archived_non_commercial",
+            ):
+                m["commercial_status"] = "needs_review"
+                notes.append("Normalized unrecognized commercial_status -> Needs Review")
+
             if code_lic and weights_lic and lic_url:
                 checks_passed += 1
             else:

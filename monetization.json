@@ -7,9 +7,12 @@
     "index_long_tail_pages": false
   },
   "newsletter": {
-    "connected": false,
-    "provider": "",
-    "form_action_url": "",
+    "connected": true,
+    "provider": "beehiiv",
+    "publication_name": "VoiceVideoRadar Weekly",
+    "beehiiv_form_id": "f566f612-fe59-4e61-a015-b20496a652f9",
+    "beehiiv_loader_url": "https://subscribe-forms.beehiiv.com/v3/loader.js",
+    "fallback_subscribe_url": "https://subscribe-forms.beehiiv.com/v3/forms/f566f612-fe59-4e61-a015-b20496a652f9",
     "headline": "New commercial-safe models, once a week. No spam."
   },
   "ads": {

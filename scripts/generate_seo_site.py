@@ -472,16 +472,57 @@ def build_quickstart_block(m: dict[str, Any]) -> str:
     """
 
 
+def render_beehiiv_embed() -> str:
+    nl = MONETIZATION.get("newsletter") or {}
+    connected = bool(nl.get("connected"))
+    provider = (nl.get("provider") or "").strip().lower()
+    form_id = (nl.get("beehiiv_form_id") or "").strip()
+    loader_url = (nl.get("beehiiv_loader_url") or "https://subscribe-forms.beehiiv.com/v3/loader.js").strip()
+    fallback_url = (nl.get("fallback_subscribe_url") or "").strip()
+    if connected and provider == "beehiiv" and form_id:
+        fallback_link = (
+            f'<noscript><a class="btn btn-primary" href="{esc(fallback_url)}" target="_blank" rel="noopener">Subscribe on beehiiv &rarr;</a></noscript>'
+            if fallback_url
+            else ""
+        )
+        return (
+            f'<div class="newsletter-embed" data-beehiiv-widget="true">'
+            f'<script async src="{esc(loader_url)}" data-beehiiv-form="{esc(form_id)}"></script>'
+            f"{fallback_link}"
+            f"</div>"
+        )
+    if connected and fallback_url:
+        return (
+            f'<div class="btn-row" style="margin-top:0;">'
+            f'<a class="btn btn-primary" href="{esc(fallback_url)}" target="_blank" rel="noopener">Subscribe Free &rarr;</a>'
+            f"</div>"
+        )
+    return ""
+
+
 def render_newsletter_section() -> str:
     nl = MONETIZATION.get("newsletter") or {}
     headline = nl.get("headline") or "New commercial-safe models, once a week. No spam."
+    pub_name = nl.get("publication_name") or "VoiceVideoRadar Weekly"
     connected = bool(nl.get("connected"))
+    embed_html = render_beehiiv_embed()
+    if connected and embed_html:
+        return f"""
+        <section id="newsletter" class="newsletter-card" aria-label="Weekly Email Digest">
+          <div>
+            <div class="kpi-label">{esc(pub_name)}</div>
+            <h2 style="margin:6px 0 4px;">{esc(headline)}</h2>
+            <div style="font-size:13.5px;color:var(--muted);">One concise email summarizing newly audited Apache-2.0 / MIT voice, video, and music drops plus license changes. Processed by beehiiv; unsubscribe in any email (<a href="privacy/">Privacy Policy</a>).</div>
+          </div>
+          {embed_html}
+        </section>
+        """
     action_url = (nl.get("form_action_url") or "").strip()
     if connected and action_url:
         return f"""
-        <section class="newsletter-card" aria-label="Weekly Email Digest">
+        <section id="newsletter" class="newsletter-card" aria-label="Weekly Email Digest">
           <div>
-            <div class="kpi-label">Weekly Commercial-Safe Digest</div>
+            <div class="kpi-label">{esc(pub_name)}</div>
             <h2 style="margin:6px 0 4px;">{esc(headline)}</h2>
             <div style="font-size:13.5px;color:var(--muted);">One concise email summarizing newly audited Apache-2.0 / MIT voice, video, and music drops plus license changes.</div>
           </div>
@@ -494,9 +535,9 @@ def render_newsletter_section() -> str:
     # Honest non-fake fallback when no email provider is connected yet
     mailto_nl = f"mailto:{CONTACT_EMAIL}?subject=" + urllib.parse.quote("Weekly Digest — VoiceVideoRadar")
     return f"""
-    <section class="newsletter-card" aria-label="Weekly Email Digest">
+    <section id="newsletter" class="newsletter-card" aria-label="Weekly Email Digest">
       <div>
-        <div class="kpi-label">Weekly Commercial-Safe Digest</div>
+        <div class="kpi-label">{esc(pub_name)}</div>
         <h2 style="margin:6px 0 4px;">{esc(headline)}</h2>
         <div style="font-size:13.5px;color:var(--muted);">Automated weekly signup is launching soon (no email provider connected yet—we don't use fake forms). Email us to join the early list or watch our GitHub repo for daily updates.</div>
       </div>
@@ -505,6 +546,35 @@ def render_newsletter_section() -> str:
         <a class="btn" href="https://github.com/{esc(GITHUB_REPO)}" target="_blank" rel="noopener">Watch GitHub Diffs</a>
       </div>
     </section>
+    """
+
+
+def render_footer_newsletter(rel_path: str, root_prefix: str) -> str:
+    nl = MONETIZATION.get("newsletter") or {}
+    if not nl.get("connected"):
+        return ""
+    headline = nl.get("headline") or "New commercial-safe models, once a week. No spam."
+    pub_name = nl.get("publication_name") or "VoiceVideoRadar Weekly"
+    if rel_path == "/":
+        return f"""
+        <div class="footer-newsletter">
+          <div class="footer-newsletter-copy">
+            <strong>{esc(pub_name)}</strong> — {esc(headline)}
+          </div>
+          <a class="btn" href="#newsletter">Subscribe above &uarr;</a>
+        </div>
+        """
+    embed_html = render_beehiiv_embed()
+    if not embed_html:
+        return ""
+    return f"""
+    <div class="footer-newsletter" aria-label="Weekly Newsletter Signup">
+      <div class="footer-newsletter-copy">
+        <strong>{esc(pub_name)}</strong><br />
+        <span>{esc(headline)} Unsubscribe anytime (<a href="{esc(root_prefix)}privacy/">Privacy Policy</a>).</span>
+      </div>
+      {embed_html}
+    </div>
     """
 
 
@@ -563,6 +633,7 @@ def render_page(
 
     head_ad = render_head_ad_script()
     robots_meta = '<meta name="robots" content="noindex, follow" />' if noindex else '<meta name="robots" content="index, follow" />'
+    footer_nl = render_footer_newsletter(rel_path, root_prefix)
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -604,17 +675,20 @@ def render_page(
     </main>
   </div>
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <strong>{esc(SITE_NAME)}</strong> · Automated daily index of open-source Voice, Video &amp; Music AI models (Hugging Face, GitHub, arXiv).
-        <br />{esc(EDITORIAL_DISCLOSURE)} Always verify official repository LICENSE files before commercial use. Checked: {TODAY_ISO}.
-      </div>
-      <div>
-        <a href="{esc(root_prefix)}about/">About</a> ·
-        <a href="{esc(root_prefix)}privacy/">Privacy Policy</a> ·
-        <a href="{esc(root_prefix)}contact/">Contact</a> ·
-        <a href="{esc(root_prefix)}sponsor/">Sponsor</a> ·
-        <a href="{esc(root_prefix)}sitemap.xml">Sitemap</a>
+    <div class="container">
+      {footer_nl}
+      <div class="footer-grid">
+        <div>
+          <strong>{esc(SITE_NAME)}</strong> · Automated daily index of open-source Voice, Video &amp; Music AI models (Hugging Face, GitHub, arXiv).
+          <br />{esc(EDITORIAL_DISCLOSURE)} Always verify official repository LICENSE files before commercial use. Checked: {TODAY_ISO}.
+        </div>
+        <div>
+          <a href="{esc(root_prefix)}about/">About</a> ·
+          <a href="{esc(root_prefix)}privacy/">Privacy Policy</a> ·
+          <a href="{esc(root_prefix)}contact/">Contact</a> ·
+          <a href="{esc(root_prefix)}sponsor/">Sponsor</a> ·
+          <a href="{esc(root_prefix)}sitemap.xml">Sitemap</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -683,11 +757,30 @@ def generate_homepage(data: dict[str, Any], pairs: list[tuple[dict[str, Any], di
         else f"+{long_tail_pages:,} interactive fit &amp; compare views"
     )
 
+    total_families = len(models)
+    safe_count = sum(1 for m in models if m.get("commercial_status") == "commercial_safe")
+    conditional_count = sum(1 for m in models if m.get("commercial_status") == "geo_or_revenue_cap")
+    needs_review_count = sum(1 for m in models if m.get("commercial_status") == "needs_review")
+    nc_trap_count = sum(
+        1 for m in models if m.get("commercial_status") in ("split_non_commercial", "archived_non_commercial")
+    )
+    other_license_count = total_families - (safe_count + conditional_count + needs_review_count + nc_trap_count)
+
+    breakdown_parts = [
+        f"{safe_count} Commercial-Safe",
+        f"{conditional_count} Conditional/Capped",
+        f"{needs_review_count} Needs Review",
+        f"{nc_trap_count} NC traps",
+    ]
+    if other_license_count > 0:
+        breakdown_parts.append(f"{other_license_count} Other")
+    breakdown_text = " · ".join(breakdown_parts)
+
     kpi_html = f"""
     <div class="grid grid-4" style="margin-bottom:20px;">
       <div class="card"><div class="kpi-label">HF Downloads (30d)</div><div class="kpi-value">{fmt_num(stats['total_hf_downloads_30d'])}</div><div class="kpi-sub">Live weight pulls across open repos</div></div>
-      <div class="card"><div class="kpi-label">Model Families</div><div class="kpi-value">{stats['total_models']}</div><div class="kpi-sub">{stats.get('merged_variants_count', 0)} checkpoints grouped inside pages</div></div>
-      <div class="card"><div class="kpi-label">Commercial-Safe</div><div class="kpi-value">{stats['commercial_safe_count']} / {stats['total_models']}</div><div class="kpi-sub">{stats.get('needs_review_count', 0)} Needs Review · {stats['non_commercial_trap_count']} NC traps</div></div>
+      <div class="card"><div class="kpi-label">Model Families</div><div class="kpi-value">{total_families}</div><div class="kpi-sub">{stats.get('merged_variants_count', 0)} checkpoints grouped inside pages</div></div>
+      <div class="card" data-license-breakdown="true"><div class="kpi-label">Commercial-Safe</div><div class="kpi-value">{safe_count} / {total_families}</div><div class="kpi-sub" data-license-counts="true">{breakdown_text}</div></div>
       <div class="card"><div class="kpi-label">{pages_kpi_lbl}</div><div class="kpi-value">{pages_kpi_val}</div><div class="kpi-sub">{pages_kpi_sub}</div></div>
     </div>
     """
@@ -1618,23 +1711,27 @@ def generate_trust_and_monetization_pages(data: dict[str, Any], sitemap_urls: li
         priority="0.6",
     )
 
-    # 3. /privacy/ — Google AdSense & Cookie Compliant Privacy Policy
+    # 3. /privacy/ — Privacy Policy (Newsletter, Cookies & Affiliates)
     privacy_body = f"""
     <h1>Privacy Policy</h1>
-    <p class="lead">Effective Date: {TODAY_ISO}. This policy explains how {esc(SITE_NAME)} ({esc(SITE_URL)}) handles visitor information, cookies, and third-party links.</p>
+    <p class="lead">Effective Date: {TODAY_ISO}. This policy explains how {esc(SITE_NAME)} ({esc(SITE_URL)}) handles visitor information, newsletter subscriptions, cookies, and third-party links.</p>
 
     <div class="card" style="line-height:1.7;">
       <h2 style="margin-top:0;">1. Information We Collect</h2>
-      <p>This website is a static public directory and does not require account registration or collect personal user data to browse model pages, hardware guides, or comparisons. Standard server logs (such as anonymized IP address, browser type, and requested URL) may be processed by our hosting provider (Cloudflare Pages / GitHub Pages / Vercel) to protect against abuse and maintain uptime.</p>
+      <p>This website is a static public directory and does not require account registration to browse model pages, hardware guides, or comparisons. Standard server logs (such as anonymized IP address, browser type, and requested URL) may be processed by our hosting provider (Cloudflare Workers / Static Assets) to protect against abuse and maintain uptime.</p>
 
-      <h2>2. Advertising &amp; Cookies</h2>
+      <h2>2. Weekly Newsletter (beehiiv)</h2>
+      <p>If you subscribe to <strong>VoiceVideoRadar Weekly</strong>, the email address you submit through the signup form is collected and processed by <a href="https://www.beehiiv.com/privacy" target="_blank" rel="noopener">beehiiv</a> solely to deliver our weekly newsletter summarizing newly audited open-source voice, video, and music AI models and license changes.</p>
+      <p>We do not sell or rent subscriber email addresses. You can unsubscribe at any time using the unsubscribe link included in every email, or by emailing <a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a>.</p>
+
+      <h2>3. Advertising &amp; Cookies</h2>
       <p>We may display third-party advertisements (such as Carbon Ads or Google AdSense) to keep this resource free. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.</p>
       <p>You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info</a>.</p>
 
-      <h2>3. Affiliate Links</h2>
+      <h2>4. Affiliate Links</h2>
       <p>Outbound links to cloud GPU providers and developer infrastructure stores may include referral parameters. Clicking those links takes you to third-party sites governed by their own privacy policies.</p>
 
-      <h2>4. Contact</h2>
+      <h2>5. Contact</h2>
       <p style="margin-bottom:0;">For privacy inquiries or data removal requests, email <a href="mailto:{esc(CONTACT_EMAIL)}">{esc(CONTACT_EMAIL)}</a>.</p>
     </div>
     """

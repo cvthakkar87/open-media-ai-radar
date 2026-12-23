@@ -4,6 +4,7 @@
 - **Alert Status:** ALERT TRIGGERED — 24 license verdict(s) changed
 - **Pages Published:** 546 total HTML (60 indexed in `sitemap.xml`, 486 `noindex, follow` long-tail)
 - **Model Families:** 41 canonical families (11 near-duplicate variants grouped inside pages)
+- **License Breakdown (41/41):** 20 Commercial-Safe · 5 Conditional/Capped · 9 Needs Review · 7 NC traps
 - **Broken Internal Links Found:** 0
 - **Models Added Today:** 0
 - **License Verdicts Changed Today:** 24

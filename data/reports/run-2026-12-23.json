@@ -12,7 +12,9 @@
     "canonical_families": 41,
     "merged_variants": 11,
     "commercial_safe": 20,
-    "needs_review": 9
+    "conditional_capped": 5,
+    "needs_review": 9,
+    "non_commercial_traps": 7
   },
   "models_added": [],
   "license_verdicts_changed": [

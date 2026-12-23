@@ -19,6 +19,7 @@ Zero external dependencies (Python 3.10+ stdlib only).
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import html
 import itertools
 import json
@@ -37,6 +38,7 @@ SITE_DIR = ROOT / "site"
 SITE_NAME = "Open Voice & Video AI Radar"
 TODAY_ISO = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
 YEAR = dt.datetime.now(dt.timezone.utc).strftime("%Y")
+CSS_VERSION = hashlib.sha256(CSS_SRC.read_bytes()).hexdigest()[:10] if CSS_SRC.exists() else TODAY_ISO
 
 
 def load_monetization_config() -> dict[str, Any]:
@@ -509,7 +511,7 @@ def render_newsletter_section() -> str:
     if connected and embed_html:
         return f"""
         <section id="newsletter" class="newsletter-card" aria-label="Weekly Email Digest">
-          <div>
+          <div class="newsletter-card-header">
             <div class="kpi-label">{esc(pub_name)}</div>
             <h2 style="margin:6px 0 4px;">{esc(headline)}</h2>
             <div style="font-size:13.5px;color:var(--muted);">One concise email summarizing newly audited Apache-2.0 / MIT voice, video, and music drops plus license changes. Processed by beehiiv; unsubscribe in any email (<a href="privacy/">Privacy Policy</a>).</div>
@@ -521,7 +523,7 @@ def render_newsletter_section() -> str:
     if connected and action_url:
         return f"""
         <section id="newsletter" class="newsletter-card" aria-label="Weekly Email Digest">
-          <div>
+          <div class="newsletter-card-header">
             <div class="kpi-label">{esc(pub_name)}</div>
             <h2 style="margin:6px 0 4px;">{esc(headline)}</h2>
             <div style="font-size:13.5px;color:var(--muted);">One concise email summarizing newly audited Apache-2.0 / MIT voice, video, and music drops plus license changes.</div>
@@ -536,12 +538,12 @@ def render_newsletter_section() -> str:
     mailto_nl = f"mailto:{CONTACT_EMAIL}?subject=" + urllib.parse.quote("Weekly Digest — VoiceVideoRadar")
     return f"""
     <section id="newsletter" class="newsletter-card" aria-label="Weekly Email Digest">
-      <div>
+      <div class="newsletter-card-header">
         <div class="kpi-label">{esc(pub_name)}</div>
         <h2 style="margin:6px 0 4px;">{esc(headline)}</h2>
         <div style="font-size:13.5px;color:var(--muted);">Automated weekly signup is launching soon (no email provider connected yet—we don't use fake forms). Email us to join the early list or watch our GitHub repo for daily updates.</div>
       </div>
-      <div class="btn-row" style="margin-top:0;">
+      <div class="btn-row" style="margin-top:0;justify-content:center;">
         <a class="btn btn-primary" href="{esc(mailto_nl)}">Join Early via Email &rarr;</a>
         <a class="btn" href="https://github.com/{esc(GITHUB_REPO)}" target="_blank" rel="noopener">Watch GitHub Diffs</a>
       </div>
@@ -591,7 +593,7 @@ def render_page(
 ) -> str:
     canonical = f"{SITE_URL}{rel_path}"
     depth = rel_path.strip("/").count("/") + (1 if rel_path != "/" and not rel_path.endswith(".html") else 0)
-    css_href = ("../" * depth) + "assets/styles.css" if depth > 0 else "assets/styles.css"
+    css_href = ("../" * depth) + f"assets/styles.css?v={CSS_VERSION}" if depth > 0 else f"assets/styles.css?v={CSS_VERSION}"
     root_prefix = ("../" * depth) if depth > 0 else ""
 
     ld_blocks: list[str] = []

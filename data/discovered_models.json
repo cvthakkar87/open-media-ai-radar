@@ -27,10 +27,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 10.0,
-    "hf_discovery_likes": 16788,
+    "hf_discovery_likes": 16875,
     "hf_discovery_downloads": 3546168,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "whisper-large-v3",
@@ -60,10 +60,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 1.54,
-    "hf_discovery_likes": 6581,
+    "hf_discovery_likes": 6583,
     "hf_discovery_downloads": 3089445,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "speaker-diarization-community-1",
@@ -93,10 +93,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 1.5,
-    "hf_discovery_likes": 6280,
+    "hf_discovery_likes": 6317,
     "hf_discovery_downloads": 4961445,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "speaker-diarization-3-1",
@@ -126,10 +126,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 1.5,
-    "hf_discovery_likes": 6254,
+    "hf_discovery_likes": 6261,
     "hf_discovery_downloads": 5584256,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "whisper-large-v3-turbo",
@@ -159,10 +159,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 0.81,
-    "hf_discovery_likes": 3562,
+    "hf_discovery_likes": 3565,
     "hf_discovery_downloads": 4463707,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "stable-video-diffusion-img2vid-xt",
@@ -195,7 +195,7 @@
     "hf_discovery_likes": 3425,
     "hf_discovery_downloads": 126382,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "csm-1b",
@@ -225,10 +225,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 1.55,
-    "hf_discovery_likes": 2528,
+    "hf_discovery_likes": 2527,
     "hf_discovery_downloads": 4797,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "vibevoice-1-5b",
@@ -261,7 +261,7 @@
     "hf_discovery_likes": 2526,
     "hf_discovery_downloads": 49302,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "sulphur-2-base",
@@ -294,7 +294,7 @@
     "hf_discovery_likes": 2245,
     "hf_discovery_downloads": 81258,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "stable-audio-open-1-0",
@@ -324,10 +324,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 1.21,
-    "hf_discovery_likes": 2237,
+    "hf_discovery_likes": 2238,
     "hf_discovery_downloads": 21404,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "ltx-2-3",
@@ -360,7 +360,7 @@
     "hf_discovery_likes": 2069,
     "hf_discovery_downloads": 1474403,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "omnivoice",
@@ -390,10 +390,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 0.61,
-    "hf_discovery_likes": 1840,
+    "hf_discovery_likes": 1845,
     "hf_discovery_downloads": 3042509,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "chattts",
@@ -426,7 +426,7 @@
     "hf_discovery_likes": 1675,
     "hf_discovery_downloads": 6445,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "phi-4-multimodal-instruct",
@@ -459,7 +459,7 @@
     "hf_discovery_likes": 1619,
     "hf_discovery_downloads": 71853,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "wan2-1-t2v-14b",
@@ -492,7 +492,7 @@
     "hf_discovery_likes": 1606,
     "hf_discovery_downloads": 209251,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "parakeet-tdt-0-6b-v2",
@@ -522,10 +522,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 0.6,
-    "hf_discovery_likes": 1592,
+    "hf_discovery_likes": 1593,
     "hf_discovery_downloads": 123079,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "bark",
@@ -558,7 +558,7 @@
     "hf_discovery_likes": 1583,
     "hf_discovery_downloads": 11677,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "s2-pro",
@@ -588,10 +588,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 4.56,
-    "hf_discovery_likes": 1580,
+    "hf_discovery_likes": 1582,
     "hf_discovery_downloads": 73968,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "minimax-music3",
@@ -624,7 +624,7 @@
     "hf_discovery_likes": 1575,
     "hf_discovery_downloads": 5843,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "drama-3",
@@ -654,10 +654,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 35.9,
-    "hf_discovery_likes": 1448,
+    "hf_discovery_likes": 1451,
     "hf_discovery_downloads": 181301,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "voxcpm2",
@@ -690,40 +690,7 @@
     "hf_discovery_likes": 1399,
     "hf_discovery_downloads": 1424394,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
-  },
-  {
-    "slug": "parakeet-tdt-0-6b-v3",
-    "name": "parakeet-tdt-0.6b-v3",
-    "organization": "nvidia",
-    "category": "Speech-to-Text",
-    "replaces_saas": "Deepgram / AssemblyAI",
-    "summary": "--- license: cc-by-4.0 trackdownloads: true language: - en - es - fr - de - bg - hr - cs - da - nl - et - fi - el - hu - it - lv - lt - mt - pl - pt - ro - sk - sl - sv - ru - uk pipelinetag:...",
-    "github_repo": null,
-    "huggingface_id": "nvidia/parakeet-tdt-0.6b-v3",
-    "paper_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
-    "release_date": "2025-08-04",
-    "code_license": "CC-BY-4.0",
-    "weights_license": "CC-BY-4.0",
-    "commercial_status": "commercial_safe",
-    "geo_restrictions": "None",
-    "license_notes": "Hugging Face metadata confirms permissive CC-BY-4.0 license for code and model weights.",
-    "min_vram_gb": 4,
-    "recommended_vram_gb": 8,
-    "mac_ram_gb": 16,
-    "cloud_gpu_tier": "1x T4 / RTX 4060 (~$0.15/hr)",
-    "supports_comfyui": false,
-    "supports_streaming": false,
-    "supports_cloning": false,
-    "supports_synced_audio": false,
-    "languages_count": "Multilingual (25+ languages)",
-    "auto_discovered": true,
-    "discovered_at": "2026-12-22",
-    "estimated_params_b": 0.63,
-    "hf_discovery_likes": 1360,
-    "hf_discovery_downloads": 447744,
-    "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "ace-music-v1-flash",
@@ -753,10 +720,43 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 0.8,
-    "hf_discovery_likes": 1353,
+    "hf_discovery_likes": 1385,
     "hf_discovery_downloads": 13505,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
+  },
+  {
+    "slug": "parakeet-tdt-0-6b-v3",
+    "name": "parakeet-tdt-0.6b-v3",
+    "organization": "nvidia",
+    "category": "Speech-to-Text",
+    "replaces_saas": "Deepgram / AssemblyAI",
+    "summary": "--- license: cc-by-4.0 trackdownloads: true language: - en - es - fr - de - bg - hr - cs - da - nl - et - fi - el - hu - it - lv - lt - mt - pl - pt - ro - sk - sl - sv - ru - uk pipelinetag:...",
+    "github_repo": null,
+    "huggingface_id": "nvidia/parakeet-tdt-0.6b-v3",
+    "paper_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+    "release_date": "2025-08-04",
+    "code_license": "CC-BY-4.0",
+    "weights_license": "CC-BY-4.0",
+    "commercial_status": "commercial_safe",
+    "geo_restrictions": "None",
+    "license_notes": "Hugging Face metadata confirms permissive CC-BY-4.0 license for code and model weights.",
+    "min_vram_gb": 4,
+    "recommended_vram_gb": 8,
+    "mac_ram_gb": 16,
+    "cloud_gpu_tier": "1x T4 / RTX 4060 (~$0.15/hr)",
+    "supports_comfyui": false,
+    "supports_streaming": false,
+    "supports_cloning": false,
+    "supports_synced_audio": false,
+    "languages_count": "Multilingual (25+ languages)",
+    "auto_discovered": true,
+    "discovered_at": "2026-12-22",
+    "estimated_params_b": 0.63,
+    "hf_discovery_likes": 1362,
+    "hf_discovery_downloads": 447744,
+    "first_seen_at": "2026-12-22",
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "vibevoice-asr",
@@ -789,7 +789,40 @@
     "hf_discovery_likes": 1331,
     "hf_discovery_downloads": 725539,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
+  },
+  {
+    "slug": "cohere-transcribe-2-0",
+    "name": "cohere-transcribe-2.0",
+    "organization": "CohereLabs",
+    "category": "Speech-to-Text",
+    "replaces_saas": "Deepgram / AssemblyAI",
+    "summary": "Cohere Transcribe 2 is an open-weight 2B-parameter speech recognition (ASR) model for 14 languages, and the successor to cohere-transcribe-03-2026. It adds word-level timestamps, detects the...",
+    "github_repo": null,
+    "huggingface_id": "CohereLabs/cohere-transcribe-2.0",
+    "paper_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+    "release_date": "2026-12-04",
+    "code_license": "Apache-2.0",
+    "weights_license": "Apache-2.0",
+    "commercial_status": "commercial_safe",
+    "geo_restrictions": "None",
+    "license_notes": "Hugging Face metadata confirms permissive Apache-2.0 license for code and model weights.",
+    "min_vram_gb": 8,
+    "recommended_vram_gb": 12,
+    "mac_ram_gb": 16,
+    "cloud_gpu_tier": "1x RTX 4060 / L4 (~$0.20/hr)",
+    "supports_comfyui": false,
+    "supports_streaming": false,
+    "supports_cloning": false,
+    "supports_synced_audio": false,
+    "languages_count": "Multilingual (14+ languages)",
+    "auto_discovered": true,
+    "discovered_at": "2026-12-22",
+    "estimated_params_b": 2.15,
+    "hf_discovery_likes": 1329,
+    "hf_discovery_downloads": 52295,
+    "first_seen_at": "2026-12-22",
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "vibevoice-realtime-0-5b",
@@ -822,40 +855,7 @@
     "hf_discovery_likes": 1323,
     "hf_discovery_downloads": 60329,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
-  },
-  {
-    "slug": "cohere-transcribe-2-0",
-    "name": "cohere-transcribe-2.0",
-    "organization": "CohereLabs",
-    "category": "Speech-to-Text",
-    "replaces_saas": "Deepgram / AssemblyAI",
-    "summary": "Cohere Transcribe 2 is an open-weight 2B-parameter speech recognition (ASR) model for 14 languages, and the successor to cohere-transcribe-03-2026. It adds word-level timestamps, detects the...",
-    "github_repo": null,
-    "huggingface_id": "CohereLabs/cohere-transcribe-2.0",
-    "paper_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
-    "release_date": "2026-12-04",
-    "code_license": "Apache-2.0",
-    "weights_license": "Apache-2.0",
-    "commercial_status": "commercial_safe",
-    "geo_restrictions": "None",
-    "license_notes": "Hugging Face metadata confirms permissive Apache-2.0 license for code and model weights.",
-    "min_vram_gb": 8,
-    "recommended_vram_gb": 12,
-    "mac_ram_gb": 16,
-    "cloud_gpu_tier": "1x RTX 4060 / L4 (~$0.20/hr)",
-    "supports_comfyui": false,
-    "supports_streaming": false,
-    "supports_cloning": false,
-    "supports_synced_audio": false,
-    "languages_count": "Multilingual (14+ languages)",
-    "auto_discovered": true,
-    "discovered_at": "2026-12-22",
-    "estimated_params_b": 2.15,
-    "hf_discovery_likes": 1304,
-    "hf_discovery_downloads": 52295,
-    "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "cohere-transcribe-03-2026",
@@ -885,10 +885,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 2.07,
-    "hf_discovery_likes": 1283,
+    "hf_discovery_likes": 1284,
     "hf_discovery_downloads": 81352,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "wan2-2-ti2v-5b",
@@ -918,10 +918,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 5.0,
-    "hf_discovery_likes": 1274,
+    "hf_discovery_likes": 1279,
     "hf_discovery_downloads": 22423,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "yue2-3b",
@@ -951,10 +951,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 3.63,
-    "hf_discovery_likes": 1246,
+    "hf_discovery_likes": 1247,
     "hf_discovery_downloads": 18222,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "supertonic-3",
@@ -987,7 +987,7 @@
     "hf_discovery_likes": 1069,
     "hf_discovery_downloads": 136320,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "stable-video-diffusion-img2vid",
@@ -1020,7 +1020,7 @@
     "hf_discovery_likes": 1068,
     "hf_discovery_downloads": 45270,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "voxtral-mini-4b-realtime-2602",
@@ -1053,7 +1053,7 @@
     "hf_discovery_likes": 1053,
     "hf_discovery_downloads": 1448537,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "seamless-m4t-v2-large",
@@ -1086,7 +1086,7 @@
     "hf_discovery_likes": 1034,
     "hf_discovery_downloads": 376679,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   },
   {
     "slug": "ace-step1-5",
@@ -1119,6 +1119,6 @@
     "hf_discovery_likes": 1031,
     "hf_discovery_downloads": 135153,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-22"
+    "last_seen_at": "2026-12-23"
   }
 ]

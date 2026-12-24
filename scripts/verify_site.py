@@ -242,6 +242,86 @@ def main() -> int:
                     f"Homepage breakdown counts {rendered_nums} != expected [safe={data_safe}, cond={data_cond}, nr={data_nr}, nc={data_nc}]"
                 )
 
+    # 4c. Comparison Guide Gates (sitemap, indexability, commercial-safe picks, source links, verified date)
+    required_guides = [
+        ("best-open-source-elevenlabs-alternatives", ["Voice Cloning", "Text-to-Speech"]),
+        ("commercial-safe-local-video-models", ["Video Generation"]),
+        ("best-open-source-deepgram-alternatives", ["Speech-to-Text"]),
+    ]
+    models_by_slug = {m["slug"]: m for m in models}
+    guide_errors: list[str] = []
+
+    for g_slug, g_cats in required_guides:
+        g_file = SITE / "guides" / g_slug / "index.html"
+        g_url = f"{site_url}/guides/{g_slug}/"
+        if not g_file.exists() or g_file.stat().st_size == 0:
+            guide_errors.append(f"Missing or empty comparison guide: site/guides/{g_slug}/index.html")
+            continue
+
+        g_html = g_file.read_text(encoding="utf-8")
+        if g_url not in sitemap_set:
+            guide_errors.append(f"Guide missing from sitemap.xml: {g_url}")
+        if 'content="noindex' in g_html.lower():
+            guide_errors.append(f"Guide must be indexable but has noindex tag: /guides/{g_slug}/")
+        if f'<link rel="canonical" href="{g_url}" />' not in g_html:
+            guide_errors.append(f"Guide missing canonical URL {g_url}")
+        if g_html.count("data-beehiiv-form=") > 1:
+            guide_errors.append(f"Guide duplicates beehiiv embed script (>1 instance): /guides/{g_slug}/")
+
+        # Verify every commercial-safe pick is genuinely commercial_safe in radar_data.json
+        safe_pick_slugs = re.findall(
+            r'data-commercial-safe-pick="true"[^>]*data-pick-slug="([^"]+)"', g_html, re.I
+        )
+        cat_models = [m for m in models if m.get("category") in g_cats]
+        cat_safe = [m for m in cat_models if m.get("commercial_status") == "commercial_safe"]
+        if cat_safe and not safe_pick_slugs:
+            guide_errors.append(f"Guide /guides/{g_slug}/ has 0 commercial-safe picks despite {len(cat_safe)} safe models in data")
+        for p_slug in safe_pick_slugs:
+            pm = models_by_slug.get(p_slug)
+            if not pm:
+                guide_errors.append(f"Guide /guides/{g_slug}/ commercial-safe pick '{p_slug}' not found in radar_data.json")
+            elif pm.get("commercial_status") != "commercial_safe":
+                guide_errors.append(
+                    f"Guide /guides/{g_slug}/ lists '{p_slug}' as commercial-safe pick, but current verdict is '{pm.get('commercial_status')}'"
+                )
+
+        # Verify featured model cards contain official LICENSE links and Checked dates
+        featured_cards = re.findall(
+            r'<article[^>]*data-guide-model-slug="([^"]+)"[^>]*>(.*?)</article>', g_html, re.S | re.I
+        )
+        if len(featured_cards) < 5 or len(featured_cards) > 8:
+            guide_errors.append(f"Guide /guides/{g_slug}/ has {len(featured_cards)} featured model cards (expected 5-8)")
+        for card_slug, card_body in featured_cards:
+            if "Official LICENSE" not in card_body or not checked_re.search(card_body):
+                guide_errors.append(
+                    f"Guide /guides/{g_slug}/ card '{card_slug}' missing Official LICENSE link or Checked date"
+                )
+
+        # Verify last-verified date comes from underlying license_checked_at and is NEVER newer than data
+        underlying_dates = sorted(
+            {
+                str(m.get("license_checked_at"))
+                for m in cat_models
+                if m.get("license_checked_at") and re.match(r"^\d{4}-\d{2}-\d{2}$", str(m.get("license_checked_at")))
+            }
+        )
+        max_data_date = underlying_dates[-1] if underlying_dates else None
+        m_ver_date = re.search(r'data-license-verified-date="([^"]+)"', g_html, re.I)
+        if not m_ver_date:
+            guide_errors.append(f"Guide /guides/{g_slug}/ missing data-license-verified-date attribute")
+        else:
+            shown_date = m_ver_date.group(1)
+            if max_data_date and re.match(r"^\d{4}-\d{2}-\d{2}$", shown_date) and shown_date > max_data_date:
+                guide_errors.append(
+                    f"Guide /guides/{g_slug}/ verified date {shown_date} is newer than underlying license_checked_at max {max_data_date}"
+                )
+        if max_data_date:
+            for d_str in re.findall(r"Checked:\s*(\d{4}-\d{2}-\d{2})", g_html):
+                if d_str > max_data_date:
+                    guide_errors.append(
+                        f"Guide /guides/{g_slug}/ contains Checked: {d_str} newer than underlying license_checked_at max {max_data_date}"
+                    )
+
     if broken_links:
         hard_errors.append(f"Found {len(broken_links)} broken internal links")
     if missing_source_pages:
@@ -260,6 +340,8 @@ def main() -> int:
         hard_errors.append(f"{len(unsafe_leaks)} unsafe license leaks: {', '.join(unsafe_leaks[:5])}")
     if breakdown_errors:
         hard_errors.extend(breakdown_errors)
+    if guide_errors:
+        hard_errors.extend(guide_errors)
 
     # 5. Load pipeline run metadata & evaluate exception-only alert triggers
     run_meta: dict[str, Any] = {}

@@ -24,6 +24,7 @@ import html
 import itertools
 import json
 import os
+import re
 import shutil
 import urllib.parse
 from pathlib import Path
@@ -137,6 +138,62 @@ CATEGORY_SLUGS = {
     "Speech-to-Speech": "speech-to-speech",
     "Music & Audio Gen": "music-audio-gen",
 }
+
+GUIDE_RANKING_RULE_DESC = (
+    "Commercial-Safe verdict required for safe picks (permissive code + weights, zero geo or revenue caps); "
+    "ranked by verified hardware floor first, then 30-day Hugging Face downloads, then GitHub stars, then lower VRAM floor."
+)
+
+COMPARISON_GUIDES = [
+    {
+        "slug": "best-open-source-elevenlabs-alternatives",
+        "title": f"Best Open-Source ElevenLabs Alternatives ({YEAR}): License & Hardware Compared",
+        "short_title": "Best Open-Source ElevenLabs Alternatives",
+        "description": (
+            "Rule-ranked comparison of open-source voice cloning and text-to-speech alternatives to ElevenLabs, "
+            "audited for commercial-safe licenses, local Mac/GPU VRAM floors, and non-commercial weight traps."
+        ),
+        "categories": ["Voice Cloning", "Text-to-Speech"],
+        "main_job_category": "Voice Cloning",
+        "main_job_label": "Best commercial-safe for voice cloning",
+        "main_job_prefer_streaming": False,
+        "low_hw_max_vram": 8,
+        "max_featured": 7,
+        "max_safe_featured": 5,
+    },
+    {
+        "slug": "commercial-safe-local-video-models",
+        "title": f"Commercial-Safe Local Video Models ({YEAR}): Which Ones Can You Legally Sell With?",
+        "short_title": "Commercial-Safe Local Video Models",
+        "description": (
+            "Which open-source local video generation models can you legally sell with? Side-by-side license audit "
+            "separating commercial-safe Apache-2.0 weights from revenue caps, geographic bans, and non-commercial traps."
+        ),
+        "categories": ["Video Generation"],
+        "main_job_category": "Video Generation",
+        "main_job_label": "Best commercial-safe for local video generation",
+        "main_job_prefer_streaming": False,
+        "low_hw_max_vram": 8,
+        "max_featured": 7,
+        "max_safe_featured": 5,
+    },
+    {
+        "slug": "best-open-source-deepgram-alternatives",
+        "title": f"Best Open-Source Deepgram Alternatives ({YEAR}): Local Speech-to-Text Compared",
+        "short_title": "Best Open-Source Deepgram Alternatives",
+        "description": (
+            "Compare commercial-safe open-source speech-to-text alternatives to Deepgram by verified license terms, "
+            "CPU and GPU VRAM floors, and live 30-day Hugging Face adoption."
+        ),
+        "categories": ["Speech-to-Text"],
+        "main_job_category": "Speech-to-Text",
+        "main_job_label": "Best commercial-safe for realtime / streaming transcription",
+        "main_job_prefer_streaming": True,
+        "low_hw_max_vram": 8,
+        "max_featured": 8,
+        "max_safe_featured": 7,
+    },
+]
 
 
 def esc(val: Any) -> str:
@@ -502,19 +559,20 @@ def render_beehiiv_embed() -> str:
     return ""
 
 
-def render_newsletter_section() -> str:
+def render_newsletter_section(root_prefix: str = "") -> str:
     nl = MONETIZATION.get("newsletter") or {}
     headline = nl.get("headline") or "New commercial-safe models, once a week. No spam."
     pub_name = nl.get("publication_name") or "VoiceVideoRadar Weekly"
     connected = bool(nl.get("connected"))
     embed_html = render_beehiiv_embed()
+    privacy_href = f"{root_prefix}privacy/"
     if connected and embed_html:
         return f"""
         <section id="newsletter" class="newsletter-card" aria-label="Weekly Email Digest">
           <div class="newsletter-card-header">
             <div class="kpi-label">{esc(pub_name)}</div>
             <h2 style="margin:6px 0 4px;">{esc(headline)}</h2>
-            <div style="font-size:13.5px;color:var(--muted);">One concise email summarizing newly audited Apache-2.0 / MIT voice, video, and music drops plus license changes. Processed by beehiiv; unsubscribe in any email (<a href="privacy/">Privacy Policy</a>).</div>
+            <div style="font-size:13.5px;color:var(--muted);">One concise email summarizing newly audited Apache-2.0 / MIT voice, video, and music drops plus license changes. Processed by beehiiv; unsubscribe in any email (<a href="{esc(privacy_href)}">Privacy Policy</a>).</div>
           </div>
           {embed_html}
         </section>
@@ -557,7 +615,7 @@ def render_footer_newsletter(rel_path: str, root_prefix: str) -> str:
         return ""
     headline = nl.get("headline") or "New commercial-safe models, once a week. No spam."
     pub_name = nl.get("publication_name") or "VoiceVideoRadar Weekly"
-    if rel_path == "/":
+    if rel_path == "/" or rel_path.startswith("/guides/"):
         return f"""
         <div class="footer-newsletter">
           <div class="footer-newsletter-copy">
@@ -590,6 +648,7 @@ def render_page(
     extra_json_ld: list[dict[str, Any]] | None = None,
     extra_scripts: str = "",
     noindex: bool = False,
+    footer_checked_date: str | None = None,
 ) -> str:
     canonical = f"{SITE_URL}{rel_path}"
     depth = rel_path.strip("/").count("/") + (1 if rel_path != "/" and not rel_path.endswith(".html") else 0)
@@ -636,6 +695,7 @@ def render_page(
     head_ad = render_head_ad_script()
     robots_meta = '<meta name="robots" content="noindex, follow" />' if noindex else '<meta name="robots" content="index, follow" />'
     footer_nl = render_footer_newsletter(rel_path, root_prefix)
+    footer_chk = footer_checked_date or TODAY_ISO
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -682,7 +742,7 @@ def render_page(
       <div class="footer-grid">
         <div>
           <strong>{esc(SITE_NAME)}</strong> · Automated daily index of open-source Voice, Video &amp; Music AI models (Hugging Face, GitHub, arXiv).
-          <br />{esc(EDITORIAL_DISCLOSURE)} Always verify official repository LICENSE files before commercial use. Checked: {TODAY_ISO}.
+          <br />{esc(EDITORIAL_DISCLOSURE)} Always verify official repository LICENSE files before commercial use. Checked: {esc(footer_chk)}.
         </div>
         <div>
           <a href="{esc(root_prefix)}about/">About</a> ·
@@ -746,7 +806,7 @@ def generate_homepage(data: dict[str, Any], pairs: list[tuple[dict[str, Any], di
     models = data["models"]
     stats = data["stats"]
 
-    indexed_core_pages = 1 + len(models) + (len(DEVICES) + 1) + len(CATEGORY_SLUGS) + 1 + 4
+    indexed_core_pages = 1 + len(models) + (len(DEVICES) + 1) + len(CATEGORY_SLUGS) + 1 + 4 + len(COMPARISON_GUIDES)
     long_tail_pages = (len(models) * len(DEVICES)) + (len(pairs) + 1)
     total_seo_pages = indexed_core_pages + long_tail_pages
     auto_count = stats.get("auto_discovered_count", sum(1 for m in models if m.get("auto_discovered")))
@@ -920,6 +980,20 @@ def generate_homepage(data: dict[str, Any], pairs: list[tuple[dict[str, Any], di
     {render_newsletter_section()}
     {render_ad_slot("adsense_slot_inline")}
 
+    <section aria-label="Comparison Guides">
+      <h2>Comparison Guides</h2>
+      <div class="grid grid-3">
+        {"".join(
+            f'<a class="card" href="guides/{esc(g["slug"])}/" style="display:block;color:inherit;text-decoration:none;">'
+            f'<div class="kpi-label">{" · ".join(esc(c) for c in g["categories"])}</div>'
+            f'<div style="font-weight:700;margin:6px 0 4px;">{esc(g["title"])}</div>'
+            f'<div style="font-size:13px;color:var(--muted);">Rule-ranked license &amp; hardware breakdown &rarr;</div>'
+            f'</a>'
+            for g in COMPARISON_GUIDES
+        )}
+      </div>
+    </section>
+
     <section>
       <h2>Popular Head-to-Head Comparisons</h2>
       <div class="pill-grid">{cmp_pills}</div>
@@ -1022,7 +1096,9 @@ def generate_model_pages(
     models: list[dict[str, Any]],
     pairs: list[tuple[dict[str, Any], dict[str, Any]]],
     sitemap_urls: list[tuple[str, str]],
+    model_to_guides: dict[str, list[dict[str, Any]]] | None = None,
 ) -> None:
+    model_to_guides = model_to_guides or {}
     for m in models:
         lbl, cls = license_badge(m["commercial_status"])
         gh = m["live_metrics"]["github"]
@@ -1076,6 +1152,15 @@ def generate_model_pages(
             else '<span class="badge badge-neutral">Curated Spec</span>'
         )
 
+        featured_guides = model_to_guides.get(m["slug"]) or []
+        featured_in_html = ""
+        if featured_guides:
+            g_links = " &middot; ".join(
+                f'<a href="../../guides/{esc(g["slug"])}/">{esc(g["title"])}</a>'
+                for g in featured_guides
+            )
+            featured_in_html = f'<div class="featured-in-bar"><strong>Featured in:</strong> {g_links}</div>'
+
         # Render grouped family variants inside the canonical parent page
         variants = m.get("variants") or []
         variants_html = ""
@@ -1114,6 +1199,7 @@ def generate_model_pages(
         body = f"""
         <h1>{esc(m['name'])}: License, VRAM &amp; Hardware Guide ({YEAR})</h1>
         <p class="lead">{esc(m['summary'])} {prov_badge}</p>
+        {featured_in_html}
 
         <div class="grid grid-4">
           <div class="card"><div class="kpi-label">Commercial Status</div><div style="margin-top:6px;">{render_license_verdict(m, show_licenses=False)}</div><div class="kpi-sub">{esc(m['geo_restrictions'])}</div></div>
@@ -1561,9 +1647,18 @@ def generate_category_and_paper_pages(data: dict[str, Any], sitemap_urls: list[t
                 </tr>
                 """
             )
+        cat_guides = [g for g in COMPARISON_GUIDES if cat in g["categories"]]
+        cat_guide_html = ""
+        if cat_guides:
+            g_links = " &middot; ".join(
+                f'<a href="../../guides/{esc(g["slug"])}/">{esc(g["title"])} &rarr;</a>'
+                for g in cat_guides
+            )
+            cat_guide_html = f'<div class="featured-in-bar"><strong>Comparison Guide:</strong> {g_links}</div>'
         body = f"""
         <h1>Best Open-Source {esc(cat)} Models ({YEAR})</h1>
         <p class="lead">Live ranked index of open {esc(cat.lower())} model families verified for commercial safety, geographic restrictions, and local VRAM floors.</p>
+        {cat_guide_html}
         <div class="table-wrap">
           <table class="responsive-cards">
             <thead><tr><th>Model</th><th>Commercial License</th><th>Min VRAM</th><th class="num">HF 30d</th><th class="num">GitHub ★</th><th class="num">Score</th></tr></thead>
@@ -1580,6 +1675,549 @@ def generate_category_and_paper_pages(data: dict[str, Any], sitemap_urls: list[t
         )
         write_html(f"/category/{slug}", html_doc, sitemap_urls, priority="0.85")
 
+
+def _safe_guide_rank_key(m: dict[str, Any]) -> tuple[Any, ...]:
+    """Documented deterministic ranking rule for commercial-safe picks:
+    1. Verified hardware floor first (min_vram_gb is not None)
+    2. Higher 30-day Hugging Face downloads
+    3. Higher GitHub stars (tie-breaker when HF downloads are 0)
+    4. Lower verified minimum VRAM floor, then lower recommended VRAM
+    5. Stable slug order
+    """
+    vram = m.get("min_vram_gb")
+    rec = m.get("recommended_vram_gb")
+    hf_dl = m["live_metrics"]["huggingface"]["downloads_30d"]
+    gh_st = m["live_metrics"]["github"]["stars"]
+    return (
+        0 if vram is not None else 1,
+        -hf_dl,
+        -gh_st,
+        vram if vram is not None else 9999,
+        rec if rec is not None else 9999,
+        m["slug"],
+    )
+
+
+def _popularity_rank_key(m: dict[str, Any]) -> tuple[Any, ...]:
+    return (
+        -m["live_metrics"]["huggingface"]["downloads_30d"],
+        -m["live_metrics"]["github"]["stars"],
+        m["slug"],
+    )
+
+
+def derive_honest_con(m: dict[str, Any]) -> str:
+    """Derives one factual, data-backed con strictly from fields already on the model page."""
+    st = m.get("commercial_status")
+    geo = (m.get("geo_restrictions") or "").strip()
+    weights = m.get("weights_license") or "Not verified yet"
+    min_v = m.get("min_vram_gb")
+    rec_v = m.get("recommended_vram_gb")
+    mac_r = m.get("mac_ram_gb")
+    hf_dl = m["live_metrics"]["huggingface"]["downloads_30d"]
+    gh_st = m["live_metrics"]["github"]["stars"]
+
+    if st in ("split_non_commercial", "archived_non_commercial"):
+        return f"Not commercial-safe: model weights carry {weights} ({geo or 'non-commercial terms'})."
+    if st == "geo_or_revenue_cap":
+        return f"Commercial use is restricted ({geo or weights}) — verify terms before shipping commercially."
+    if st == "needs_review":
+        return f"Flagged Needs Review ({geo or 'ambiguous or custom license terms'}) — excluded from commercial-safe picks."
+    if min_v is None:
+        return "Local hardware requirements (VRAM and Mac RAM) are not verified yet in automated metadata."
+    if min_v >= 16:
+        rec_str = f"{rec_v} GB recommended" if rec_v is not None else "high VRAM recommended"
+        mac_str = f"; {mac_r} GB+ Mac RAM" if mac_r is not None else ""
+        return f"High local hardware floor ({min_v} GB min / {rec_str}{mac_str}) — most laptops and 8–12 GB GPUs need cloud compute."
+    if min_v >= 10:
+        rec_str = f" / {rec_v} GB rec" if rec_v is not None else ""
+        mac_str = f" or {mac_r} GB+ Mac RAM" if mac_r is not None else ""
+        return f"Requires at least {min_v} GB VRAM ({min_v} GB min{rec_str}{mac_str}), ruling out 8 GB GPUs and CPU-only laptops."
+    if min_v >= 6:
+        rec_str = f" / {rec_v} GB rec" if rec_v is not None else ""
+        mac_str = f" or {mac_r} GB+ Mac RAM" if mac_r is not None else ""
+        return f"Needs a dedicated GPU ({min_v} GB min{rec_str}{mac_str}); not practical on CPU-only laptops."
+    if min_v >= 4:
+        rec_str = f" / {rec_v} GB rec" if rec_v is not None else ""
+        mac_str = f" or {mac_r} GB+ Mac RAM" if mac_r is not None else ""
+        return f"Requires {min_v} GB min{rec_str} VRAM{mac_str}; CPU-only laptops need cloud compute or a lighter runtime."
+    if m.get("category") == "Text-to-Speech" and not m.get("supports_cloning"):
+        rec_str = f"{rec_v} GB VRAM" if rec_v is not None else "a GPU"
+        return f"Text-to-speech only (Zero-Shot Voice Cloning: No on model spec); {rec_str} recommended for faster generation."
+    if hf_dl == 0:
+        return "30-day Hugging Face download count is not verified yet for this entry (tracked primarily via GitHub)."
+    if gh_st == 0:
+        return "No verified first-party GitHub star count linked (tracked primarily via Hugging Face)."
+    return f"Recommended hardware is {rec_v} GB VRAM ({mac_r} GB+ Mac RAM) for full-precision throughput."
+
+
+def derive_trap_reason(m: dict[str, Any]) -> tuple[str, str]:
+    """Returns (short_category_reason, detail_reason) strictly from model metadata."""
+    st = m.get("commercial_status")
+    geo = (m.get("geo_restrictions") or "").strip()
+    weights = m.get("weights_license") or "Not verified yet"
+    notes_low = (m.get("license_notes") or "").lower()
+    geo_low = geo.lower()
+
+    if st in ("split_non_commercial", "archived_non_commercial"):
+        detail = f"Weights use {weights}" + (f" ({geo})" if geo and geo_low != "none" else "")
+        return "Non-commercial weights", detail
+    if st == "geo_or_revenue_cap":
+        reasons: list[str] = []
+        if any(k in geo_low or k in notes_low for k in ("eu", "uk", "south korea", "excludes", "territory")):
+            reasons.append("Geo restriction")
+        if any(k in geo_low or k in notes_low for k in ("arr", "revenue", "mau", "$10m", "cap")):
+            reasons.append("Revenue / MAU cap")
+        if "registration" in geo_low or "registration" in notes_low:
+            reasons.append("Commercial registration required")
+        tag = " + ".join(reasons) if reasons else "Conditional commercial license"
+        detail = geo if geo and geo_low != "none" else weights
+        return tag, detail
+    return "Needs Review", (geo if geo and geo_low != "none" else f"Unverified or mixed terms ({weights})")
+
+
+def select_guide_data(guide: dict[str, Any], models: list[dict[str, Any]]) -> dict[str, Any]:
+    """Deterministically derives quick picks, featured cards, license traps, and true last-verified date."""
+    eligible = [m for m in models if m["category"] in guide["categories"]]
+    safe_models = sorted(
+        [m for m in eligible if m.get("commercial_status") == "commercial_safe"],
+        key=_safe_guide_rank_key,
+    )
+    non_safe_models = sorted(
+        [m for m in eligible if m.get("commercial_status") != "commercial_safe"],
+        key=_popularity_rank_key,
+    )
+
+    # True pipeline verification date across the guide's underlying models (NEVER auto-bumped to TODAY_ISO)
+    checked_dates = sorted(
+        {m.get("license_checked_at") for m in eligible if m.get("license_checked_at") and re.match(r"^\d{4}-\d{2}-\d{2}$", str(m.get("license_checked_at")))}
+    )
+    last_verified_date = checked_dates[-1] if checked_dates else "Not verified yet"
+
+    quick_picks: list[dict[str, Any]] = []
+    used_safe_slugs: set[str] = set()
+
+    # 1. Best commercial-safe all-rounder (rank #1 commercial-safe)
+    all_rounder = safe_models[0] if safe_models else None
+
+    # 2. Best for low hardware / CPU (strictly commercial-safe, verified min_vram <= low_hw_max_vram)
+    low_hw_max = int(guide.get("low_hw_max_vram", 8))
+    low_hw_pool = [
+        m
+        for m in safe_models
+        if m.get("min_vram_gb") is not None and m["min_vram_gb"] <= low_hw_max
+    ]
+    low_hw_pool.sort(
+        key=lambda m: (
+            m["min_vram_gb"],
+            m["recommended_vram_gb"] if m.get("recommended_vram_gb") is not None else 9999,
+            -m["live_metrics"]["huggingface"]["downloads_30d"],
+            -m["live_metrics"]["github"]["stars"],
+            m["slug"],
+        )
+    )
+    low_hw_pick = low_hw_pool[0] if low_hw_pool else None
+
+    if all_rounder:
+        if low_hw_pick and low_hw_pick["slug"] == all_rounder["slug"]:
+            quick_picks.append(
+                {
+                    "kind": "commercial_safe",
+                    "label": "Best commercial-safe all-rounder & low-hardware / CPU pick",
+                    "model": all_rounder,
+                    "rule": "Rank #1 Commercial-Safe by verified hardware + 30d HF downloads, and lowest verified VRAM floor",
+                }
+            )
+            used_safe_slugs.add(all_rounder["slug"])
+        else:
+            quick_picks.append(
+                {
+                    "kind": "commercial_safe",
+                    "label": "Best commercial-safe all-rounder",
+                    "model": all_rounder,
+                    "rule": "Rank #1 Commercial-Safe by verified hardware + 30d HF downloads",
+                }
+            )
+            used_safe_slugs.add(all_rounder["slug"])
+            if low_hw_pick:
+                quick_picks.append(
+                    {
+                        "kind": "commercial_safe",
+                        "label": "Best commercial-safe for low hardware / CPU",
+                        "model": low_hw_pick,
+                        "rule": f"Lowest verified VRAM floor (<= {low_hw_max} GB) among Commercial-Safe models",
+                    }
+                )
+                used_safe_slugs.add(low_hw_pick["slug"])
+
+    # If NO commercial-safe model fits <= low_hw_max_vram (e.g. Video Generation), add an honest non-pick callout
+    if not low_hw_pick:
+        lowest_note = (
+            f"{all_rounder['name']} ({fmt_vram_pair(all_rounder)}) is currently the lowest-VRAM Commercial-Safe option; smaller GPUs and laptops need cloud compute."
+            if all_rounder
+            else "No Commercial-Safe models currently exist in this category."
+        )
+        quick_picks.append(
+            {
+                "kind": "note",
+                "label": f"Low hardware / CPU (<= {low_hw_max} GB VRAM)",
+                "model": None,
+                "note_text": f"No Commercial-Safe model currently fits <= {low_hw_max} GB VRAM. {lowest_note}",
+                "rule": "Rule check: 0 Commercial-Safe models with verified min_vram_gb <= 8",
+            }
+        )
+
+    # 3. Best for the guide's main job (distinct commercial-safe model matching main_job_category / streaming)
+    main_job_cat = guide["main_job_category"]
+    main_job_candidates = [
+        m for m in safe_models if m["category"] == main_job_cat and m["slug"] not in used_safe_slugs
+    ]
+    if guide.get("main_job_prefer_streaming"):
+        streaming_cands = [m for m in main_job_candidates if m.get("supports_streaming")]
+        if streaming_cands:
+            main_job_candidates = streaming_cands
+    if main_job_candidates:
+        mj_pick = main_job_candidates[0]
+        quick_picks.append(
+            {
+                "kind": "commercial_safe",
+                "label": guide["main_job_label"],
+                "model": mj_pick,
+                "rule": f"Top distinct Commercial-Safe model in {main_job_cat} by documented ranking rule",
+            }
+        )
+        used_safe_slugs.add(mj_pick["slug"])
+
+    # 4. If fewer than 3 commercial-safe quick picks and another verified distinct commercial-safe model exists, add runner-up
+    safe_pick_count = sum(1 for qp in quick_picks if qp["kind"] == "commercial_safe")
+    if safe_pick_count < 3:
+        runner_ups = [
+            m for m in safe_models if m["slug"] not in used_safe_slugs and m.get("min_vram_gb") is not None
+        ]
+        if runner_ups:
+            ru = runner_ups[0]
+            quick_picks.append(
+                {
+                    "kind": "commercial_safe",
+                    "label": "Commercial-safe runner-up",
+                    "model": ru,
+                    "rule": "Next highest-ranked distinct Commercial-Safe model with verified hardware",
+                }
+            )
+            used_safe_slugs.add(ru["slug"])
+
+    # 5. "Popular, but a license trap" warning pick (prefer NC traps; if a geo/rev cap dominates downloads in Video, flag the top non-safe model)
+    nc_traps = [
+        m for m in non_safe_models if m.get("commercial_status") in ("split_non_commercial", "archived_non_commercial")
+    ]
+    trap_pick: dict[str, Any] | None = None
+    if guide["slug"] == "commercial-safe-local-video-models" and non_safe_models:
+        trap_pick = non_safe_models[0]
+    elif nc_traps:
+        trap_pick = nc_traps[0]
+    elif non_safe_models:
+        trap_pick = non_safe_models[0]
+
+    if trap_pick:
+        reason_tag, reason_detail = derive_trap_reason(trap_pick)
+        quick_picks.append(
+            {
+                "kind": "trap",
+                "label": "Popular, but a license trap / restricted",
+                "model": trap_pick,
+                "trap_reason": f"{reason_tag}: {reason_detail}",
+                "rule": "Highest-download non-Commercial-Safe model in category",
+            }
+        )
+
+    # Build featured model cards (5-8 models): quick-pick commercial-safe models first, then top safe models up to max_safe_featured,
+    # then top non-safe models up to max_featured so readers can verify traps side-by-side.
+    featured_models: list[dict[str, Any]] = []
+    seen_feat: set[str] = set()
+
+    for qp in quick_picks:
+        if qp["kind"] == "commercial_safe" and qp["model"] and qp["model"]["slug"] not in seen_feat:
+            featured_models.append(qp["model"])
+            seen_feat.add(qp["model"]["slug"])
+
+    max_safe = int(guide.get("max_safe_featured", 5))
+    for m in safe_models:
+        if len(featured_models) >= max_safe:
+            break
+        if m["slug"] not in seen_feat:
+            featured_models.append(m)
+            seen_feat.add(m["slug"])
+
+    max_feat = int(guide.get("max_featured", 7))
+    if trap_pick and trap_pick["slug"] not in seen_feat and len(featured_models) < max_feat:
+        featured_models.append(trap_pick)
+        seen_feat.add(trap_pick["slug"])
+
+    for m in non_safe_models:
+        if len(featured_models) >= max_feat:
+            break
+        if m["slug"] not in seen_feat:
+            featured_models.append(m)
+            seen_feat.add(m["slug"])
+
+    # Backfill with any remaining safe models if still under max_feat
+    for m in safe_models:
+        if len(featured_models) >= max_feat:
+            break
+        if m["slug"] not in seen_feat:
+            featured_models.append(m)
+            seen_feat.add(m["slug"])
+
+    return {
+        "guide": guide,
+        "eligible_models": eligible,
+        "safe_models": safe_models,
+        "non_safe_models": non_safe_models,
+        "quick_picks": quick_picks,
+        "featured_models": featured_models,
+        "last_verified_date": last_verified_date,
+    }
+
+
+def generate_comparison_guides(
+    guide_plans: list[dict[str, Any]],
+    sitemap_urls: list[tuple[str, str]],
+) -> None:
+    """Generates the 3 indexable rule-based comparison guides under /guides/<slug>/."""
+    aff = MONETIZATION.get("affiliates") or {}
+    cg = aff.get("cloud_gpu") or {}
+    vast_name = (cg.get("primary_name") or "Vast.ai Spot GPUs").strip()
+    vast_url = (cg.get("primary_url") or "https://vast.ai/").strip()
+    aff_enabled = bool(aff.get("enabled", True)) and bool(vast_url)
+    aff_disc = aff.get(
+        "disclosure_short",
+        "Disclosure: Cloud GPU referral links may earn a commission at no extra cost to you. Sponsor placements never change model rankings or license verdicts.",
+    )
+
+    for plan in guide_plans:
+        g = plan["guide"]
+        quick_picks = plan["quick_picks"]
+        featured_models = plan["featured_models"]
+        non_safe_models = plan["non_safe_models"]
+        last_verified = plan["last_verified_date"]
+        safe_count = len(plan["safe_models"])
+        total_cat = len(plan["eligible_models"])
+
+        # 1. Quick Picks list (3-4 one-line picks + trap warning)
+        qp_items: list[str] = []
+        for qp in quick_picks:
+            m = qp["model"]
+            if qp["kind"] == "commercial_safe" and m:
+                dl_txt = fmt_num(m["live_metrics"]["huggingface"]["downloads_30d"])
+                dl_part = f"{dl_txt} 30d HF downloads" if m["live_metrics"]["huggingface"]["downloads_30d"] > 0 else f"{fmt_stars(m['live_metrics']['github'])} GitHub stars"
+                qp_items.append(
+                    f'<li class="guide-pick-item" data-commercial-safe-pick="true" data-pick-slug="{esc(m["slug"])}">'
+                    f'<span class="badge badge-success">Commercial-Safe Pick</span> '
+                    f'<strong>{esc(qp["label"])}:</strong> '
+                    f'<a href="../../models/{esc(m["slug"])}/"><strong>{esc(m["name"])}</strong></a> '
+                    f'&mdash; <span class="mono">{esc(m["code_license"])}</span> code &amp; weights, '
+                    f'{esc(fmt_vram_pair(m))} VRAM, {esc(fmt_mac_ram(m))}, {esc(dl_part)}.'
+                    f"</li>"
+                )
+            elif qp["kind"] == "trap" and m:
+                lbl, cls = license_badge(m["commercial_status"])
+                qp_items.append(
+                    f'<li class="guide-pick-item guide-pick-trap" data-pick-kind="trap" data-pick-slug="{esc(m["slug"])}">'
+                    f'<span class="badge {cls}">{esc(lbl)}</span> '
+                    f'<strong>{esc(qp["label"])}:</strong> '
+                    f'<a href="../../models/{esc(m["slug"])}/"><strong>{esc(m["name"])}</strong></a> '
+                    f'&mdash; {esc(qp["trap_reason"])}.'
+                    f"</li>"
+                )
+            else:
+                qp_items.append(
+                    f'<li class="guide-pick-item" data-pick-kind="note">'
+                    f'<span class="badge badge-neutral">Hardware Reality</span> '
+                    f'<strong>{esc(qp["label"])}:</strong> {esc(qp["note_text"])}'
+                    f"</li>"
+                )
+
+        # 2. Featured Model Cards (5-8 cards, identical fields every time)
+        cards_html: list[str] = []
+        for idx, m in enumerate(featured_models, 1):
+            lbl, cls = license_badge(m["commercial_status"])
+            lic_src = get_license_source_url(m)
+            lic_chk = m.get("license_checked_at") or "Not verified yet"
+            code_lic = m.get("code_license") or "Not verified yet"
+            weights_lic = m.get("weights_license") or "Not verified yet"
+            vram_txt = fmt_vram_pair(m)
+            mac_txt = fmt_mac_ram(m)
+            hf_txt = fmt_num(m["live_metrics"]["huggingface"]["downloads_30d"])
+            gh_txt = fmt_stars(m["live_metrics"]["github"])
+            con_txt = derive_honest_con(m)
+
+            # Vast.ai referral link ONLY when verified hardware floor genuinely requires cloud GPU for most users (>= 12 GB min VRAM)
+            needs_cloud = m.get("min_vram_gb") is not None and m["min_vram_gb"] >= 12
+            cloud_html = ""
+            if aff_enabled and needs_cloud:
+                tier = m.get("cloud_gpu_tier") or "Pay-per-minute Cloud GPU"
+                cloud_html = (
+                    f'<div class="guide-cloud-box">'
+                    f'<div><strong>Need a Cloud GPU?</strong> <span class="mono">{esc(tier)}</span> '
+                    f'&middot; <a href="{esc(vast_url)}" target="_blank" rel="sponsored noopener">Rent on {esc(vast_name)} &rarr;</a></div>'
+                    f'<div class="lic-meta">{esc(aff_disc)}</div>'
+                    f"</div>"
+                )
+
+            cards_html.append(
+                f"""
+                <article class="card guide-model-card" data-guide-model-slug="{esc(m['slug'])}" data-comm="{esc(m['commercial_status'])}">
+                  <div class="guide-card-head">
+                    <div>
+                      <span class="kpi-label">#{idx} &middot; {esc(m['category'])}</span>
+                      <h3 style="margin:4px 0 0;font-size:1.1rem;"><a href="../../models/{esc(m['slug'])}/">{esc(m['name'])}</a></h3>
+                    </div>
+                    <span class="badge {cls}">{esc(lbl)}</span>
+                  </div>
+                  <dl class="guide-spec-grid">
+                    <div>
+                      <dt>Code License</dt>
+                      <dd class="mono">{esc(code_lic)}</dd>
+                    </div>
+                    <div>
+                      <dt>Weights License</dt>
+                      <dd>{esc(weights_lic)}</dd>
+                    </div>
+                    <div>
+                      <dt>License Source &amp; Audit Date</dt>
+                      <dd><a href="{esc(lic_src)}" target="_blank" rel="noopener">Official LICENSE &nearr;</a> &middot; Checked: {esc(lic_chk)}</dd>
+                    </div>
+                    <div>
+                      <dt>Hardware Floor (VRAM / Mac RAM)</dt>
+                      <dd class="mono">{esc(vram_txt)} &middot; {esc(mac_txt)}</dd>
+                    </div>
+                    <div>
+                      <dt>30-Day HF Downloads</dt>
+                      <dd class="mono">{esc(hf_txt)}</dd>
+                    </div>
+                    <div>
+                      <dt>GitHub Stars</dt>
+                      <dd class="mono">{esc(gh_txt)}</dd>
+                    </div>
+                  </dl>
+                  <div class="guide-con-box"><strong>Honest Con:</strong> {esc(con_txt)}</div>
+                  {cloud_html}
+                  <div class="btn-row" style="margin-top:12px;">
+                    <a class="btn btn-primary" href="../../models/{esc(m['slug'])}/">Full Model Dossier &amp; Hardware Fit &rarr;</a>
+                    <a class="btn" href="{esc(lic_src)}" target="_blank" rel="noopener">Official LICENSE &nearr;</a>
+                  </div>
+                </article>
+                """
+            )
+
+        # 3. License Traps section (every non-commercial-safe model in the guide's categories)
+        trap_rows: list[str] = []
+        for m in non_safe_models:
+            lbl, cls = license_badge(m["commercial_status"])
+            reason_tag, reason_detail = derive_trap_reason(m)
+            lic_src = get_license_source_url(m)
+            lic_chk = m.get("license_checked_at") or "Not verified yet"
+            code_lic = m.get("code_license") or "Not verified yet"
+            weights_lic = m.get("weights_license") or "Not verified yet"
+            trap_rows.append(
+                f"""
+                <tr>
+                  <td><a href="../../models/{esc(m['slug'])}/"><strong>{esc(m['name'])}</strong></a><div style="font-size:12px;color:var(--muted);">{esc(m['category'])}</div></td>
+                  <td data-label="Verdict"><span class="badge {cls}">{esc(lbl)}</span></td>
+                  <td data-label="Why Not Commercial-Safe"><strong>{esc(reason_tag)}:</strong> {esc(reason_detail)}<div class="lic-meta">Code: {esc(code_lic)} &middot; Weights: {esc(weights_lic)}</div></td>
+                  <td data-label="Source"><a href="{esc(lic_src)}" target="_blank" rel="noopener">Official LICENSE &nearr;</a><div class="lic-meta">Checked: {esc(lic_chk)}</div></td>
+                </tr>
+                """
+            )
+
+        traps_html = (
+            f"""
+            <section id="license-traps" style="margin-top:28px;">
+              <h2>License Traps &amp; Restricted Models to Avoid Selling With ({len(non_safe_models)})</h2>
+              <p style="font-size:14px;color:var(--muted);margin-top:0;">These models appear in {" / ".join(esc(c) for c in g["categories"])} and are often popular on Hugging Face or GitHub, but are <strong>not</strong> labeled Commercial-Safe due to non-commercial weights, geographic exclusions, revenue/MAU caps, or unverified terms.</p>
+              <div class="table-wrap">
+                <table class="responsive-cards">
+                  <thead>
+                    <tr><th>Model</th><th>Verdict</th><th>Why Not Commercial-Safe</th><th>Official Source</th></tr>
+                  </thead>
+                  <tbody>{"".join(trap_rows)}</tbody>
+                </table>
+              </div>
+            </section>
+            """
+            if trap_rows
+            else '<section id="license-traps"><h2>License Traps</h2><p style="color:var(--muted);">No non-commercial or restricted models are currently listed in this category.</p></section>'
+        )
+
+        # Related categories links
+        cat_links_html = " &middot; ".join(
+            f'<a href="../../category/{esc(CATEGORY_SLUGS[c])}/">Browse all {esc(c)} models &rarr;</a>'
+            for c in g["categories"]
+            if c in CATEGORY_SLUGS
+        )
+
+        body = f"""
+        <section style="padding:18px 0 6px;">
+          <h1>{esc(g['title'])}</h1>
+          <p class="lead" data-license-verified-date="{esc(last_verified)}">
+            <strong>How picks were chosen:</strong> {esc(GUIDE_RANKING_RULE_DESC)}
+            Currently <strong>{safe_count} of {total_cat}</strong> model families in {" / ".join(esc(c) for c in g['categories'])} are verified Commercial-Safe.
+            <strong>Licenses last verified in pipeline: {esc(last_verified)}</strong>.
+          </p>
+          <p class="disclosure-note" style="margin-top:0;">{esc(EDITORIAL_DISCLOSURE)}</p>
+        </section>
+
+        <section class="card guide-quick-picks" aria-label="Quick Picks">
+          <div class="kpi-label">Quick Picks (Rule-Derived From Live Pipeline Data)</div>
+          <ul class="guide-pick-list">{"".join(qp_items)}</ul>
+        </section>
+
+        {render_newsletter_section(root_prefix="../../")}
+
+        <section id="featured-models">
+          <h2>Featured Models Compared ({len(featured_models)})</h2>
+          <p style="font-size:14px;color:var(--muted);margin-top:0;">Every card uses identical fields directly from our daily model dossiers. Missing hardware or download figures are labeled <em>Not verified yet</em> instead of guessed. {cat_links_html}</p>
+          <div class="guide-card-list">{"".join(cards_html)}</div>
+        </section>
+
+        {traps_html}
+        """
+
+        item_list_ld = {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": g["title"],
+            "description": g["description"],
+            "url": f"{SITE_URL}/guides/{g['slug']}/",
+            "numberOfItems": len(featured_models),
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": idx,
+                    "name": m["name"],
+                    "url": f"{SITE_URL}/models/{m['slug']}/",
+                }
+                for idx, m in enumerate(featured_models, 1)
+            ],
+        }
+
+        html_doc = render_page(
+            rel_path=f"/guides/{g['slug']}/",
+            title=g["title"],
+            description=g["description"],
+            body_html=body,
+            breadcrumbs=[
+                ("Home", "/"),
+                (g["short_title"], f"/guides/{g['slug']}/"),
+            ],
+            extra_json_ld=[item_list_ld],
+            noindex=False,
+            footer_checked_date=last_verified,
+        )
+        write_html(f"/guides/{g['slug']}", html_doc, sitemap_urls, priority="0.9", include_in_sitemap=True)
+
+
+def generate_papers_page(data: dict[str, Any], sitemap_urls: list[tuple[str, str]]) -> None:
     # Daily arXiv Paper Scout Page (/papers/)
     paper_cards = "".join(
         f"""
@@ -1817,13 +2455,21 @@ def main() -> None:
     sitemap_urls: list[tuple[str, str]] = []
     models = data["models"]
     pairs = build_comparison_pairs(models)
+    guide_plans = [select_guide_data(g, models) for g in COMPARISON_GUIDES]
+
+    model_to_guides: dict[str, list[dict[str, Any]]] = {}
+    for plan in guide_plans:
+        for fm in plan["featured_models"]:
+            model_to_guides.setdefault(fm["slug"], []).append(plan["guide"])
 
     generate_homepage(data, pairs, sitemap_urls)
-    generate_model_pages(models, pairs, sitemap_urls)
+    generate_model_pages(models, pairs, sitemap_urls, model_to_guides=model_to_guides)
     generate_hardware_fit_pages(models, sitemap_urls)
     generate_hardware_hubs(models, sitemap_urls)
     generate_comparison_pages(pairs, sitemap_urls)
     generate_category_and_paper_pages(data, sitemap_urls)
+    generate_papers_page(data, sitemap_urls)
+    generate_comparison_guides(guide_plans, sitemap_urls)
     generate_trust_and_monetization_pages(data, sitemap_urls)
     write_sitemap_and_robots(sitemap_urls)
 
@@ -1832,7 +2478,7 @@ def main() -> None:
     print(
         f"[SEO BUILD COMPLETE] Mode: {mode} | "
         f"Total HTML pages: {total_html} | Indexed in sitemap.xml: {len(sitemap_urls)} "
-        f"(1 home + {len(models)} models + {len(DEVICES)+1} hardware hubs + {len(CATEGORY_SLUGS)} categories + 1 papers + 4 trust/sponsor"
+        f"(1 home + {len(models)} models + {len(DEVICES)+1} hardware hubs + {len(CATEGORY_SLUGS)} categories + {len(COMPARISON_GUIDES)} guides + 1 papers + 4 trust/sponsor"
         f"{f' + {len(models)*len(DEVICES)} fit + {len(pairs)+1} compare' if INDEX_LONG_TAIL else ''})."
     )
 

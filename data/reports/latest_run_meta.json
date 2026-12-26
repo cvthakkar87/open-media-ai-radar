@@ -1,15 +1,15 @@
 {
-  "run_id": "media-20261225-065131",
-  "date": "2026-12-25",
-  "generated_at": "2026-12-25T06:51:56.961946+00:00",
+  "run_id": "media-20261226-063742",
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T06:38:03.112637+00:00",
   "stats": {
     "total_models": 41,
     "total_audited_entries": 52,
     "merged_variants_count": 11,
     "curated_seed_count": 18,
     "auto_discovered_count": 23,
-    "total_github_stars": 812742,
-    "total_hf_downloads_30d": 41627117,
+    "total_github_stars": 813461,
+    "total_hf_downloads_30d": 41938943,
     "commercial_safe_count": 20,
     "needs_review_count": 9,
     "geo_or_rev_cap_count": 5,
@@ -30,7 +30,7 @@
     "arxiv_papers_count": 10
   },
   "new_events": [],
-  "new_papers_archived": 5,
+  "new_papers_archived": 0,
   "needs_review_models": [
     {
       "slug": "vibevoice-1-5b",

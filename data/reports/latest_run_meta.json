@@ -1,15 +1,15 @@
 {
-  "run_id": "media-20261226-063742",
-  "date": "2026-12-26",
-  "generated_at": "2026-12-26T06:38:03.112637+00:00",
+  "run_id": "media-20261227-063851",
+  "date": "2026-12-27",
+  "generated_at": "2026-12-27T06:39:20.609653+00:00",
   "stats": {
     "total_models": 41,
     "total_audited_entries": 52,
     "merged_variants_count": 11,
     "curated_seed_count": 18,
     "auto_discovered_count": 23,
-    "total_github_stars": 813461,
-    "total_hf_downloads_30d": 41938943,
+    "total_github_stars": 814279,
+    "total_hf_downloads_30d": 42062875,
     "commercial_safe_count": 20,
     "needs_review_count": 9,
     "geo_or_rev_cap_count": 5,
@@ -65,20 +65,20 @@
       "license_source_url": "https://huggingface.co/suno/bark/blob/main/README.md"
     },
     {
-      "slug": "moonshine",
-      "name": "Moonshine",
-      "code_license": "MIT",
-      "weights_license": "MIT (English) / Moonshine Community (Non-EN)",
-      "reason": "NEEDS REVIEW: English weights and code are MIT, but select non-English weights use the Moonshine Community License. Verify exact language checkpoint terms before commercial use.",
-      "license_source_url": "https://github.com/usefulsensors/moonshine/blob/HEAD/LICENSE"
-    },
-    {
       "slug": "minimax-music3",
       "name": "MiniMax-Music3",
       "code_license": "Not verified yet",
       "weights_license": "Not verified yet",
       "reason": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'missing'). Excluded from Commercial-Safe.",
       "license_source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE"
+    },
+    {
+      "slug": "moonshine",
+      "name": "Moonshine",
+      "code_license": "MIT",
+      "weights_license": "MIT (English) / Moonshine Community (Non-EN)",
+      "reason": "NEEDS REVIEW: English weights and code are MIT, but select non-English weights use the Moonshine Community License. Verify exact language checkpoint terms before commercial use.",
+      "license_source_url": "https://github.com/usefulsensors/moonshine/blob/HEAD/LICENSE"
     },
     {
       "slug": "skyreels-v2",

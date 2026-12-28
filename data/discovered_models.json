@@ -16,7 +16,7 @@
     "geo_restrictions": "Ambiguous or missing license metadata",
     "license_notes": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'other'). Excluded from Commercial-Safe.",
     "license_source_url": "https://huggingface.co/Lightricks/LTX-2.5/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": null,
     "recommended_vram_gb": null,
     "mac_ram_gb": null,
@@ -31,10 +31,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": null,
-    "hf_discovery_likes": 17464,
-    "hf_discovery_downloads": 3760844,
+    "hf_discovery_likes": 17639,
+    "hf_discovery_downloads": 3776294,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "whisper-large-v3",
@@ -53,7 +53,7 @@
     "geo_restrictions": "None",
     "license_notes": "Hugging Face metadata confirms permissive Apache-2.0 license for code and model weights.",
     "license_source_url": "https://huggingface.co/openai/whisper-large-v3/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 8,
     "recommended_vram_gb": 12,
     "mac_ram_gb": 16,
@@ -68,10 +68,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 1.54,
-    "hf_discovery_likes": 6591,
-    "hf_discovery_downloads": 2973995,
+    "hf_discovery_likes": 6594,
+    "hf_discovery_downloads": 2946840,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "speaker-diarization-community-1",
@@ -90,7 +90,7 @@
     "geo_restrictions": "None",
     "license_notes": "Hugging Face metadata confirms permissive CC-BY-4.0 license for code and model weights.",
     "license_source_url": "https://huggingface.co/pyannote/speaker-diarization-community-1/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": null,
     "recommended_vram_gb": null,
     "mac_ram_gb": null,
@@ -105,10 +105,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": null,
-    "hf_discovery_likes": 6495,
-    "hf_discovery_downloads": 4873284,
+    "hf_discovery_likes": 6549,
+    "hf_discovery_downloads": 4821589,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "speaker-diarization-3-1",
@@ -127,7 +127,7 @@
     "geo_restrictions": "None",
     "license_notes": "Hugging Face metadata confirms permissive MIT license for code and model weights.",
     "license_source_url": "https://huggingface.co/pyannote/speaker-diarization-3.1/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": null,
     "recommended_vram_gb": null,
     "mac_ram_gb": null,
@@ -142,10 +142,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": null,
-    "hf_discovery_likes": 6305,
-    "hf_discovery_downloads": 5356226,
+    "hf_discovery_likes": 6316,
+    "hf_discovery_downloads": 5235352,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "whisper-large-v3-turbo",
@@ -164,7 +164,7 @@
     "geo_restrictions": "None",
     "license_notes": "Hugging Face metadata confirms permissive MIT license for code and model weights.",
     "license_source_url": "https://huggingface.co/openai/whisper-large-v3-turbo/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 4,
     "recommended_vram_gb": 8,
     "mac_ram_gb": 16,
@@ -179,10 +179,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 0.81,
-    "hf_discovery_likes": 3575,
-    "hf_discovery_downloads": 4688209,
+    "hf_discovery_likes": 3579,
+    "hf_discovery_downloads": 4742717,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "stable-video-diffusion-img2vid-xt",
@@ -201,7 +201,7 @@
     "geo_restrictions": "Non-commercial research only",
     "license_notes": "Auto-audit flagged non-commercial language in the stabilityai model card. Commercial apps require a separate agreement.",
     "license_source_url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt/blob/main/LICENSE.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 8,
     "recommended_vram_gb": 12,
     "mac_ram_gb": 16,
@@ -216,10 +216,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 1.52,
-    "hf_discovery_likes": 3428,
-    "hf_discovery_downloads": 77531,
+    "hf_discovery_likes": 3429,
+    "hf_discovery_downloads": 80052,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "csm-1b",
@@ -238,7 +238,7 @@
     "geo_restrictions": "None",
     "license_notes": "Hugging Face metadata confirms permissive Apache-2.0 license for code and model weights.",
     "license_source_url": "https://huggingface.co/sesame/csm-1b/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 8,
     "recommended_vram_gb": 12,
     "mac_ram_gb": 16,
@@ -253,10 +253,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 1.55,
-    "hf_discovery_likes": 2528,
-    "hf_discovery_downloads": 5313,
+    "hf_discovery_likes": 2530,
+    "hf_discovery_downloads": 5259,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "vibevoice-1-5b",
@@ -275,7 +275,7 @@
     "geo_restrictions": "Review model card caveats",
     "license_notes": "NEEDS REVIEW: Model card contains research-only or non-commercial caveat language despite MIT metadata tag. Excluded from Commercial-Safe until verified.",
     "license_source_url": "https://huggingface.co/microsoft/VibeVoice-1.5B/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 8,
     "recommended_vram_gb": 12,
     "mac_ram_gb": 16,
@@ -290,10 +290,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 2.7,
-    "hf_discovery_likes": 2525,
-    "hf_discovery_downloads": 48175,
+    "hf_discovery_likes": 2526,
+    "hf_discovery_downloads": 46737,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "stable-audio-open-1-0",
@@ -312,7 +312,7 @@
     "geo_restrictions": "Ambiguous or missing license metadata",
     "license_notes": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'other'). Excluded from Commercial-Safe.",
     "license_source_url": "https://huggingface.co/stabilityai/stable-audio-open-1.0/blob/main/LICENSE.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 8,
     "recommended_vram_gb": 12,
     "mac_ram_gb": 16,
@@ -327,10 +327,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 1.21,
-    "hf_discovery_likes": 2262,
-    "hf_discovery_downloads": 20978,
+    "hf_discovery_likes": 2271,
+    "hf_discovery_downloads": 20964,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "sulphur-2-base",
@@ -349,7 +349,7 @@
     "geo_restrictions": "Ambiguous or missing license metadata",
     "license_notes": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'missing'). Excluded from Commercial-Safe.",
     "license_source_url": "https://huggingface.co/SulphurAI/Sulphur-2-base/blob/main/LICENSE.txt",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": null,
     "recommended_vram_gb": null,
     "mac_ram_gb": null,
@@ -364,10 +364,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": null,
-    "hf_discovery_likes": 2248,
-    "hf_discovery_downloads": 92430,
+    "hf_discovery_likes": 2253,
+    "hf_discovery_downloads": 96113,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "ltx-2-3",
@@ -386,7 +386,7 @@
     "geo_restrictions": "Ambiguous or missing license metadata",
     "license_notes": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'other'). Excluded from Commercial-Safe.",
     "license_source_url": "https://huggingface.co/Lightricks/LTX-2.3/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": null,
     "recommended_vram_gb": null,
     "mac_ram_gb": null,
@@ -401,10 +401,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": null,
-    "hf_discovery_likes": 2071,
-    "hf_discovery_downloads": 1658461,
+    "hf_discovery_likes": 2072,
+    "hf_discovery_downloads": 1721138,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "omnivoice",
@@ -423,7 +423,7 @@
     "geo_restrictions": "Revenue / MAU or Territory Cap (see card)",
     "license_notes": "Custom community license detected (k2-fsa Community License). Verify territory and revenue/MAU caps in the official LICENSE file.",
     "license_source_url": "https://huggingface.co/k2-fsa/OmniVoice/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 4,
     "recommended_vram_gb": 8,
     "mac_ram_gb": 16,
@@ -438,10 +438,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 0.61,
-    "hf_discovery_likes": 1848,
-    "hf_discovery_downloads": 2736561,
+    "hf_discovery_likes": 1851,
+    "hf_discovery_downloads": 2664980,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "chattts",
@@ -460,7 +460,7 @@
     "geo_restrictions": "Non-commercial research only",
     "license_notes": "Auto-audit flagged non-commercial language in the 2Noise model card. Commercial apps require a separate agreement.",
     "license_source_url": "https://huggingface.co/2Noise/ChatTTS/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": null,
     "recommended_vram_gb": null,
     "mac_ram_gb": null,
@@ -476,9 +476,9 @@
     "discovered_at": "2026-12-22",
     "estimated_params_b": null,
     "hf_discovery_likes": 1674,
-    "hf_discovery_downloads": 4624,
+    "hf_discovery_downloads": 4334,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "phi-4-multimodal-instruct",
@@ -497,7 +497,7 @@
     "geo_restrictions": "None",
     "license_notes": "Hugging Face metadata confirms permissive MIT license for code and model weights.",
     "license_source_url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/main/LICENSE",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 12,
     "recommended_vram_gb": 16,
     "mac_ram_gb": 24,
@@ -513,9 +513,9 @@
     "discovered_at": "2026-12-22",
     "estimated_params_b": 5.57,
     "hf_discovery_likes": 1619,
-    "hf_discovery_downloads": 68924,
+    "hf_discovery_downloads": 68538,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "wan2-1-t2v-14b",
@@ -534,7 +534,7 @@
     "geo_restrictions": "None",
     "license_notes": "Hugging Face metadata confirms permissive Apache-2.0 license for code and model weights.",
     "license_source_url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-14B/blob/main/LICENSE.txt",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 16,
     "recommended_vram_gb": 24,
     "mac_ram_gb": 32,
@@ -549,10 +549,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 14.29,
-    "hf_discovery_likes": 1606,
-    "hf_discovery_downloads": 196511,
+    "hf_discovery_likes": 1607,
+    "hf_discovery_downloads": 195504,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "parakeet-tdt-0-6b-v2",
@@ -571,7 +571,7 @@
     "geo_restrictions": "None",
     "license_notes": "Hugging Face metadata confirms permissive CC-BY-4.0 license for code and model weights.",
     "license_source_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 4,
     "recommended_vram_gb": 8,
     "mac_ram_gb": 16,
@@ -587,9 +587,9 @@
     "discovered_at": "2026-12-22",
     "estimated_params_b": 0.6,
     "hf_discovery_likes": 1595,
-    "hf_discovery_downloads": 116636,
+    "hf_discovery_downloads": 115383,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "s2-pro",
@@ -608,7 +608,7 @@
     "geo_restrictions": "Non-commercial research only",
     "license_notes": "Auto-audit flagged non-commercial language in the fishaudio model card. Commercial apps require a separate agreement.",
     "license_source_url": "https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 12,
     "recommended_vram_gb": 16,
     "mac_ram_gb": 24,
@@ -623,10 +623,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 4.56,
-    "hf_discovery_likes": 1590,
-    "hf_discovery_downloads": 74633,
+    "hf_discovery_likes": 1592,
+    "hf_discovery_downloads": 74467,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "bark",
@@ -645,7 +645,7 @@
     "geo_restrictions": "Review model card caveats",
     "license_notes": "NEEDS REVIEW: Model card contains research-only or non-commercial caveat language despite MIT metadata tag. Excluded from Commercial-Safe until verified.",
     "license_source_url": "https://huggingface.co/suno/bark/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": null,
     "recommended_vram_gb": null,
     "mac_ram_gb": null,
@@ -661,9 +661,9 @@
     "discovered_at": "2026-12-22",
     "estimated_params_b": null,
     "hf_discovery_likes": 1583,
-    "hf_discovery_downloads": 11376,
+    "hf_discovery_downloads": 11092,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "minimax-music3",
@@ -682,7 +682,7 @@
     "geo_restrictions": "Ambiguous or missing license metadata",
     "license_notes": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'missing'). Excluded from Commercial-Safe.",
     "license_source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 8,
     "recommended_vram_gb": 12,
     "mac_ram_gb": 16,
@@ -697,10 +697,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 2.43,
-    "hf_discovery_likes": 1572,
-    "hf_discovery_downloads": 5788,
+    "hf_discovery_likes": 1573,
+    "hf_discovery_downloads": 5781,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "ace-music-v1-flash",
@@ -719,7 +719,7 @@
     "geo_restrictions": "Ambiguous or missing license metadata",
     "license_notes": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'other'). Excluded from Commercial-Safe.",
     "license_source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": null,
     "recommended_vram_gb": null,
     "mac_ram_gb": null,
@@ -734,10 +734,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": null,
-    "hf_discovery_likes": 1498,
-    "hf_discovery_downloads": 17654,
+    "hf_discovery_likes": 1531,
+    "hf_discovery_downloads": 18660,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "drama-3",
@@ -756,7 +756,7 @@
     "geo_restrictions": "Revenue / MAU or Territory Cap (see card)",
     "license_notes": "Custom community license detected (fishaudio Community License). Verify territory and revenue/MAU caps in the official LICENSE file.",
     "license_source_url": "https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 24,
     "recommended_vram_gb": 32,
     "mac_ram_gb": 32,
@@ -771,10 +771,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 35.9,
-    "hf_discovery_likes": 1470,
-    "hf_discovery_downloads": 190943,
+    "hf_discovery_likes": 1475,
+    "hf_discovery_downloads": 190876,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "cohere-transcribe-2-0",
@@ -793,7 +793,7 @@
     "geo_restrictions": "None",
     "license_notes": "Hugging Face metadata confirms permissive Apache-2.0 license for code and model weights.",
     "license_source_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 8,
     "recommended_vram_gb": 12,
     "mac_ram_gb": 16,
@@ -808,10 +808,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 2.15,
-    "hf_discovery_likes": 1424,
-    "hf_discovery_downloads": 67857,
+    "hf_discovery_likes": 1474,
+    "hf_discovery_downloads": 70545,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "voxcpm2",
@@ -830,7 +830,7 @@
     "geo_restrictions": "None",
     "license_notes": "Hugging Face metadata confirms permissive Apache-2.0 license for code and model weights.",
     "license_source_url": "https://huggingface.co/openbmb/VoxCPM2/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 8,
     "recommended_vram_gb": 12,
     "mac_ram_gb": 16,
@@ -845,10 +845,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 2.29,
-    "hf_discovery_likes": 1396,
-    "hf_discovery_downloads": 1507226,
+    "hf_discovery_likes": 1402,
+    "hf_discovery_downloads": 1520991,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "parakeet-tdt-0-6b-v3",
@@ -867,7 +867,7 @@
     "geo_restrictions": "None",
     "license_notes": "Hugging Face metadata confirms permissive CC-BY-4.0 license for code and model weights.",
     "license_source_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 4,
     "recommended_vram_gb": 8,
     "mac_ram_gb": 16,
@@ -882,10 +882,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 0.63,
-    "hf_discovery_likes": 1370,
-    "hf_discovery_downloads": 396735,
+    "hf_discovery_likes": 1372,
+    "hf_discovery_downloads": 382692,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "wan2-2-ti2v-5b",
@@ -904,7 +904,7 @@
     "geo_restrictions": "None",
     "license_notes": "Hugging Face metadata confirms permissive Apache-2.0 license for code and model weights.",
     "license_source_url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 12,
     "recommended_vram_gb": 16,
     "mac_ram_gb": 24,
@@ -919,10 +919,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 5.0,
-    "hf_discovery_likes": 1338,
-    "hf_discovery_downloads": 23689,
+    "hf_discovery_likes": 1343,
+    "hf_discovery_downloads": 23937,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "vibevoice-asr",
@@ -941,7 +941,7 @@
     "geo_restrictions": "None",
     "license_notes": "Hugging Face metadata confirms permissive MIT license for code and model weights.",
     "license_source_url": "https://huggingface.co/microsoft/VibeVoice-ASR/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 24,
     "recommended_vram_gb": 32,
     "mac_ram_gb": 32,
@@ -957,9 +957,9 @@
     "discovered_at": "2026-12-22",
     "estimated_params_b": 8.67,
     "hf_discovery_likes": 1329,
-    "hf_discovery_downloads": 734585,
+    "hf_discovery_downloads": 735720,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "vibevoice-realtime-0-5b",
@@ -978,7 +978,7 @@
     "geo_restrictions": "None",
     "license_notes": "Hugging Face metadata confirms permissive MIT license for code and model weights.",
     "license_source_url": "https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 4,
     "recommended_vram_gb": 8,
     "mac_ram_gb": 16,
@@ -993,10 +993,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 1.02,
-    "hf_discovery_likes": 1321,
-    "hf_discovery_downloads": 53326,
+    "hf_discovery_likes": 1322,
+    "hf_discovery_downloads": 52126,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "cohere-transcribe-03-2026",
@@ -1015,7 +1015,7 @@
     "geo_restrictions": "None",
     "license_notes": "Hugging Face metadata confirms permissive Apache-2.0 license for code and model weights.",
     "license_source_url": "https://huggingface.co/CohereLabs/cohere-transcribe-03-2026/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 8,
     "recommended_vram_gb": 12,
     "mac_ram_gb": 16,
@@ -1030,10 +1030,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 2.07,
-    "hf_discovery_likes": 1286,
-    "hf_discovery_downloads": 81736,
+    "hf_discovery_likes": 1288,
+    "hf_discovery_downloads": 79014,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "yue2-3b",
@@ -1052,7 +1052,7 @@
     "geo_restrictions": "Non-commercial research only",
     "license_notes": "Auto-audit flagged non-commercial language in the m-a-p model card. Commercial apps require a separate agreement.",
     "license_source_url": "https://huggingface.co/m-a-p/YuE2-3B/blob/main/LICENSE",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 12,
     "recommended_vram_gb": 16,
     "mac_ram_gb": 24,
@@ -1067,10 +1067,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": 3.63,
-    "hf_discovery_likes": 1244,
-    "hf_discovery_downloads": 18369,
+    "hf_discovery_likes": 1245,
+    "hf_discovery_downloads": 18467,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "supertonic-3",
@@ -1089,7 +1089,7 @@
     "geo_restrictions": "Ambiguous or missing license metadata",
     "license_notes": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'openrail'). Excluded from Commercial-Safe.",
     "license_source_url": "https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": null,
     "recommended_vram_gb": null,
     "mac_ram_gb": null,
@@ -1104,10 +1104,10 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": null,
-    "hf_discovery_likes": 1071,
-    "hf_discovery_downloads": 179993,
+    "hf_discovery_likes": 1075,
+    "hf_discovery_downloads": 190693,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "stable-video-diffusion-img2vid",
@@ -1126,7 +1126,7 @@
     "geo_restrictions": "Research-only language detected",
     "license_notes": "NEEDS REVIEW: Research-only language detected in the stabilityai model card. Verify official license file before commercial use.",
     "license_source_url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid/blob/main/LICENSE.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 8,
     "recommended_vram_gb": 12,
     "mac_ram_gb": 16,
@@ -1142,9 +1142,9 @@
     "discovered_at": "2026-12-22",
     "estimated_params_b": 1.52,
     "hf_discovery_likes": 1068,
-    "hf_discovery_downloads": 46595,
+    "hf_discovery_downloads": 47977,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "voxtral-mini-4b-realtime-2602",
@@ -1163,7 +1163,7 @@
     "geo_restrictions": "None",
     "license_notes": "Hugging Face metadata confirms permissive Apache-2.0 license for code and model weights.",
     "license_source_url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": 12,
     "recommended_vram_gb": 16,
     "mac_ram_gb": 24,
@@ -1179,46 +1179,9 @@
     "discovered_at": "2026-12-22",
     "estimated_params_b": 4.43,
     "hf_discovery_likes": 1060,
-    "hf_discovery_downloads": 1514576,
+    "hf_discovery_downloads": 1537988,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
-  },
-  {
-    "slug": "seamless-m4t-v2-large",
-    "name": "seamless-m4t-v2-large",
-    "organization": "facebook",
-    "category": "Speech-to-Text",
-    "replaces_saas": "Deepgram / AssemblyAI",
-    "summary": "SeamlessM4T is our foundational all-in-one Massively Multilingual and Multimodal Machine Translation model delivering high-quality translation for speech and text in nearly 100 languages.",
-    "github_repo": "facebookresearch/seamless_communication",
-    "huggingface_id": "facebook/seamless-m4t-v2-large",
-    "paper_url": "https://huggingface.co/facebook/seamless-m4t-v2-large",
-    "release_date": "2023-11-29",
-    "code_license": "Not verified yet",
-    "weights_license": "CC-BY-NC-4.0",
-    "commercial_status": "split_non_commercial",
-    "geo_restrictions": "Non-commercial research only",
-    "license_notes": "Auto-audit flagged non-commercial language in the facebook model card. Commercial apps require a separate agreement.",
-    "license_source_url": "https://huggingface.co/facebook/seamless-m4t-v2-large/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
-    "min_vram_gb": 8,
-    "recommended_vram_gb": 12,
-    "mac_ram_gb": 16,
-    "vram_verified": true,
-    "vram_source": "Derived from safetensors (2.31B params)",
-    "cloud_gpu_tier": "1x RTX 4060 / L4 (~$0.20/hr)",
-    "supports_comfyui": false,
-    "supports_streaming": false,
-    "supports_cloning": false,
-    "supports_synced_audio": false,
-    "languages_count": "Multilingual (92+ languages)",
-    "auto_discovered": true,
-    "discovered_at": "2026-12-22",
-    "estimated_params_b": 2.31,
-    "hf_discovery_likes": 1035,
-    "hf_discovery_downloads": 341484,
-    "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
   },
   {
     "slug": "ace-step1-5",
@@ -1237,7 +1200,7 @@
     "geo_restrictions": "None",
     "license_notes": "Hugging Face metadata confirms permissive MIT license for code and model weights.",
     "license_source_url": "https://huggingface.co/ACE-Music/Ace-Step1.5/blob/main/README.md",
-    "license_checked_at": "2026-12-27",
+    "license_checked_at": "2026-12-28",
     "min_vram_gb": null,
     "recommended_vram_gb": null,
     "mac_ram_gb": null,
@@ -1252,9 +1215,46 @@
     "auto_discovered": true,
     "discovered_at": "2026-12-22",
     "estimated_params_b": null,
-    "hf_discovery_likes": 1034,
-    "hf_discovery_downloads": 148710,
+    "hf_discovery_likes": 1037,
+    "hf_discovery_downloads": 151168,
     "first_seen_at": "2026-12-22",
-    "last_seen_at": "2026-12-27"
+    "last_seen_at": "2026-12-28"
+  },
+  {
+    "slug": "seamless-m4t-v2-large",
+    "name": "seamless-m4t-v2-large",
+    "organization": "facebook",
+    "category": "Speech-to-Text",
+    "replaces_saas": "Deepgram / AssemblyAI",
+    "summary": "SeamlessM4T is our foundational all-in-one Massively Multilingual and Multimodal Machine Translation model delivering high-quality translation for speech and text in nearly 100 languages.",
+    "github_repo": "facebookresearch/seamless_communication",
+    "huggingface_id": "facebook/seamless-m4t-v2-large",
+    "paper_url": "https://huggingface.co/facebook/seamless-m4t-v2-large",
+    "release_date": "2023-11-29",
+    "code_license": "Not verified yet",
+    "weights_license": "CC-BY-NC-4.0",
+    "commercial_status": "split_non_commercial",
+    "geo_restrictions": "Non-commercial research only",
+    "license_notes": "Auto-audit flagged non-commercial language in the facebook model card. Commercial apps require a separate agreement.",
+    "license_source_url": "https://huggingface.co/facebook/seamless-m4t-v2-large/blob/main/README.md",
+    "license_checked_at": "2026-12-28",
+    "min_vram_gb": 8,
+    "recommended_vram_gb": 12,
+    "mac_ram_gb": 16,
+    "vram_verified": true,
+    "vram_source": "Derived from safetensors (2.31B params)",
+    "cloud_gpu_tier": "1x RTX 4060 / L4 (~$0.20/hr)",
+    "supports_comfyui": false,
+    "supports_streaming": false,
+    "supports_cloning": false,
+    "supports_synced_audio": false,
+    "languages_count": "Multilingual (92+ languages)",
+    "auto_discovered": true,
+    "discovered_at": "2026-12-22",
+    "estimated_params_b": 2.31,
+    "hf_discovery_likes": 1035,
+    "hf_discovery_downloads": 331509,
+    "first_seen_at": "2026-12-22",
+    "last_seen_at": "2026-12-28"
   }
 ]

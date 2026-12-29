@@ -1,14 +1,14 @@
 {
   "meta": {
     "project": "Open Voice & Video AI Radar",
-    "run_id": "media-20261228-070359",
-    "generated_at": "2026-12-28T07:04:33.545068+00:00",
+    "run_id": "media-20261229-070453",
+    "generated_at": "2026-12-29T07:05:35.464274+00:00",
     "disclaimer": "Automated index of public open-source Voice (TTS/STT/Cloning), Video, and Music AI repositories (Hugging Face, GitHub, arXiv). License summaries are for informational convenience\u2014always verify official repository LICENSE files before commercial distribution."
   },
   "discovery_summary": {
-    "scanned_unique_repos": 157,
+    "scanned_unique_repos": 158,
     "rejected_spam_or_repackage": 11,
-    "rejected_duplicates": 18,
+    "rejected_duplicates": 17,
     "total_discovered_catalog": 34,
     "newly_added_this_run": 0
   },
@@ -20,8 +20,8 @@
     "huggingface_ok": true,
     "huggingface_200_count": 42,
     "huggingface_attempted": 42,
-    "arxiv_ok": true,
-    "arxiv_papers_count": 10
+    "arxiv_ok": false,
+    "arxiv_papers_count": 0
   },
   "stats": {
     "total_models": 41,
@@ -29,15 +29,15 @@
     "merged_variants_count": 11,
     "curated_seed_count": 18,
     "auto_discovered_count": 23,
-    "total_github_stars": 816036,
-    "total_hf_downloads_30d": 42236503,
+    "total_github_stars": 817737,
+    "total_hf_downloads_30d": 42471163,
     "commercial_safe_count": 20,
     "needs_review_count": 9,
     "geo_or_rev_cap_count": 5,
     "non_commercial_trap_count": 7,
     "comfyui_ready_count": 18,
     "consumer_16gb_count": 31,
-    "fresh_papers_count": 10
+    "fresh_papers_count": 0
   },
   "agent_status": [
     {
@@ -51,14 +51,14 @@
       "agent": "Agent 1: Media Paper Scout",
       "role": "Scouts fresh TTS, Voice Cloning, STT & Video Gen papers daily",
       "sources": "arXiv API (cs.SD \u00b7 eess.AS \u00b7 cs.CV)",
-      "output": "10 recent papers indexed",
-      "status": "healthy"
+      "output": "0 recent papers indexed",
+      "status": "degraded"
     },
     {
       "agent": "Agent 2: Repo & Hardware Analyst",
       "role": "Enriches seed + discovered models with live stats & 6-device fit",
       "sources": "GitHub API \u00b7 Hugging Face API",
-      "output": "41 families (11 merged variants) \u00b7 42,236,503 HF dl/30d",
+      "output": "41 families (11 merged variants) \u00b7 42,471,163 HF dl/30d",
       "status": "healthy"
     },
     {
@@ -116,8 +116,8 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 29332,
-          "forks": 3971,
+          "stars": 29361,
+          "forks": 3978,
           "open_issues": 405,
           "pushed_at": "2026-12-26T01:54:30Z",
           "archived": false,
@@ -128,19 +128,19 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 4601490,
-          "likes": 1995,
+          "downloads_30d": 4650094,
+          "likes": 2010,
           "url": "https://huggingface.co/ResembleAI/chatterbox",
           "verified": true
         },
-        "days_since_push": 2,
-        "momentum_score": 94.1,
-        "fetched_at": "2026-12-28T07:04:10.946025+00:00"
+        "days_since_push": 3,
+        "momentum_score": 94.2,
+        "fetched_at": "2026-12-29T07:05:16.281941+00:00"
       },
       "license_source_url": "https://huggingface.co/ResembleAI/chatterbox/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "APPROVED",
-      "qa_evidence": "GitHub 29,332\u2605 \u00b7 HF 4,601,490 dl/30d \u00b7 SPDX=MIT",
+      "qa_evidence": "GitHub 29,361\u2605 \u00b7 HF 4,650,094 dl/30d \u00b7 SPDX=MIT",
       "variants": []
     },
     {
@@ -160,7 +160,7 @@
       "geo_restrictions": "Revenue / MAU or Territory Cap (see card)",
       "license_notes": "Custom community license detected (k2-fsa Community License). Verify territory and revenue/MAU caps in the official LICENSE file.",
       "license_source_url": "https://huggingface.co/k2-fsa/OmniVoice/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": 4,
       "recommended_vram_gb": 8,
       "mac_ram_gb": 16,
@@ -175,10 +175,10 @@
       "auto_discovered": true,
       "discovered_at": "2026-12-22",
       "estimated_params_b": 0.61,
-      "hf_discovery_likes": 1851,
-      "hf_discovery_downloads": 2664980,
+      "hf_discovery_likes": 1863,
+      "hf_discovery_downloads": 2610342,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "cloud",
         "mac16": "tight",
@@ -190,9 +190,9 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 18865,
-          "forks": 2780,
-          "open_issues": 85,
+          "stars": 18890,
+          "forks": 2788,
+          "open_issues": 84,
           "pushed_at": "2026-12-21T23:30:31Z",
           "archived": false,
           "detected_spdx": "Apache-2.0",
@@ -202,17 +202,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 2664980,
-          "likes": 1851,
+          "downloads_30d": 2610342,
+          "likes": 1863,
           "url": "https://huggingface.co/k2-fsa/OmniVoice",
           "verified": true
         },
-        "days_since_push": 6,
+        "days_since_push": 7,
         "momentum_score": 91.0,
-        "fetched_at": "2026-12-28T07:04:22.691020+00:00"
+        "fetched_at": "2026-12-29T07:05:26.503073+00:00"
       },
       "qa_verdict": "FLAGGED_GEO_OR_REV_CAP",
-      "qa_evidence": "GitHub 18,865\u2605 \u00b7 HF 2,664,980 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0 \u00b7 Terms: Revenue / MAU or Territory Cap (see card)",
+      "qa_evidence": "GitHub 18,890\u2605 \u00b7 HF 2,610,342 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0 \u00b7 Terms: Revenue / MAU or Territory Cap (see card)",
       "variants": []
     },
     {
@@ -254,8 +254,8 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 11869,
-          "forks": 1332,
+          "stars": 11893,
+          "forks": 1336,
           "open_issues": 112,
           "pushed_at": "2026-12-27T23:47:12Z",
           "archived": false,
@@ -266,19 +266,19 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 4368132,
-          "likes": 2475,
+          "downloads_30d": 4552057,
+          "likes": 2489,
           "url": "https://huggingface.co/Lightricks/LTX-Video",
           "verified": true
         },
-        "days_since_push": 0,
-        "momentum_score": 89.9,
-        "fetched_at": "2026-12-28T07:04:17.305467+00:00"
+        "days_since_push": 1,
+        "momentum_score": 90.0,
+        "fetched_at": "2026-12-29T07:05:22.237421+00:00"
       },
       "license_source_url": "https://huggingface.co/Lightricks/LTX-Video/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "FLAGGED_GEO_OR_REV_CAP",
-      "qa_evidence": "GitHub 11,869\u2605 \u00b7 HF 4,368,132 dl/30d \u00b7 SPDX=Apache-2.0 \u00b7 Terms: US & EU allowed; commercial cap >= $10M ARR",
+      "qa_evidence": "GitHub 11,893\u2605 \u00b7 HF 4,552,057 dl/30d \u00b7 SPDX=Apache-2.0 \u00b7 Terms: US & EU allowed; commercial cap >= $10M ARR",
       "variants": [
         {
           "slug": "ltx-2-5",
@@ -289,12 +289,12 @@
           "code_license": "Not verified yet",
           "weights_license": "Not verified yet",
           "license_source_url": "https://huggingface.co/Lightricks/LTX-2.5/blob/main/README.md",
-          "license_checked_at": "2026-12-28",
+          "license_checked_at": "2026-12-29",
           "min_vram_gb": null,
           "recommended_vram_gb": null,
           "mac_ram_gb": null,
           "vram_verified": false,
-          "downloads_30d": 3776294,
+          "downloads_30d": 3805272,
           "stars": 0
         },
         {
@@ -306,13 +306,13 @@
           "code_license": "Not verified yet",
           "weights_license": "Not verified yet",
           "license_source_url": "https://huggingface.co/Lightricks/LTX-2.3/blob/main/README.md",
-          "license_checked_at": "2026-12-28",
+          "license_checked_at": "2026-12-29",
           "min_vram_gb": null,
           "recommended_vram_gb": null,
           "mac_ram_gb": null,
           "vram_verified": false,
-          "downloads_30d": 1721138,
-          "stars": 10836
+          "downloads_30d": 1790580,
+          "stars": 10854
         }
       ]
     },
@@ -355,10 +355,10 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 15835,
-          "forks": 2335,
-          "open_issues": 82,
-          "pushed_at": "2026-12-26T14:58:03Z",
+          "stars": 15836,
+          "forks": 2338,
+          "open_issues": 83,
+          "pushed_at": "2026-12-29T06:52:09Z",
           "archived": false,
           "detected_spdx": "MIT",
           "html_url": "https://github.com/SWivid/F5-TTS",
@@ -367,19 +367,19 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 1133074,
+          "downloads_30d": 1138541,
           "likes": 1235,
           "url": "https://huggingface.co/SWivid/F5-TTS",
           "verified": true
         },
-        "days_since_push": 1,
+        "days_since_push": 0,
         "momentum_score": 88.9,
-        "fetched_at": "2026-12-28T07:04:12.847525+00:00"
+        "fetched_at": "2026-12-29T07:05:18.156128+00:00"
       },
       "license_source_url": "https://huggingface.co/SWivid/F5-TTS/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "FLAGGED_LICENSE_TRAP",
-      "qa_evidence": "GitHub 15,835\u2605 \u00b7 HF 1,133,074 dl/30d \u00b7 SPDX=MIT \u00b7 Non-commercial weights warning attached",
+      "qa_evidence": "GitHub 15,836\u2605 \u00b7 HF 1,138,541 dl/30d \u00b7 SPDX=MIT \u00b7 Non-commercial weights warning attached",
       "variants": []
     },
     {
@@ -399,7 +399,7 @@
       "geo_restrictions": "None",
       "license_notes": "Hugging Face metadata confirms permissive MIT license for code and model weights.",
       "license_source_url": "https://huggingface.co/openai/whisper-large-v3-turbo/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": 4,
       "recommended_vram_gb": 8,
       "mac_ram_gb": 16,
@@ -414,10 +414,10 @@
       "auto_discovered": true,
       "discovered_at": "2026-12-22",
       "estimated_params_b": 0.81,
-      "hf_discovery_likes": 3579,
-      "hf_discovery_downloads": 4742717,
+      "hf_discovery_likes": 3602,
+      "hf_discovery_downloads": 4780634,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "cloud",
         "mac16": "tight",
@@ -429,9 +429,9 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 116518,
-          "forks": 14130,
-          "open_issues": 233,
+          "stars": 116734,
+          "forks": 14175,
+          "open_issues": 241,
           "pushed_at": "2026-08-31T17:19:19Z",
           "archived": false,
           "detected_spdx": "MIT",
@@ -441,17 +441,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 4742717,
-          "likes": 3579,
+          "downloads_30d": 4780634,
+          "likes": 3602,
           "url": "https://huggingface.co/openai/whisper-large-v3-turbo",
           "verified": true
         },
-        "days_since_push": 118,
+        "days_since_push": 119,
         "momentum_score": 87.1,
-        "fetched_at": "2026-12-28T07:04:19.899728+00:00"
+        "fetched_at": "2026-12-29T07:05:24.385142+00:00"
       },
       "qa_verdict": "APPROVED",
-      "qa_evidence": "GitHub 116,518\u2605 \u00b7 HF 4,742,717 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT",
+      "qa_evidence": "GitHub 116,734\u2605 \u00b7 HF 4,780,634 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT",
       "variants": [
         {
           "slug": "whisper-large-v3",
@@ -462,87 +462,15 @@
           "code_license": "Apache-2.0",
           "weights_license": "Apache-2.0",
           "license_source_url": "https://huggingface.co/openai/whisper-large-v3/blob/main/README.md",
-          "license_checked_at": "2026-12-28",
+          "license_checked_at": "2026-12-29",
           "min_vram_gb": 8,
           "recommended_vram_gb": 12,
           "mac_ram_gb": 16,
           "vram_verified": true,
-          "downloads_30d": 2946840,
+          "downloads_30d": 2920084,
           "stars": 0
         }
       ]
-    },
-    {
-      "slug": "ace-step1-5",
-      "name": "Ace-Step1.5",
-      "organization": "ACE-Music",
-      "category": "Music & Audio Gen",
-      "replaces_saas": "Suno / Udio / ElevenLabs SFX",
-      "summary": "\ud83d\ude80 ACE-Step v1.5 is a highly efficient open-source music foundation model designed to bring commercial-grade music generation to consumer hardware.",
-      "github_repo": "ace-step/ACE-Step-1.5",
-      "huggingface_id": "ACE-Music/Ace-Step1.5",
-      "paper_url": "https://arxiv.org/abs/2602.00744",
-      "release_date": "2026-01-23",
-      "code_license": "MIT",
-      "weights_license": "MIT",
-      "commercial_status": "commercial_safe",
-      "geo_restrictions": "None",
-      "license_notes": "Hugging Face metadata confirms permissive MIT license for code and model weights.",
-      "license_source_url": "https://huggingface.co/ACE-Music/Ace-Step1.5/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
-      "min_vram_gb": null,
-      "recommended_vram_gb": null,
-      "mac_ram_gb": null,
-      "vram_verified": false,
-      "vram_source": "Not verified yet",
-      "cloud_gpu_tier": "Not verified yet",
-      "supports_comfyui": false,
-      "supports_streaming": false,
-      "supports_cloning": false,
-      "supports_synced_audio": false,
-      "languages_count": "Not verified yet",
-      "auto_discovered": true,
-      "discovered_at": "2026-12-22",
-      "estimated_params_b": null,
-      "hf_discovery_likes": 1037,
-      "hf_discovery_downloads": 151168,
-      "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
-      "hardware_fit": {
-        "cpu": "unknown",
-        "mac16": "unknown",
-        "mac32": "unknown",
-        "rtx8": "unknown",
-        "rtx16": "unknown",
-        "rtx24": "unknown"
-      },
-      "live_metrics": {
-        "github": {
-          "http_status": 200,
-          "stars": 16819,
-          "forks": 2245,
-          "open_issues": 187,
-          "pushed_at": "2026-12-14T01:33:06Z",
-          "archived": false,
-          "detected_spdx": "MIT",
-          "html_url": "https://github.com/ACE-Music/ACE-Step-1.5",
-          "used_cache_fallback": false,
-          "verified": true
-        },
-        "huggingface": {
-          "http_status": 200,
-          "downloads_30d": 151168,
-          "likes": 1037,
-          "url": "https://huggingface.co/ACE-Music/Ace-Step1.5",
-          "verified": true
-        },
-        "days_since_push": 14,
-        "momentum_score": 86.6,
-        "fetched_at": "2026-12-28T07:04:32.896256+00:00"
-      },
-      "qa_verdict": "APPROVED",
-      "qa_evidence": "GitHub 16,819\u2605 \u00b7 HF 151,168 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT",
-      "variants": []
     },
     {
       "slug": "drama-3",
@@ -561,7 +489,7 @@
       "geo_restrictions": "Revenue / MAU or Territory Cap (see card)",
       "license_notes": "Custom community license detected (fishaudio Community License). Verify territory and revenue/MAU caps in the official LICENSE file.",
       "license_source_url": "https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": 24,
       "recommended_vram_gb": 32,
       "mac_ram_gb": 32,
@@ -576,10 +504,10 @@
       "auto_discovered": true,
       "discovered_at": "2026-12-22",
       "estimated_params_b": 35.9,
-      "hf_discovery_likes": 1475,
-      "hf_discovery_downloads": 190876,
+      "hf_discovery_likes": 1497,
+      "hf_discovery_downloads": 191246,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "cloud",
         "mac16": "cloud",
@@ -591,9 +519,9 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 34391,
+          "stars": 34407,
           "forks": 3014,
-          "open_issues": 33,
+          "open_issues": 32,
           "pushed_at": "2026-12-07T20:06:15Z",
           "archived": false,
           "detected_spdx": "NOASSERTION",
@@ -603,17 +531,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 190876,
-          "likes": 1475,
+          "downloads_30d": 191246,
+          "likes": 1497,
           "url": "https://huggingface.co/fishaudio/drama-3",
           "verified": true
         },
-        "days_since_push": 20,
+        "days_since_push": 21,
         "momentum_score": 86.2,
-        "fetched_at": "2026-12-28T07:04:27.812080+00:00"
+        "fetched_at": "2026-12-29T07:05:30.846669+00:00"
       },
       "qa_verdict": "FLAGGED_GEO_OR_REV_CAP",
-      "qa_evidence": "GitHub 34,391\u2605 \u00b7 HF 190,876 dl/30d \u00b7 Auto-discovered via HF \u00b7 Terms: Revenue / MAU or Territory Cap (see card)",
+      "qa_evidence": "GitHub 34,407\u2605 \u00b7 HF 191,246 dl/30d \u00b7 Auto-discovered via HF \u00b7 Terms: Revenue / MAU or Territory Cap (see card)",
       "variants": []
     },
     {
@@ -633,7 +561,7 @@
       "geo_restrictions": "None",
       "license_notes": "Hugging Face metadata confirms permissive Apache-2.0 license for code and model weights.",
       "license_source_url": "https://huggingface.co/openbmb/VoxCPM2/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": 8,
       "recommended_vram_gb": 12,
       "mac_ram_gb": 16,
@@ -648,10 +576,10 @@
       "auto_discovered": true,
       "discovered_at": "2026-12-22",
       "estimated_params_b": 2.29,
-      "hf_discovery_likes": 1402,
-      "hf_discovery_downloads": 1520991,
+      "hf_discovery_likes": 1430,
+      "hf_discovery_downloads": 1534913,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "cloud",
         "mac16": "tight",
@@ -663,9 +591,9 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 44920,
-          "forks": 5119,
-          "open_issues": 206,
+          "stars": 45692,
+          "forks": 5199,
+          "open_issues": 207,
           "pushed_at": "2026-11-09T07:36:59Z",
           "archived": false,
           "detected_spdx": "Apache-2.0",
@@ -675,17 +603,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 1520991,
-          "likes": 1402,
+          "downloads_30d": 1534913,
+          "likes": 1430,
           "url": "https://huggingface.co/openbmb/VoxCPM2",
           "verified": true
         },
-        "days_since_push": 48,
+        "days_since_push": 49,
         "momentum_score": 85.6,
-        "fetched_at": "2026-12-28T07:04:28.561220+00:00"
+        "fetched_at": "2026-12-29T07:05:31.318254+00:00"
       },
       "qa_verdict": "APPROVED",
-      "qa_evidence": "GitHub 44,920\u2605 \u00b7 HF 1,520,991 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0",
+      "qa_evidence": "GitHub 45,692\u2605 \u00b7 HF 1,534,913 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0",
       "variants": []
     },
     {
@@ -705,7 +633,7 @@
       "geo_restrictions": "None",
       "license_notes": "Hugging Face metadata confirms permissive MIT license for code and model weights.",
       "license_source_url": "https://huggingface.co/microsoft/VibeVoice-ASR/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": 24,
       "recommended_vram_gb": 32,
       "mac_ram_gb": 32,
@@ -721,9 +649,9 @@
       "discovered_at": "2026-12-22",
       "estimated_params_b": 8.67,
       "hf_discovery_likes": 1329,
-      "hf_discovery_downloads": 735720,
+      "hf_discovery_downloads": 739014,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "cloud",
         "mac16": "cloud",
@@ -735,9 +663,9 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 57956,
-          "forks": 6548,
-          "open_issues": 210,
+          "stars": 57968,
+          "forks": 6545,
+          "open_issues": 209,
           "pushed_at": "2026-10-08T05:29:29Z",
           "archived": false,
           "detected_spdx": "MIT",
@@ -747,17 +675,89 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 735720,
+          "downloads_30d": 739014,
           "likes": 1329,
           "url": "https://huggingface.co/microsoft/VibeVoice-ASR",
           "verified": true
         },
-        "days_since_push": 81,
+        "days_since_push": 82,
         "momentum_score": 84.8,
-        "fetched_at": "2026-12-28T07:04:29.799717+00:00"
+        "fetched_at": "2026-12-29T07:05:32.276146+00:00"
       },
       "qa_verdict": "APPROVED",
-      "qa_evidence": "GitHub 57,956\u2605 \u00b7 HF 735,720 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT",
+      "qa_evidence": "GitHub 57,968\u2605 \u00b7 HF 739,014 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT",
+      "variants": []
+    },
+    {
+      "slug": "ace-step1-5",
+      "name": "Ace-Step1.5",
+      "organization": "ACE-Music",
+      "category": "Music & Audio Gen",
+      "replaces_saas": "Suno / Udio / ElevenLabs SFX",
+      "summary": "\ud83d\ude80 ACE-Step v1.5 is a highly efficient open-source music foundation model designed to bring commercial-grade music generation to consumer hardware.",
+      "github_repo": "ace-step/ACE-Step-1.5",
+      "huggingface_id": "ACE-Music/Ace-Step1.5",
+      "paper_url": "https://arxiv.org/abs/2602.00744",
+      "release_date": "2026-01-23",
+      "code_license": "MIT",
+      "weights_license": "MIT",
+      "commercial_status": "commercial_safe",
+      "geo_restrictions": "None",
+      "license_notes": "Hugging Face metadata confirms permissive MIT license for code and model weights.",
+      "license_source_url": "https://huggingface.co/ACE-Music/Ace-Step1.5/blob/main/README.md",
+      "license_checked_at": "2026-12-29",
+      "min_vram_gb": null,
+      "recommended_vram_gb": null,
+      "mac_ram_gb": null,
+      "vram_verified": false,
+      "vram_source": "Not verified yet",
+      "cloud_gpu_tier": "Not verified yet",
+      "supports_comfyui": false,
+      "supports_streaming": false,
+      "supports_cloning": false,
+      "supports_synced_audio": false,
+      "languages_count": "Not verified yet",
+      "auto_discovered": true,
+      "discovered_at": "2026-12-22",
+      "estimated_params_b": null,
+      "hf_discovery_likes": 1040,
+      "hf_discovery_downloads": 154652,
+      "first_seen_at": "2026-12-22",
+      "last_seen_at": "2026-12-29",
+      "hardware_fit": {
+        "cpu": "unknown",
+        "mac16": "unknown",
+        "mac32": "unknown",
+        "rtx8": "unknown",
+        "rtx16": "unknown",
+        "rtx24": "unknown"
+      },
+      "live_metrics": {
+        "github": {
+          "http_status": 200,
+          "stars": 16898,
+          "forks": 2256,
+          "open_issues": 189,
+          "pushed_at": "2026-12-14T01:33:06Z",
+          "archived": false,
+          "detected_spdx": "MIT",
+          "html_url": "https://github.com/ACE-Music/ACE-Step-1.5",
+          "used_cache_fallback": false,
+          "verified": true
+        },
+        "huggingface": {
+          "http_status": 200,
+          "downloads_30d": 154652,
+          "likes": 1040,
+          "url": "https://huggingface.co/ACE-Music/Ace-Step1.5",
+          "verified": true
+        },
+        "days_since_push": 15,
+        "momentum_score": 82.7,
+        "fetched_at": "2026-12-29T07:05:34.916283+00:00"
+      },
+      "qa_verdict": "APPROVED",
+      "qa_evidence": "GitHub 16,898\u2605 \u00b7 HF 154,652 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT",
       "variants": []
     },
     {
@@ -777,7 +777,7 @@
       "geo_restrictions": "Review model card caveats",
       "license_notes": "NEEDS REVIEW: Model card contains research-only or non-commercial caveat language despite MIT metadata tag. Excluded from Commercial-Safe until verified.",
       "license_source_url": "https://huggingface.co/microsoft/VibeVoice-1.5B/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": 8,
       "recommended_vram_gb": 12,
       "mac_ram_gb": 16,
@@ -792,10 +792,10 @@
       "auto_discovered": true,
       "discovered_at": "2026-12-22",
       "estimated_params_b": 2.7,
-      "hf_discovery_likes": 2526,
-      "hf_discovery_downloads": 46737,
+      "hf_discovery_likes": 2527,
+      "hf_discovery_downloads": 46220,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "cloud",
         "mac16": "tight",
@@ -807,9 +807,9 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 57956,
-          "forks": 6548,
-          "open_issues": 210,
+          "stars": 57968,
+          "forks": 6545,
+          "open_issues": 209,
           "pushed_at": "2026-10-08T05:29:29Z",
           "archived": false,
           "detected_spdx": "MIT",
@@ -819,17 +819,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 46737,
-          "likes": 2526,
+          "downloads_30d": 46220,
+          "likes": 2527,
           "url": "https://huggingface.co/microsoft/VibeVoice-1.5B",
           "verified": true
         },
-        "days_since_push": 81,
-        "momentum_score": 81.4,
-        "fetched_at": "2026-12-28T07:04:21.171609+00:00"
+        "days_since_push": 82,
+        "momentum_score": 81.3,
+        "fetched_at": "2026-12-29T07:05:25.380266+00:00"
       },
       "qa_verdict": "NEEDS_REVIEW",
-      "qa_evidence": "GitHub 57,956\u2605 \u00b7 HF 46,737 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Excluded from Commercial-Safe filter",
+      "qa_evidence": "GitHub 57,968\u2605 \u00b7 HF 46,220 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Excluded from Commercial-Safe filter",
       "variants": [
         {
           "slug": "vibevoice-realtime-0-5b",
@@ -840,13 +840,13 @@
           "code_license": "MIT",
           "weights_license": "MIT",
           "license_source_url": "https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B/blob/main/README.md",
-          "license_checked_at": "2026-12-28",
+          "license_checked_at": "2026-12-29",
           "min_vram_gb": 4,
           "recommended_vram_gb": 8,
           "mac_ram_gb": 16,
           "vram_verified": true,
-          "downloads_30d": 52126,
-          "stars": 57956
+          "downloads_30d": 52254,
+          "stars": 57968
         }
       ]
     },
@@ -867,7 +867,7 @@
       "geo_restrictions": "Non-commercial research only",
       "license_notes": "Auto-audit flagged non-commercial language in the facebook model card. Commercial apps require a separate agreement.",
       "license_source_url": "https://huggingface.co/facebook/seamless-m4t-v2-large/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": 8,
       "recommended_vram_gb": 12,
       "mac_ram_gb": 16,
@@ -882,10 +882,10 @@
       "auto_discovered": true,
       "discovered_at": "2026-12-22",
       "estimated_params_b": 2.31,
-      "hf_discovery_likes": 1035,
-      "hf_discovery_downloads": 331509,
+      "hf_discovery_likes": 1036,
+      "hf_discovery_downloads": 323074,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "cloud",
         "mac16": "tight",
@@ -909,17 +909,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 331509,
-          "likes": 1035,
+          "downloads_30d": 323074,
+          "likes": 1036,
           "url": "https://huggingface.co/facebook/seamless-m4t-v2-large",
           "verified": true
         },
-        "days_since_push": 20,
+        "days_since_push": 21,
         "momentum_score": 81.2,
-        "fetched_at": "2026-12-28T07:04:33.463810+00:00"
+        "fetched_at": "2026-12-29T07:05:35.383109+00:00"
       },
       "qa_verdict": "FLAGGED_LICENSE_TRAP",
-      "qa_evidence": "GitHub 11,929\u2605 \u00b7 HF 331,509 dl/30d \u00b7 Auto-discovered via HF \u00b7 Non-commercial weights warning attached",
+      "qa_evidence": "GitHub 11,929\u2605 \u00b7 HF 323,074 dl/30d \u00b7 Auto-discovered via HF \u00b7 Non-commercial weights warning attached",
       "variants": []
     },
     {
@@ -961,8 +961,8 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 11124,
-          "forks": 1304,
+          "stars": 11173,
+          "forks": 1308,
           "open_issues": 241,
           "pushed_at": "2025-08-06T22:28:53Z",
           "archived": false,
@@ -973,19 +973,19 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 13963636,
-          "likes": 7622,
+          "downloads_30d": 13996188,
+          "likes": 7647,
           "url": "https://huggingface.co/hexgrad/Kokoro-82M",
           "verified": true
         },
-        "days_since_push": 508,
+        "days_since_push": 509,
         "momentum_score": 79.1,
-        "fetched_at": "2026-12-28T07:04:10.317507+00:00"
+        "fetched_at": "2026-12-29T07:05:15.843644+00:00"
       },
       "license_source_url": "https://huggingface.co/hexgrad/Kokoro-82M/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "WARNING_STALE",
-      "qa_evidence": "GitHub 11,124\u2605 \u00b7 HF 13,963,636 dl/30d \u00b7 SPDX=Apache-2.0 \u00b7 Inactive (508d since push)",
+      "qa_evidence": "GitHub 11,173\u2605 \u00b7 HF 13,996,188 dl/30d \u00b7 SPDX=Apache-2.0 \u00b7 Inactive (509d since push)",
       "variants": []
     },
     {
@@ -1005,7 +1005,7 @@
       "geo_restrictions": "Ambiguous or missing license metadata",
       "license_notes": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'other'). Excluded from Commercial-Safe.",
       "license_source_url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": null,
       "recommended_vram_gb": null,
       "mac_ram_gb": null,
@@ -1020,10 +1020,10 @@
       "auto_discovered": true,
       "discovered_at": "2026-12-22",
       "estimated_params_b": null,
-      "hf_discovery_likes": 1531,
-      "hf_discovery_downloads": 18660,
+      "hf_discovery_likes": 1583,
+      "hf_discovery_downloads": 19621,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "unknown",
         "mac16": "unknown",
@@ -1035,10 +1035,10 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 8418,
-          "forks": 451,
-          "open_issues": 56,
-          "pushed_at": "2026-12-28T05:49:31Z",
+          "stars": 8529,
+          "forks": 470,
+          "open_issues": 62,
+          "pushed_at": "2026-12-29T07:03:35Z",
           "archived": false,
           "detected_spdx": "Apache-2.0",
           "html_url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
@@ -1047,17 +1047,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 18660,
-          "likes": 1531,
+          "downloads_30d": 19621,
+          "likes": 1583,
           "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
           "verified": true
         },
         "days_since_push": 0,
-        "momentum_score": 78.7,
-        "fetched_at": "2026-12-28T07:04:27.287139+00:00"
+        "momentum_score": 78.9,
+        "fetched_at": "2026-12-29T07:05:29.359100+00:00"
       },
       "qa_verdict": "NEEDS_REVIEW",
-      "qa_evidence": "GitHub 8,418\u2605 \u00b7 HF 18,660 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0 \u00b7 Excluded from Commercial-Safe filter",
+      "qa_evidence": "GitHub 8,529\u2605 \u00b7 HF 19,621 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0 \u00b7 Excluded from Commercial-Safe filter",
       "variants": []
     },
     {
@@ -1077,7 +1077,7 @@
       "geo_restrictions": "Ambiguous or missing license metadata",
       "license_notes": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'openrail'). Excluded from Commercial-Safe.",
       "license_source_url": "https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": null,
       "recommended_vram_gb": null,
       "mac_ram_gb": null,
@@ -1093,9 +1093,9 @@
       "discovered_at": "2026-12-22",
       "estimated_params_b": null,
       "hf_discovery_likes": 1075,
-      "hf_discovery_downloads": 190693,
+      "hf_discovery_downloads": 203485,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "unknown",
         "mac16": "unknown",
@@ -1107,7 +1107,7 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 13753,
+          "stars": 13752,
           "forks": 1613,
           "open_issues": 131,
           "pushed_at": "2026-09-09T06:54:13Z",
@@ -1119,17 +1119,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 190693,
+          "downloads_30d": 203485,
           "likes": 1075,
           "url": "https://huggingface.co/Supertone/supertonic-3",
           "verified": true
         },
-        "days_since_push": 110,
-        "momentum_score": 77.6,
-        "fetched_at": "2026-12-28T07:04:31.422101+00:00"
+        "days_since_push": 111,
+        "momentum_score": 77.7,
+        "fetched_at": "2026-12-29T07:05:33.652362+00:00"
       },
       "qa_verdict": "NEEDS_REVIEW",
-      "qa_evidence": "GitHub 13,753\u2605 \u00b7 HF 190,693 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Excluded from Commercial-Safe filter",
+      "qa_evidence": "GitHub 13,752\u2605 \u00b7 HF 203,485 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Excluded from Commercial-Safe filter",
       "variants": []
     },
     {
@@ -1171,9 +1171,9 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 21139,
-          "forks": 3045,
-          "open_issues": 402,
+          "stars": 21347,
+          "forks": 3069,
+          "open_issues": 403,
           "pushed_at": "2026-09-21T06:16:22Z",
           "archived": false,
           "detected_spdx": "Apache-2.0",
@@ -1183,19 +1183,19 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 8233,
+          "downloads_30d": 8243,
           "likes": 702,
           "url": "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B",
           "verified": true
         },
-        "days_since_push": 98,
+        "days_since_push": 99,
         "momentum_score": 76.5,
-        "fetched_at": "2026-12-28T07:04:16.668942+00:00"
+        "fetched_at": "2026-12-29T07:05:21.786759+00:00"
       },
       "license_source_url": "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "APPROVED",
-      "qa_evidence": "GitHub 21,139\u2605 \u00b7 HF 8,233 dl/30d \u00b7 SPDX=Apache-2.0",
+      "qa_evidence": "GitHub 21,347\u2605 \u00b7 HF 8,243 dl/30d \u00b7 SPDX=Apache-2.0",
       "variants": [
         {
           "slug": "wan2-1-t2v-14b",
@@ -1206,13 +1206,13 @@
           "code_license": "Apache-2.0",
           "weights_license": "Apache-2.0",
           "license_source_url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-14B/blob/main/LICENSE.txt",
-          "license_checked_at": "2026-12-28",
+          "license_checked_at": "2026-12-29",
           "min_vram_gb": 16,
           "recommended_vram_gb": 24,
           "mac_ram_gb": 32,
           "vram_verified": true,
-          "downloads_30d": 195504,
-          "stars": 17840
+          "downloads_30d": 197452,
+          "stars": 17849
         },
         {
           "slug": "wan2-2-ti2v-5b",
@@ -1223,13 +1223,13 @@
           "code_license": "Apache-2.0",
           "weights_license": "Apache-2.0",
           "license_source_url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/README.md",
-          "license_checked_at": "2026-12-28",
+          "license_checked_at": "2026-12-29",
           "min_vram_gb": 12,
           "recommended_vram_gb": 16,
           "mac_ram_gb": 24,
           "vram_verified": true,
-          "downloads_30d": 23937,
-          "stars": 21139
+          "downloads_30d": 24468,
+          "stars": 21347
         }
       ]
     },
@@ -1272,8 +1272,8 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 12997,
-          "forks": 1455,
+          "stars": 13009,
+          "forks": 1456,
           "open_issues": 195,
           "pushed_at": "2026-10-08T08:57:37Z",
           "archived": false,
@@ -1284,19 +1284,19 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 18039,
-          "likes": 2387,
+          "downloads_30d": 18018,
+          "likes": 2390,
           "url": "https://huggingface.co/tencent/HunyuanVideo",
           "verified": true
         },
-        "days_since_push": 80,
+        "days_since_push": 81,
         "momentum_score": 74.3,
-        "fetched_at": "2026-12-28T07:04:17.845155+00:00"
+        "fetched_at": "2026-12-29T07:05:22.685454+00:00"
       },
       "license_source_url": "https://huggingface.co/tencent/HunyuanVideo/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "FLAGGED_GEO_OR_REV_CAP",
-      "qa_evidence": "GitHub 12,997\u2605 \u00b7 HF 18,039 dl/30d \u00b7 Terms: Excludes EU, UK & South Korea; 100M MAU cap",
+      "qa_evidence": "GitHub 13,009\u2605 \u00b7 HF 18,018 dl/30d \u00b7 Terms: Excludes EU, UK & South Korea; 100M MAU cap",
       "variants": []
     },
     {
@@ -1338,9 +1338,9 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 27887,
-          "forks": 2484,
-          "open_issues": 62,
+          "stars": 27928,
+          "forks": 2492,
+          "open_issues": 65,
           "pushed_at": "2026-12-21T12:13:34Z",
           "archived": false,
           "detected_spdx": "MIT",
@@ -1355,14 +1355,14 @@
           "url": null,
           "verified": false
         },
-        "days_since_push": 6,
+        "days_since_push": 7,
         "momentum_score": 74.2,
-        "fetched_at": "2026-12-28T07:04:15.157802+00:00"
+        "fetched_at": "2026-12-29T07:05:20.349532+00:00"
       },
       "license_source_url": "https://github.com/SYSTRAN/faster-whisper/blob/HEAD/LICENSE",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "APPROVED",
-      "qa_evidence": "GitHub 27,887\u2605 \u00b7 SPDX=MIT",
+      "qa_evidence": "GitHub 27,928\u2605 \u00b7 SPDX=MIT",
       "variants": []
     },
     {
@@ -1382,7 +1382,7 @@
       "geo_restrictions": "Non-commercial research only",
       "license_notes": "Auto-audit flagged non-commercial language in the 2Noise model card. Commercial apps require a separate agreement.",
       "license_source_url": "https://huggingface.co/2Noise/ChatTTS/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": null,
       "recommended_vram_gb": null,
       "mac_ram_gb": null,
@@ -1398,9 +1398,9 @@
       "discovered_at": "2026-12-22",
       "estimated_params_b": null,
       "hf_discovery_likes": 1674,
-      "hf_discovery_downloads": 4334,
+      "hf_discovery_downloads": 3694,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "unknown",
         "mac16": "unknown",
@@ -1412,8 +1412,8 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 40229,
-          "forks": 4255,
+          "stars": 40231,
+          "forks": 4256,
           "open_issues": 62,
           "pushed_at": "2026-04-10T16:33:48Z",
           "archived": false,
@@ -1424,17 +1424,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 4334,
+          "downloads_30d": 3694,
           "likes": 1674,
           "url": "https://huggingface.co/2Noise/ChatTTS",
           "verified": true
         },
-        "days_since_push": 261,
-        "momentum_score": 74.0,
-        "fetched_at": "2026-12-28T07:04:23.239640+00:00"
+        "days_since_push": 262,
+        "momentum_score": 73.8,
+        "fetched_at": "2026-12-29T07:05:26.955885+00:00"
       },
       "qa_verdict": "FLAGGED_LICENSE_TRAP",
-      "qa_evidence": "GitHub 40,229\u2605 \u00b7 HF 4,334 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=AGPL-3.0 \u00b7 Non-commercial weights warning attached",
+      "qa_evidence": "GitHub 40,231\u2605 \u00b7 HF 3,694 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=AGPL-3.0 \u00b7 Non-commercial weights warning attached",
       "variants": []
     },
     {
@@ -1454,7 +1454,7 @@
       "geo_restrictions": "Non-commercial research only",
       "license_notes": "Auto-audit flagged non-commercial language in the stabilityai model card. Commercial apps require a separate agreement.",
       "license_source_url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt/blob/main/LICENSE.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": 8,
       "recommended_vram_gb": 12,
       "mac_ram_gb": 16,
@@ -1470,9 +1470,9 @@
       "discovered_at": "2026-12-22",
       "estimated_params_b": 1.52,
       "hf_discovery_likes": 3429,
-      "hf_discovery_downloads": 80052,
+      "hf_discovery_downloads": 81440,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "cloud",
         "mac16": "tight",
@@ -1496,17 +1496,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 80052,
+          "downloads_30d": 81440,
           "likes": 3429,
           "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt",
           "verified": true
         },
-        "days_since_push": 376,
+        "days_since_push": 377,
         "momentum_score": 72.5,
-        "fetched_at": "2026-12-28T07:04:20.438510+00:00"
+        "fetched_at": "2026-12-29T07:05:24.838294+00:00"
       },
       "qa_verdict": "FLAGGED_LICENSE_TRAP",
-      "qa_evidence": "GitHub 27,387\u2605 \u00b7 HF 80,052 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Non-commercial weights warning attached",
+      "qa_evidence": "GitHub 27,387\u2605 \u00b7 HF 81,440 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Non-commercial weights warning attached",
       "variants": [
         {
           "slug": "stable-video-diffusion-img2vid",
@@ -1517,12 +1517,12 @@
           "code_license": "Not verified yet",
           "weights_license": "Research Only (Check Card)",
           "license_source_url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid/blob/main/LICENSE.md",
-          "license_checked_at": "2026-12-28",
+          "license_checked_at": "2026-12-29",
           "min_vram_gb": 8,
           "recommended_vram_gb": 12,
           "mac_ram_gb": 16,
           "vram_verified": true,
-          "downloads_30d": 47977,
+          "downloads_30d": 48793,
           "stars": 27387
         }
       ]
@@ -1544,7 +1544,7 @@
       "geo_restrictions": "Review model card caveats",
       "license_notes": "NEEDS REVIEW: Model card contains research-only or non-commercial caveat language despite MIT metadata tag. Excluded from Commercial-Safe until verified.",
       "license_source_url": "https://huggingface.co/suno/bark/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": null,
       "recommended_vram_gb": null,
       "mac_ram_gb": null,
@@ -1560,9 +1560,9 @@
       "discovered_at": "2026-12-22",
       "estimated_params_b": null,
       "hf_discovery_likes": 1583,
-      "hf_discovery_downloads": 11092,
+      "hf_discovery_downloads": 11089,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "unknown",
         "mac16": "unknown",
@@ -1574,8 +1574,8 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 39421,
-          "forks": 4649,
+          "stars": 39422,
+          "forks": 4651,
           "open_issues": 270,
           "pushed_at": "2024-08-19T07:45:36Z",
           "archived": false,
@@ -1586,17 +1586,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 11092,
+          "downloads_30d": 11089,
           "likes": 1583,
           "url": "https://huggingface.co/suno/bark",
           "verified": true
         },
-        "days_since_push": 860,
+        "days_since_push": 861,
         "momentum_score": 71.3,
-        "fetched_at": "2026-12-28T07:04:26.217872+00:00"
+        "fetched_at": "2026-12-29T07:05:29.815221+00:00"
       },
       "qa_verdict": "NEEDS_REVIEW",
-      "qa_evidence": "GitHub 39,421\u2605 \u00b7 HF 11,092 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Excluded from Commercial-Safe filter",
+      "qa_evidence": "GitHub 39,422\u2605 \u00b7 HF 11,089 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Excluded from Commercial-Safe filter",
       "variants": []
     },
     {
@@ -1638,9 +1638,9 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 34391,
+          "stars": 34407,
           "forks": 3014,
-          "open_issues": 33,
+          "open_issues": 32,
           "pushed_at": "2026-12-07T20:06:15Z",
           "archived": false,
           "detected_spdx": "NOASSERTION",
@@ -1655,14 +1655,14 @@
           "url": null,
           "verified": false
         },
-        "days_since_push": 20,
+        "days_since_push": 21,
         "momentum_score": 71.1,
-        "fetched_at": "2026-12-28T07:04:12.351265+00:00"
+        "fetched_at": "2026-12-29T07:05:17.689431+00:00"
       },
       "license_source_url": "https://github.com/fishaudio/fish-speech/blob/HEAD/LICENSE",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "FLAGGED_LICENSE_TRAP",
-      "qa_evidence": "GitHub 34,391\u2605 \u00b7 Non-commercial weights warning attached",
+      "qa_evidence": "GitHub 34,407\u2605 \u00b7 Non-commercial weights warning attached",
       "variants": [
         {
           "slug": "s2-pro",
@@ -1673,13 +1673,13 @@
           "code_license": "Not verified yet",
           "weights_license": "Non-Commercial / Research Only",
           "license_source_url": "https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md",
-          "license_checked_at": "2026-12-28",
+          "license_checked_at": "2026-12-29",
           "min_vram_gb": 12,
           "recommended_vram_gb": 16,
           "mac_ram_gb": 24,
           "vram_verified": true,
-          "downloads_30d": 74467,
-          "stars": 34391
+          "downloads_30d": 74697,
+          "stars": 34407
         }
       ]
     },
@@ -1722,9 +1722,9 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 25023,
-          "forks": 2893,
-          "open_issues": 588,
+          "stars": 25052,
+          "forks": 2898,
+          "open_issues": 591,
           "pushed_at": "2026-12-11T07:28:19Z",
           "archived": false,
           "detected_spdx": "Apache-2.0",
@@ -1739,14 +1739,14 @@
           "url": null,
           "verified": false
         },
-        "days_since_push": 16,
+        "days_since_push": 17,
         "momentum_score": 69.9,
-        "fetched_at": "2026-12-28T07:04:11.946640+00:00"
+        "fetched_at": "2026-12-29T07:05:17.290641+00:00"
       },
       "license_source_url": "https://github.com/FunAudioLLM/CosyVoice/blob/HEAD/LICENSE",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "APPROVED",
-      "qa_evidence": "GitHub 25,023\u2605 \u00b7 SPDX=Apache-2.0",
+      "qa_evidence": "GitHub 25,052\u2605 \u00b7 SPDX=Apache-2.0",
       "variants": []
     },
     {
@@ -1766,7 +1766,7 @@
       "geo_restrictions": "None",
       "license_notes": "Hugging Face metadata confirms permissive Apache-2.0 license for code and model weights.",
       "license_source_url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": 12,
       "recommended_vram_gb": 16,
       "mac_ram_gb": 24,
@@ -1781,10 +1781,10 @@
       "auto_discovered": true,
       "discovered_at": "2026-12-22",
       "estimated_params_b": 4.43,
-      "hf_discovery_likes": 1060,
-      "hf_discovery_downloads": 1537988,
+      "hf_discovery_likes": 1061,
+      "hf_discovery_downloads": 1569442,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "cloud",
         "mac16": "cloud",
@@ -1808,17 +1808,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 1537988,
-          "likes": 1060,
+          "downloads_30d": 1569442,
+          "likes": 1061,
           "url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602",
           "verified": true
         },
-        "days_since_push": 11,
-        "momentum_score": 66.8,
-        "fetched_at": "2026-12-28T07:04:32.184186+00:00"
+        "days_since_push": 12,
+        "momentum_score": 66.9,
+        "fetched_at": "2026-12-29T07:05:34.210623+00:00"
       },
       "qa_verdict": "APPROVED",
-      "qa_evidence": "HF 1,537,988 dl/30d \u00b7 HF 1,060 likes \u00b7 Auto-discovered via HF",
+      "qa_evidence": "HF 1,569,442 dl/30d \u00b7 HF 1,061 likes \u00b7 Auto-discovered via HF",
       "variants": []
     },
     {
@@ -1860,8 +1860,8 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 19446,
-          "forks": 1697,
+          "stars": 19448,
+          "forks": 1696,
           "open_issues": 95,
           "pushed_at": "2025-11-19T21:11:55Z",
           "archived": false,
@@ -1877,14 +1877,14 @@
           "url": "https://huggingface.co/nari-labs/Dia-1.6B",
           "verified": true
         },
-        "days_since_push": 403,
+        "days_since_push": 404,
         "momentum_score": 66.3,
-        "fetched_at": "2026-12-28T07:04:13.395805+00:00"
+        "fetched_at": "2026-12-29T07:05:18.596411+00:00"
       },
       "license_source_url": "https://huggingface.co/nari-labs/Dia-1.6B/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "WARNING_STALE",
-      "qa_evidence": "GitHub 19,446\u2605 \u00b7 HF 3,642 dl/30d \u00b7 SPDX=Apache-2.0 \u00b7 Inactive (403d since push)",
+      "qa_evidence": "GitHub 19,448\u2605 \u00b7 HF 3,642 dl/30d \u00b7 SPDX=Apache-2.0 \u00b7 Inactive (404d since push)",
       "variants": []
     },
     {
@@ -1926,9 +1926,9 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 11760,
-          "forks": 1092,
-          "open_issues": 112,
+          "stars": 11759,
+          "forks": 1093,
+          "open_issues": 113,
           "pushed_at": "2026-09-09T14:37:00Z",
           "archived": false,
           "detected_spdx": "Apache-2.0",
@@ -1943,14 +1943,14 @@
           "url": null,
           "verified": false
         },
-        "days_since_push": 109,
+        "days_since_push": 110,
         "momentum_score": 61.2,
-        "fetched_at": "2026-12-28T07:04:14.765528+00:00"
+        "fetched_at": "2026-12-29T07:05:19.926519+00:00"
       },
       "license_source_url": "https://github.com/kyutai-labs/moshi/blob/HEAD/LICENSE",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "APPROVED",
-      "qa_evidence": "GitHub 11,760\u2605 \u00b7 SPDX=Apache-2.0",
+      "qa_evidence": "GitHub 11,759\u2605 \u00b7 SPDX=Apache-2.0",
       "variants": []
     },
     {
@@ -1970,7 +1970,7 @@
       "geo_restrictions": "Ambiguous or missing license metadata",
       "license_notes": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'missing'). Excluded from Commercial-Safe.",
       "license_source_url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": 8,
       "recommended_vram_gb": 12,
       "mac_ram_gb": 16,
@@ -1985,10 +1985,10 @@
       "auto_discovered": true,
       "discovered_at": "2026-12-22",
       "estimated_params_b": 2.43,
-      "hf_discovery_likes": 1573,
-      "hf_discovery_downloads": 5781,
+      "hf_discovery_likes": 1575,
+      "hf_discovery_downloads": 5856,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "cloud",
         "mac16": "tight",
@@ -2000,7 +2000,7 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 1095,
+          "stars": 1098,
           "forks": 97,
           "open_issues": 12,
           "pushed_at": "2026-10-26T07:05:08Z",
@@ -2012,17 +2012,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 5781,
-          "likes": 1573,
+          "downloads_30d": 5856,
+          "likes": 1575,
           "url": "https://huggingface.co/MiniMaxAI/MiniMax-Music3",
           "verified": true
         },
-        "days_since_push": 62,
+        "days_since_push": 64,
         "momentum_score": 61.1,
-        "fetched_at": "2026-12-28T07:04:26.729347+00:00"
+        "fetched_at": "2026-12-29T07:05:30.267359+00:00"
       },
       "qa_verdict": "NEEDS_REVIEW",
-      "qa_evidence": "GitHub 1,095\u2605 \u00b7 HF 5,781 dl/30d \u00b7 Auto-discovered via HF \u00b7 Excluded from Commercial-Safe filter",
+      "qa_evidence": "GitHub 1,098\u2605 \u00b7 HF 5,856 dl/30d \u00b7 Auto-discovered via HF \u00b7 Excluded from Commercial-Safe filter",
       "variants": []
     },
     {
@@ -2064,8 +2064,8 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 6447,
-          "forks": 545,
+          "stars": 6449,
+          "forks": 543,
           "open_issues": 129,
           "pushed_at": "2025-12-05T19:01:02Z",
           "archived": false,
@@ -2076,19 +2076,19 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 9029,
-          "likes": 781,
+          "downloads_30d": 8967,
+          "likes": 782,
           "url": "https://huggingface.co/canopylabs/orpheus-3b-0.1-ft",
           "verified": true
         },
-        "days_since_push": 387,
+        "days_since_push": 388,
         "momentum_score": 60.9,
-        "fetched_at": "2026-12-28T07:04:13.885463+00:00"
+        "fetched_at": "2026-12-29T07:05:19.075563+00:00"
       },
       "license_source_url": "https://huggingface.co/canopylabs/orpheus-3b-0.1-ft/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "WARNING_STALE",
-      "qa_evidence": "GitHub 6,447\u2605 \u00b7 HF 9,029 dl/30d \u00b7 SPDX=Apache-2.0 \u00b7 Inactive (387d since push)",
+      "qa_evidence": "GitHub 6,449\u2605 \u00b7 HF 8,967 dl/30d \u00b7 SPDX=Apache-2.0 \u00b7 Inactive (388d since push)",
       "variants": []
     },
     {
@@ -2108,7 +2108,7 @@
       "geo_restrictions": "None",
       "license_notes": "Hugging Face metadata confirms permissive Apache-2.0 license for code and model weights.",
       "license_source_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": 8,
       "recommended_vram_gb": 12,
       "mac_ram_gb": 16,
@@ -2123,10 +2123,10 @@
       "auto_discovered": true,
       "discovered_at": "2026-12-22",
       "estimated_params_b": 2.15,
-      "hf_discovery_likes": 1474,
-      "hf_discovery_downloads": 70545,
+      "hf_discovery_likes": 1531,
+      "hf_discovery_downloads": 73796,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "cloud",
         "mac16": "tight",
@@ -2150,17 +2150,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 70545,
-          "likes": 1474,
+          "downloads_30d": 73796,
+          "likes": 1531,
           "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
           "verified": true
         },
-        "days_since_push": 13,
-        "momentum_score": 60.6,
-        "fetched_at": "2026-12-28T07:04:28.002911+00:00"
+        "days_since_push": 14,
+        "momentum_score": 60.8,
+        "fetched_at": "2026-12-29T07:05:30.386298+00:00"
       },
       "qa_verdict": "APPROVED",
-      "qa_evidence": "HF 70,545 dl/30d \u00b7 HF 1,474 likes \u00b7 Auto-discovered via HF",
+      "qa_evidence": "HF 73,796 dl/30d \u00b7 HF 1,531 likes \u00b7 Auto-discovered via HF",
       "variants": [
         {
           "slug": "cohere-transcribe-03-2026",
@@ -2171,12 +2171,12 @@
           "code_license": "Apache-2.0",
           "weights_license": "Apache-2.0",
           "license_source_url": "https://huggingface.co/CohereLabs/cohere-transcribe-03-2026/blob/main/README.md",
-          "license_checked_at": "2026-12-28",
+          "license_checked_at": "2026-12-29",
           "min_vram_gb": 8,
           "recommended_vram_gb": 12,
           "mac_ram_gb": 16,
           "vram_verified": true,
-          "downloads_30d": 79014,
+          "downloads_30d": 77944,
           "stars": 0
         }
       ]
@@ -2220,8 +2220,8 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 11787,
-          "forks": 684,
+          "stars": 11795,
+          "forks": 685,
           "open_issues": 39,
           "pushed_at": "2026-11-10T23:51:04Z",
           "archived": false,
@@ -2237,14 +2237,14 @@
           "url": null,
           "verified": false
         },
-        "days_since_push": 47,
+        "days_since_push": 48,
         "momentum_score": 60.6,
-        "fetched_at": "2026-12-28T07:04:15.745104+00:00"
+        "fetched_at": "2026-12-29T07:05:20.992322+00:00"
       },
       "license_source_url": "https://github.com/usefulsensors/moonshine/blob/HEAD/LICENSE",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "NEEDS_REVIEW",
-      "qa_evidence": "GitHub 11,787\u2605 \u00b7 Excluded from Commercial-Safe filter",
+      "qa_evidence": "GitHub 11,795\u2605 \u00b7 Excluded from Commercial-Safe filter",
       "variants": []
     },
     {
@@ -2286,8 +2286,8 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 46375,
-          "forks": 6169,
+          "stars": 46372,
+          "forks": 6167,
           "open_issues": 4,
           "pushed_at": "2024-08-16T12:07:14Z",
           "archived": false,
@@ -2303,14 +2303,14 @@
           "url": null,
           "verified": false
         },
-        "days_since_push": 863,
+        "days_since_push": 864,
         "momentum_score": 60.0,
-        "fetched_at": "2026-12-28T07:04:14.313874+00:00"
+        "fetched_at": "2026-12-29T07:05:19.527415+00:00"
       },
       "license_source_url": "https://github.com/coqui-ai/TTS/blob/HEAD/LICENSE",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "FLAGGED_LICENSE_TRAP",
-      "qa_evidence": "GitHub 46,375\u2605 \u00b7 SPDX=MPL-2.0 \u00b7 Non-commercial weights warning attached",
+      "qa_evidence": "GitHub 46,372\u2605 \u00b7 SPDX=MPL-2.0 \u00b7 Non-commercial weights warning attached",
       "variants": []
     },
     {
@@ -2352,9 +2352,9 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 15538,
-          "forks": 1986,
-          "open_issues": 68,
+          "stars": 15565,
+          "forks": 1991,
+          "open_issues": 69,
           "pushed_at": "2026-03-17T06:38:41Z",
           "archived": false,
           "detected_spdx": "Apache-2.0",
@@ -2369,14 +2369,14 @@
           "url": null,
           "verified": false
         },
-        "days_since_push": 286,
+        "days_since_push": 287,
         "momentum_score": 59.3,
-        "fetched_at": "2026-12-28T07:04:11.326388+00:00"
+        "fetched_at": "2026-12-29T07:05:16.702995+00:00"
       },
       "license_source_url": "https://github.com/QwenLM/Qwen3-TTS/blob/HEAD/LICENSE",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "APPROVED",
-      "qa_evidence": "GitHub 15,538\u2605 \u00b7 SPDX=Apache-2.0",
+      "qa_evidence": "GitHub 15,565\u2605 \u00b7 SPDX=Apache-2.0",
       "variants": []
     },
     {
@@ -2396,7 +2396,7 @@
       "geo_restrictions": "None",
       "license_notes": "Hugging Face metadata confirms permissive MIT license for code and model weights.",
       "license_source_url": "https://huggingface.co/pyannote/speaker-diarization-3.1/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": null,
       "recommended_vram_gb": null,
       "mac_ram_gb": null,
@@ -2411,10 +2411,10 @@
       "auto_discovered": true,
       "discovered_at": "2026-12-22",
       "estimated_params_b": null,
-      "hf_discovery_likes": 6316,
-      "hf_discovery_downloads": 5235352,
+      "hf_discovery_likes": 6347,
+      "hf_discovery_downloads": 5165384,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "unknown",
         "mac16": "unknown",
@@ -2438,17 +2438,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 5235352,
-          "likes": 6316,
+          "downloads_30d": 5165384,
+          "likes": 6347,
           "url": "https://huggingface.co/pyannote/speaker-diarization-3.1",
           "verified": true
         },
-        "days_since_push": 961,
+        "days_since_push": 962,
         "momentum_score": 57.8,
-        "fetched_at": "2026-12-28T07:04:19.410941+00:00"
+        "fetched_at": "2026-12-29T07:05:23.909257+00:00"
       },
       "qa_verdict": "APPROVED",
-      "qa_evidence": "HF 5,235,352 dl/30d \u00b7 HF 6,316 likes \u00b7 Auto-discovered via HF",
+      "qa_evidence": "HF 5,165,384 dl/30d \u00b7 HF 6,347 likes \u00b7 Auto-discovered via HF",
       "variants": [
         {
           "slug": "speaker-diarization-community-1",
@@ -2459,12 +2459,12 @@
           "code_license": "CC-BY-4.0",
           "weights_license": "CC-BY-4.0",
           "license_source_url": "https://huggingface.co/pyannote/speaker-diarization-community-1/blob/main/README.md",
-          "license_checked_at": "2026-12-28",
+          "license_checked_at": "2026-12-29",
           "min_vram_gb": null,
           "recommended_vram_gb": null,
           "mac_ram_gb": null,
           "vram_verified": false,
-          "downloads_30d": 4821589,
+          "downloads_30d": 4800225,
           "stars": 0
         }
       ]
@@ -2508,8 +2508,8 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 7909,
-          "forks": 1758,
+          "stars": 7908,
+          "forks": 1759,
           "open_issues": 420,
           "pushed_at": "2026-01-29T05:21:27Z",
           "archived": false,
@@ -2525,14 +2525,14 @@
           "url": null,
           "verified": false
         },
-        "days_since_push": 333,
+        "days_since_push": 334,
         "momentum_score": 56.1,
-        "fetched_at": "2026-12-28T07:04:18.632602+00:00"
+        "fetched_at": "2026-12-29T07:05:23.423434+00:00"
       },
       "license_source_url": "https://github.com/SkyworkAI/SkyReels-V2/blob/HEAD/LICENSE",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "NEEDS_REVIEW",
-      "qa_evidence": "GitHub 7,909\u2605 \u00b7 Excluded from Commercial-Safe filter",
+      "qa_evidence": "GitHub 7,908\u2605 \u00b7 Excluded from Commercial-Safe filter",
       "variants": []
     },
     {
@@ -2574,8 +2574,8 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 13438,
-          "forks": 1441,
+          "stars": 13440,
+          "forks": 1440,
           "open_issues": 120,
           "pushed_at": "2025-11-04T11:19:04Z",
           "archived": false,
@@ -2591,14 +2591,14 @@
           "url": null,
           "verified": false
         },
-        "days_since_push": 418,
+        "days_since_push": 419,
         "momentum_score": 54.2,
-        "fetched_at": "2026-12-28T07:04:18.218050+00:00"
+        "fetched_at": "2026-12-29T07:05:23.046829+00:00"
       },
       "license_source_url": "https://github.com/zai-org/CogVideo/blob/HEAD/LICENSE",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "FLAGGED_GEO_OR_REV_CAP",
-      "qa_evidence": "GitHub 13,438\u2605 \u00b7 SPDX=Apache-2.0 \u00b7 Terms: None (commercial registration required for 5B)",
+      "qa_evidence": "GitHub 13,440\u2605 \u00b7 SPDX=Apache-2.0 \u00b7 Terms: None (commercial registration required for 5B)",
       "variants": []
     },
     {
@@ -2618,7 +2618,7 @@
       "geo_restrictions": "None",
       "license_notes": "Hugging Face metadata confirms permissive CC-BY-4.0 license for code and model weights.",
       "license_source_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": 4,
       "recommended_vram_gb": 8,
       "mac_ram_gb": 16,
@@ -2633,10 +2633,10 @@
       "auto_discovered": true,
       "discovered_at": "2026-12-22",
       "estimated_params_b": 0.63,
-      "hf_discovery_likes": 1372,
-      "hf_discovery_downloads": 382692,
+      "hf_discovery_likes": 1376,
+      "hf_discovery_downloads": 369209,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "cloud",
         "mac16": "tight",
@@ -2660,17 +2660,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 382692,
-          "likes": 1372,
+          "downloads_30d": 369209,
+          "likes": 1376,
           "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
           "verified": true
         },
-        "days_since_push": 144,
-        "momentum_score": 52.3,
-        "fetched_at": "2026-12-28T07:04:28.765705+00:00"
+        "days_since_push": 145,
+        "momentum_score": 52.2,
+        "fetched_at": "2026-12-29T07:05:31.439196+00:00"
       },
       "qa_verdict": "APPROVED",
-      "qa_evidence": "HF 382,692 dl/30d \u00b7 HF 1,372 likes \u00b7 Auto-discovered via HF",
+      "qa_evidence": "HF 369,209 dl/30d \u00b7 HF 1,376 likes \u00b7 Auto-discovered via HF",
       "variants": [
         {
           "slug": "parakeet-tdt-0-6b-v2",
@@ -2681,13 +2681,13 @@
           "code_license": "CC-BY-4.0",
           "weights_license": "CC-BY-4.0",
           "license_source_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2/blob/main/README.md",
-          "license_checked_at": "2026-12-28",
+          "license_checked_at": "2026-12-29",
           "min_vram_gb": 4,
           "recommended_vram_gb": 8,
           "mac_ram_gb": 16,
           "vram_verified": true,
-          "downloads_30d": 115383,
-          "stars": 18878
+          "downloads_30d": 115831,
+          "stars": 18884
         }
       ]
     },
@@ -2730,8 +2730,8 @@
       "live_metrics": {
         "github": {
           "http_status": 200,
-          "stars": 4082,
-          "forks": 376,
+          "stars": 4090,
+          "forks": 377,
           "open_issues": 34,
           "pushed_at": "2026-06-26T08:20:17Z",
           "archived": false,
@@ -2747,14 +2747,14 @@
           "url": null,
           "verified": false
         },
-        "days_since_push": 184,
+        "days_since_push": 185,
         "momentum_score": 51.1,
-        "fetched_at": "2026-12-28T07:04:16.138550+00:00"
+        "fetched_at": "2026-12-29T07:05:21.374076+00:00"
       },
       "license_source_url": "https://github.com/QwenLM/Qwen3-ASR/blob/HEAD/LICENSE",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "qa_verdict": "APPROVED",
-      "qa_evidence": "GitHub 4,082\u2605 \u00b7 SPDX=Apache-2.0",
+      "qa_evidence": "GitHub 4,090\u2605 \u00b7 SPDX=Apache-2.0",
       "variants": []
     },
     {
@@ -2774,7 +2774,7 @@
       "geo_restrictions": "Ambiguous or missing license metadata",
       "license_notes": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'missing'). Excluded from Commercial-Safe.",
       "license_source_url": "https://huggingface.co/SulphurAI/Sulphur-2-base/blob/main/LICENSE.txt",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": null,
       "recommended_vram_gb": null,
       "mac_ram_gb": null,
@@ -2789,10 +2789,10 @@
       "auto_discovered": true,
       "discovered_at": "2026-12-22",
       "estimated_params_b": null,
-      "hf_discovery_likes": 2253,
-      "hf_discovery_downloads": 96113,
+      "hf_discovery_likes": 2255,
+      "hf_discovery_downloads": 99311,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "unknown",
         "mac16": "unknown",
@@ -2816,17 +2816,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 96113,
-          "likes": 2253,
+          "downloads_30d": 99311,
+          "likes": 2255,
           "url": "https://huggingface.co/SulphurAI/Sulphur-2-base",
           "verified": true
         },
-        "days_since_push": 144,
+        "days_since_push": 145,
         "momentum_score": 50.4,
-        "fetched_at": "2026-12-28T07:04:21.558540+00:00"
+        "fetched_at": "2026-12-29T07:05:25.617572+00:00"
       },
       "qa_verdict": "NEEDS_REVIEW",
-      "qa_evidence": "HF 96,113 dl/30d \u00b7 HF 2,253 likes \u00b7 Auto-discovered via HF \u00b7 Excluded from Commercial-Safe filter",
+      "qa_evidence": "HF 99,311 dl/30d \u00b7 HF 2,255 likes \u00b7 Auto-discovered via HF \u00b7 Excluded from Commercial-Safe filter",
       "variants": []
     },
     {
@@ -2846,7 +2846,7 @@
       "geo_restrictions": "Non-commercial research only",
       "license_notes": "Auto-audit flagged non-commercial language in the m-a-p model card. Commercial apps require a separate agreement.",
       "license_source_url": "https://huggingface.co/m-a-p/YuE2-3B/blob/main/LICENSE",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": 12,
       "recommended_vram_gb": 16,
       "mac_ram_gb": 24,
@@ -2862,9 +2862,9 @@
       "discovered_at": "2026-12-22",
       "estimated_params_b": 3.63,
       "hf_discovery_likes": 1245,
-      "hf_discovery_downloads": 18467,
+      "hf_discovery_downloads": 18489,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "cloud",
         "mac16": "cloud",
@@ -2888,17 +2888,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 18467,
+          "downloads_30d": 18489,
           "likes": 1245,
           "url": "https://huggingface.co/m-a-p/YuE2-3B",
           "verified": true
         },
-        "days_since_push": 82,
+        "days_since_push": 83,
         "momentum_score": 49.2,
-        "fetched_at": "2026-12-28T07:04:30.688081+00:00"
+        "fetched_at": "2026-12-29T07:05:32.967963+00:00"
       },
       "qa_verdict": "FLAGGED_LICENSE_TRAP",
-      "qa_evidence": "HF 18,467 dl/30d \u00b7 HF 1,245 likes \u00b7 Auto-discovered via HF \u00b7 Non-commercial weights warning attached",
+      "qa_evidence": "HF 18,489 dl/30d \u00b7 HF 1,245 likes \u00b7 Auto-discovered via HF \u00b7 Non-commercial weights warning attached",
       "variants": []
     },
     {
@@ -2918,7 +2918,7 @@
       "geo_restrictions": "None",
       "license_notes": "Hugging Face metadata confirms permissive MIT license for code and model weights.",
       "license_source_url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/main/LICENSE",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": 12,
       "recommended_vram_gb": 16,
       "mac_ram_gb": 24,
@@ -2934,9 +2934,9 @@
       "discovered_at": "2026-12-22",
       "estimated_params_b": 5.57,
       "hf_discovery_likes": 1619,
-      "hf_discovery_downloads": 68538,
+      "hf_discovery_downloads": 68286,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "cloud",
         "mac16": "cloud",
@@ -2960,17 +2960,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 68538,
+          "downloads_30d": 68286,
           "likes": 1619,
           "url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct",
           "verified": true
         },
-        "days_since_push": 663,
+        "days_since_push": 664,
         "momentum_score": 44.8,
-        "fetched_at": "2026-12-28T07:04:23.801380+00:00"
+        "fetched_at": "2026-12-29T07:05:27.369871+00:00"
       },
       "qa_verdict": "APPROVED",
-      "qa_evidence": "HF 68,538 dl/30d \u00b7 HF 1,619 likes \u00b7 Auto-discovered via HF",
+      "qa_evidence": "HF 68,286 dl/30d \u00b7 HF 1,619 likes \u00b7 Auto-discovered via HF",
       "variants": []
     },
     {
@@ -2990,7 +2990,7 @@
       "geo_restrictions": "Ambiguous or missing license metadata",
       "license_notes": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'other'). Excluded from Commercial-Safe.",
       "license_source_url": "https://huggingface.co/stabilityai/stable-audio-open-1.0/blob/main/LICENSE.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": 8,
       "recommended_vram_gb": 12,
       "mac_ram_gb": 16,
@@ -3005,10 +3005,10 @@
       "auto_discovered": true,
       "discovered_at": "2026-12-22",
       "estimated_params_b": 1.21,
-      "hf_discovery_likes": 2271,
-      "hf_discovery_downloads": 20964,
+      "hf_discovery_likes": 2281,
+      "hf_discovery_downloads": 20881,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "cloud",
         "mac16": "tight",
@@ -3032,17 +3032,17 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 20964,
-          "likes": 2271,
+          "downloads_30d": 20881,
+          "likes": 2281,
           "url": "https://huggingface.co/stabilityai/stable-audio-open-1.0",
           "verified": true
         },
-        "days_since_push": 556,
+        "days_since_push": 557,
         "momentum_score": 42.9,
-        "fetched_at": "2026-12-28T07:04:21.365914+00:00"
+        "fetched_at": "2026-12-29T07:05:25.498456+00:00"
       },
       "qa_verdict": "NEEDS_REVIEW",
-      "qa_evidence": "HF 20,964 dl/30d \u00b7 HF 2,271 likes \u00b7 Auto-discovered via HF \u00b7 Excluded from Commercial-Safe filter",
+      "qa_evidence": "HF 20,881 dl/30d \u00b7 HF 2,281 likes \u00b7 Auto-discovered via HF \u00b7 Excluded from Commercial-Safe filter",
       "variants": []
     },
     {
@@ -3062,7 +3062,7 @@
       "geo_restrictions": "None",
       "license_notes": "Hugging Face metadata confirms permissive Apache-2.0 license for code and model weights.",
       "license_source_url": "https://huggingface.co/sesame/csm-1b/blob/main/README.md",
-      "license_checked_at": "2026-12-28",
+      "license_checked_at": "2026-12-29",
       "min_vram_gb": 8,
       "recommended_vram_gb": 12,
       "mac_ram_gb": 16,
@@ -3078,9 +3078,9 @@
       "discovered_at": "2026-12-22",
       "estimated_params_b": 1.55,
       "hf_discovery_likes": 2530,
-      "hf_discovery_downloads": 5259,
+      "hf_discovery_downloads": 5335,
       "first_seen_at": "2026-12-22",
-      "last_seen_at": "2026-12-28",
+      "last_seen_at": "2026-12-29",
       "hardware_fit": {
         "cpu": "cloud",
         "mac16": "tight",
@@ -3104,704 +3104,593 @@
         },
         "huggingface": {
           "http_status": 200,
-          "downloads_30d": 5259,
+          "downloads_30d": 5335,
           "likes": 2530,
           "url": "https://huggingface.co/sesame/csm-1b",
           "verified": true
         },
-        "days_since_push": 391,
+        "days_since_push": 392,
         "momentum_score": 40.1,
-        "fetched_at": "2026-12-28T07:04:20.635247+00:00"
+        "fetched_at": "2026-12-29T07:05:24.957461+00:00"
       },
       "qa_verdict": "APPROVED",
-      "qa_evidence": "HF 5,259 dl/30d \u00b7 HF 2,530 likes \u00b7 Auto-discovered via HF",
+      "qa_evidence": "HF 5,335 dl/30d \u00b7 HF 2,530 likes \u00b7 Auto-discovered via HF",
       "variants": []
     }
   ],
-  "papers": [
-    {
-      "external_id": "http://arxiv.org/abs/2612.41416v1",
-      "title": "VideoGEAR: Do Video Generation and Editing Models Obey the Algebra of Their Instructions?",
-      "authors": "Tafheem Ul Islam Malik, Iram Naseer, Tajamul Ashraf et al.",
-      "source": "arXiv \u00b7 Audio & Video AI",
-      "published_date": "2026-12-24",
-      "paper_url": "https://arxiv.org/abs/2612.41416v1",
-      "detected_code_url": null,
-      "detected_category": "Video Generation",
-      "abstract_snippet": "Video generation and editing models now take text, reference images, and source videos as input, yet benchmarks still judge each output in isolation. Many instructions instead define a relation: a no-op should change not..."
-    },
-    {
-      "external_id": "http://arxiv.org/abs/2612.41068v1",
-      "title": "Plan Where You Can Predict: Continuous Visual Semantics for Video Generation",
-      "authors": "Ye Tian, Chao Tang, Qingyu Shi et al.",
-      "source": "arXiv \u00b7 Audio & Video AI",
-      "published_date": "2026-12-24",
-      "paper_url": "https://arxiv.org/abs/2612.41068v1",
-      "detected_code_url": null,
-      "detected_category": "Video Generation",
-      "abstract_snippet": "Text-to-video diffusion models rely on prompts that often leave scene layout and motion underspecified. We propose Prax, a framework where a multimodal large language model (MLLM) autoregressively predicts continuous vis..."
-    },
-    {
-      "external_id": "http://arxiv.org/abs/2612.40614v1",
-      "title": "RoboHEARD: An Audio-Visual Dataset for Multi-Speaker Speech Recognition in Real-World Human-Robot Interaction",
-      "authors": "Wang Xiang, Fei Su, Peijun Yang et al.",
-      "source": "arXiv \u00b7 Audio & Video AI",
-      "published_date": "2026-12-24",
-      "paper_url": "https://arxiv.org/abs/2612.40614v1",
-      "detected_code_url": null,
-      "detected_category": "Speech-to-Text",
-      "abstract_snippet": "As service robots gain wider use as home companions and guides, natural human-robot interaction places greater demands on their multimodal perception. However, in real-world interactions, changes in the relative position..."
-    },
-    {
-      "external_id": "http://arxiv.org/abs/2612.40385v1",
-      "title": "From Zero-Shot to Fine-Tuned: Speech-in-Noise Intelligibility Benefits Across Open-Source Voice-Cloning Systems",
-      "authors": "Yang Chao, Han Wang, Patti Adank et al.",
-      "source": "arXiv \u00b7 Audio & Video AI",
-      "published_date": "2026-12-24",
-      "paper_url": "https://arxiv.org/abs/2612.40385v1",
-      "detected_code_url": null,
-      "detected_category": "Speech-to-Text",
-      "abstract_snippet": "Cloned voices have been shown to be more intelligible in noise than their human originals, but evidence comes largely from a single proprietary commercial system. To assess the generalisability of this benefit, we compar..."
-    },
-    {
-      "external_id": "http://arxiv.org/abs/2612.39586v1",
-      "title": "Improving Speech Recognition with Deep Cross-Layer Attention and Encoder Looping",
-      "authors": "Amit Kumar Singh Yadav, Kratika Bhagtani, Robert Xu",
-      "source": "arXiv \u00b7 Audio & Video AI",
-      "published_date": "2026-12-23",
-      "paper_url": "https://arxiv.org/abs/2612.39586v1",
-      "detected_code_url": null,
-      "detected_category": "Speech-to-Text",
-      "abstract_snippet": "In Transformer- and Conformer-based speech recognition models, each encoder block processes the output of the preceding block. When a speaker is far from the microphone, or speaking in a noisy environment, subtle acousti..."
-    },
-    {
-      "external_id": "http://arxiv.org/abs/2612.39190v2",
-      "title": "CineRef: Cinematic Reference-Guided Video Generation",
-      "authors": "Qihang Zhou, Chuming Lin, Bin-Bin Gao et al.",
-      "source": "arXiv \u00b7 Audio & Video AI",
-      "published_date": "2026-12-23",
-      "paper_url": "https://arxiv.org/abs/2612.39190v2",
-      "detected_code_url": null,
-      "detected_category": "Video Generation",
-      "abstract_snippet": "Cinematic reference-guided video generation synthesizes videos conditioned on reference images and audio under complex cinematic scenarios. A key challenge lies in establishing strong and persistent connections between r..."
-    },
-    {
-      "external_id": "http://arxiv.org/abs/2612.38790v1",
-      "title": "Caesura 1.3: Adapting Conversational Text-to-Speech to Kazakh, Russian, and Code-Switched Speech",
-      "authors": "Bagzhan Karl, Alizhan Karl",
-      "source": "arXiv \u00b7 Audio & Video AI",
-      "published_date": "2026-12-23",
-      "paper_url": "https://arxiv.org/abs/2612.38790v1",
-      "detected_code_url": null,
-      "detected_category": "Text-to-Speech",
-      "abstract_snippet": "Caesura is an English text-to-speech model that learned to talk from conversation before it learned to read. We teach it Kazakh, Russian and mixed speech without changing its architecture: Cyrillic words get their own BP..."
-    },
-    {
-      "external_id": "http://arxiv.org/abs/2612.38755v1",
-      "title": "LeanTTS: Compact Zero-Shot Text-to-Speech for Real-Time Streaming",
-      "authors": "Xin Jin, Biao Liu, Haoyuan Xie et al.",
-      "source": "arXiv \u00b7 Audio & Video AI",
-      "published_date": "2026-12-23",
-      "paper_url": "https://arxiv.org/abs/2612.38755v1",
-      "detected_code_url": null,
-      "detected_category": "Text-to-Speech",
-      "abstract_snippet": "Real-time zero-shot text-to-speech must preserve the voice of an unseen speaker while delivering audio fast enough for continuous playback. We present LeanTTS, a 58M-parameter model for streaming English and Mandarin syn..."
-    },
-    {
-      "external_id": "http://arxiv.org/abs/2612.38532v1",
-      "title": "PhyMem: Retrieved Predictive Memories for Physically Plausible Video Generation",
-      "authors": "Tianyi Li, Zhengyu Fang, Xiaoge Zhang et al.",
-      "source": "arXiv \u00b7 Audio & Video AI",
-      "published_date": "2026-12-23",
-      "paper_url": "https://arxiv.org/abs/2612.38532v1",
-      "detected_code_url": null,
-      "detected_category": "Video Generation",
-      "abstract_snippet": "Text-to-video diffusion models can produce visually convincing scenes in which objects move or interact implausibly. A prompt may specify that two objects collide without describing how they move after impact. We introdu..."
-    },
-    {
-      "external_id": "http://arxiv.org/abs/2612.38307v1",
-      "title": "MemReVeil: Agentic Predictive Multimodal Memory with Recursive Self-Improvement for Out-of-Sight Video Generation",
-      "authors": "Pin-Yen Chiu, Jiang Liu, Jun-Cheng Chen",
-      "source": "arXiv \u00b7 Audio & Video AI",
-      "published_date": "2026-12-23",
-      "paper_url": "https://arxiv.org/abs/2612.38307v1",
-      "detected_code_url": null,
-      "detected_category": "Video Generation",
-      "abstract_snippet": "Video world models must preserve scene identity and physical state evolution even when a scene is temporarily unobserved. Current video generators often freeze or reset hidden processes, while memories of past observatio..."
-    }
-  ],
+  "papers": [],
   "qa_audit_log": [
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "kokoro-82m",
       "entity_name": "Kokoro-82M",
       "auto_discovered": false,
       "verdict": "WARNING_STALE",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 11,124\u2605 \u00b7 HF 13,963,636 dl/30d \u00b7 SPDX=Apache-2.0 \u00b7 Inactive (508d since push)",
-      "timestamp": "2026-12-28T07:04:33.544061+00:00"
+      "evidence_summary": "GitHub 11,173\u2605 \u00b7 HF 13,996,188 dl/30d \u00b7 SPDX=Apache-2.0 \u00b7 Inactive (509d since push)",
+      "timestamp": "2026-12-29T07:05:35.463350+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "chatterbox",
       "entity_name": "Chatterbox",
       "auto_discovered": false,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 29,332\u2605 \u00b7 HF 4,601,490 dl/30d \u00b7 SPDX=MIT",
-      "timestamp": "2026-12-28T07:04:33.544087+00:00"
+      "evidence_summary": "GitHub 29,361\u2605 \u00b7 HF 4,650,094 dl/30d \u00b7 SPDX=MIT",
+      "timestamp": "2026-12-29T07:05:35.463378+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "qwen3-tts",
       "entity_name": "Qwen3-TTS",
       "auto_discovered": false,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 15,538\u2605 \u00b7 SPDX=Apache-2.0",
-      "timestamp": "2026-12-28T07:04:33.544100+00:00"
+      "evidence_summary": "GitHub 15,565\u2605 \u00b7 SPDX=Apache-2.0",
+      "timestamp": "2026-12-29T07:05:35.463390+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "cosyvoice",
       "entity_name": "CosyVoice 3",
       "auto_discovered": false,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 25,023\u2605 \u00b7 SPDX=Apache-2.0",
-      "timestamp": "2026-12-28T07:04:33.544110+00:00"
+      "evidence_summary": "GitHub 25,052\u2605 \u00b7 SPDX=Apache-2.0",
+      "timestamp": "2026-12-29T07:05:35.463400+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "fish-speech",
       "entity_name": "Fish Speech / S2",
       "auto_discovered": false,
       "verdict": "FLAGGED_LICENSE_TRAP",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 34,391\u2605 \u00b7 Non-commercial weights warning attached",
-      "timestamp": "2026-12-28T07:04:33.544118+00:00"
+      "evidence_summary": "GitHub 34,407\u2605 \u00b7 Non-commercial weights warning attached",
+      "timestamp": "2026-12-29T07:05:35.463407+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "f5-tts",
       "entity_name": "F5-TTS",
       "auto_discovered": false,
       "verdict": "FLAGGED_LICENSE_TRAP",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 15,835\u2605 \u00b7 HF 1,133,074 dl/30d \u00b7 SPDX=MIT \u00b7 Non-commercial weights warning attached",
-      "timestamp": "2026-12-28T07:04:33.544129+00:00"
+      "evidence_summary": "GitHub 15,836\u2605 \u00b7 HF 1,138,541 dl/30d \u00b7 SPDX=MIT \u00b7 Non-commercial weights warning attached",
+      "timestamp": "2026-12-29T07:05:35.463418+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "dia",
       "entity_name": "Dia 1.6B",
       "auto_discovered": false,
       "verdict": "WARNING_STALE",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 19,446\u2605 \u00b7 HF 3,642 dl/30d \u00b7 SPDX=Apache-2.0 \u00b7 Inactive (403d since push)",
-      "timestamp": "2026-12-28T07:04:33.544139+00:00"
+      "evidence_summary": "GitHub 19,448\u2605 \u00b7 HF 3,642 dl/30d \u00b7 SPDX=Apache-2.0 \u00b7 Inactive (404d since push)",
+      "timestamp": "2026-12-29T07:05:35.463427+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "orpheus-tts",
       "entity_name": "Orpheus TTS",
       "auto_discovered": false,
       "verdict": "WARNING_STALE",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 6,447\u2605 \u00b7 HF 9,029 dl/30d \u00b7 SPDX=Apache-2.0 \u00b7 Inactive (387d since push)",
-      "timestamp": "2026-12-28T07:04:33.544148+00:00"
+      "evidence_summary": "GitHub 6,449\u2605 \u00b7 HF 8,967 dl/30d \u00b7 SPDX=Apache-2.0 \u00b7 Inactive (388d since push)",
+      "timestamp": "2026-12-29T07:05:35.463436+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "coqui-xtts",
       "entity_name": "Coqui XTTS-v2",
       "auto_discovered": false,
       "verdict": "FLAGGED_LICENSE_TRAP",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 46,375\u2605 \u00b7 SPDX=MPL-2.0 \u00b7 Non-commercial weights warning attached",
-      "timestamp": "2026-12-28T07:04:33.544154+00:00"
+      "evidence_summary": "GitHub 46,372\u2605 \u00b7 SPDX=MPL-2.0 \u00b7 Non-commercial weights warning attached",
+      "timestamp": "2026-12-29T07:05:35.463443+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "moshi",
       "entity_name": "Moshi",
       "auto_discovered": false,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 11,760\u2605 \u00b7 SPDX=Apache-2.0",
-      "timestamp": "2026-12-28T07:04:33.544162+00:00"
+      "evidence_summary": "GitHub 11,759\u2605 \u00b7 SPDX=Apache-2.0",
+      "timestamp": "2026-12-29T07:05:35.463451+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "faster-whisper",
       "entity_name": "Faster-Whisper",
       "auto_discovered": false,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 27,887\u2605 \u00b7 SPDX=MIT",
-      "timestamp": "2026-12-28T07:04:33.544170+00:00"
+      "evidence_summary": "GitHub 27,928\u2605 \u00b7 SPDX=MIT",
+      "timestamp": "2026-12-29T07:05:35.463458+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "moonshine",
       "entity_name": "Moonshine",
       "auto_discovered": false,
       "verdict": "NEEDS_REVIEW",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 11,787\u2605 \u00b7 Excluded from Commercial-Safe filter",
-      "timestamp": "2026-12-28T07:04:33.544177+00:00"
+      "evidence_summary": "GitHub 11,795\u2605 \u00b7 Excluded from Commercial-Safe filter",
+      "timestamp": "2026-12-29T07:05:35.463464+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "qwen3-asr",
       "entity_name": "Qwen3-ASR",
       "auto_discovered": false,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 4,082\u2605 \u00b7 SPDX=Apache-2.0",
-      "timestamp": "2026-12-28T07:04:33.544185+00:00"
+      "evidence_summary": "GitHub 4,090\u2605 \u00b7 SPDX=Apache-2.0",
+      "timestamp": "2026-12-29T07:05:35.463472+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "wan-2-2",
       "entity_name": "Wan 2.2",
       "auto_discovered": false,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 21,139\u2605 \u00b7 HF 8,233 dl/30d \u00b7 SPDX=Apache-2.0",
-      "timestamp": "2026-12-28T07:04:33.544193+00:00"
+      "evidence_summary": "GitHub 21,347\u2605 \u00b7 HF 8,243 dl/30d \u00b7 SPDX=Apache-2.0",
+      "timestamp": "2026-12-29T07:05:35.463479+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "ltx-video",
       "entity_name": "LTX-Video / LTX-2",
       "auto_discovered": false,
       "verdict": "FLAGGED_GEO_OR_REV_CAP",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 11,869\u2605 \u00b7 HF 4,368,132 dl/30d \u00b7 SPDX=Apache-2.0 \u00b7 Terms: US & EU allowed; commercial cap >= $10M ARR",
-      "timestamp": "2026-12-28T07:04:33.544201+00:00"
+      "evidence_summary": "GitHub 11,893\u2605 \u00b7 HF 4,552,057 dl/30d \u00b7 SPDX=Apache-2.0 \u00b7 Terms: US & EU allowed; commercial cap >= $10M ARR",
+      "timestamp": "2026-12-29T07:05:35.463487+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "hunyuanvideo",
       "entity_name": "HunyuanVideo",
       "auto_discovered": false,
       "verdict": "FLAGGED_GEO_OR_REV_CAP",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 12,997\u2605 \u00b7 HF 18,039 dl/30d \u00b7 Terms: Excludes EU, UK & South Korea; 100M MAU cap",
-      "timestamp": "2026-12-28T07:04:33.544208+00:00"
+      "evidence_summary": "GitHub 13,009\u2605 \u00b7 HF 18,018 dl/30d \u00b7 Terms: Excludes EU, UK & South Korea; 100M MAU cap",
+      "timestamp": "2026-12-29T07:05:35.463495+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "cogvideox",
       "entity_name": "CogVideoX 1.5",
       "auto_discovered": false,
       "verdict": "FLAGGED_GEO_OR_REV_CAP",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 13,438\u2605 \u00b7 SPDX=Apache-2.0 \u00b7 Terms: None (commercial registration required for 5B)",
-      "timestamp": "2026-12-28T07:04:33.544216+00:00"
+      "evidence_summary": "GitHub 13,440\u2605 \u00b7 SPDX=Apache-2.0 \u00b7 Terms: None (commercial registration required for 5B)",
+      "timestamp": "2026-12-29T07:05:35.463501+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "skyreels-v2",
       "entity_name": "SkyReels-V2",
       "auto_discovered": false,
       "verdict": "NEEDS_REVIEW",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 7,909\u2605 \u00b7 Excluded from Commercial-Safe filter",
-      "timestamp": "2026-12-28T07:04:33.544223+00:00"
+      "evidence_summary": "GitHub 7,908\u2605 \u00b7 Excluded from Commercial-Safe filter",
+      "timestamp": "2026-12-29T07:05:35.463507+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "ltx-2-5",
       "entity_name": "LTX-2.5",
       "auto_discovered": true,
       "verdict": "NEEDS_REVIEW",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "HF 3,776,294 dl/30d \u00b7 HF 17,639 likes \u00b7 Auto-discovered via HF \u00b7 Excluded from Commercial-Safe filter",
-      "timestamp": "2026-12-28T07:04:33.544232+00:00"
+      "evidence_summary": "HF 3,805,272 dl/30d \u00b7 HF 17,835 likes \u00b7 Auto-discovered via HF \u00b7 Excluded from Commercial-Safe filter",
+      "timestamp": "2026-12-29T07:05:35.463515+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
-      "entity_slug": "whisper-large-v3",
-      "entity_name": "whisper-large-v3",
-      "auto_discovered": true,
-      "verdict": "APPROVED",
-      "checks_passed": 4,
-      "checks_failed": 0,
-      "evidence_summary": "HF 2,946,840 dl/30d \u00b7 HF 6,594 likes \u00b7 Auto-discovered via HF",
-      "timestamp": "2026-12-28T07:04:33.544242+00:00"
-    },
-    {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "speaker-diarization-community-1",
       "entity_name": "speaker-diarization-community-1",
       "auto_discovered": true,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "HF 4,821,589 dl/30d \u00b7 HF 6,549 likes \u00b7 Auto-discovered via HF",
-      "timestamp": "2026-12-28T07:04:33.544250+00:00"
+      "evidence_summary": "HF 4,800,225 dl/30d \u00b7 HF 6,637 likes \u00b7 Auto-discovered via HF",
+      "timestamp": "2026-12-29T07:05:35.463524+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
+      "entity_slug": "whisper-large-v3",
+      "entity_name": "whisper-large-v3",
+      "auto_discovered": true,
+      "verdict": "APPROVED",
+      "checks_passed": 4,
+      "checks_failed": 0,
+      "evidence_summary": "HF 2,920,084 dl/30d \u00b7 HF 6,612 likes \u00b7 Auto-discovered via HF",
+      "timestamp": "2026-12-29T07:05:35.463531+00:00"
+    },
+    {
+      "run_id": "media-20261229-070453",
       "entity_slug": "speaker-diarization-3-1",
       "entity_name": "speaker-diarization-3.1",
       "auto_discovered": true,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "HF 5,235,352 dl/30d \u00b7 HF 6,316 likes \u00b7 Auto-discovered via HF",
-      "timestamp": "2026-12-28T07:04:33.544257+00:00"
+      "evidence_summary": "HF 5,165,384 dl/30d \u00b7 HF 6,347 likes \u00b7 Auto-discovered via HF",
+      "timestamp": "2026-12-29T07:05:35.463537+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "whisper-large-v3-turbo",
       "entity_name": "whisper-large-v3-turbo",
       "auto_discovered": true,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 116,518\u2605 \u00b7 HF 4,742,717 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT",
-      "timestamp": "2026-12-28T07:04:33.544265+00:00"
+      "evidence_summary": "GitHub 116,734\u2605 \u00b7 HF 4,780,634 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT",
+      "timestamp": "2026-12-29T07:05:35.463545+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "stable-video-diffusion-img2vid-xt",
       "entity_name": "stable-video-diffusion-img2vid-xt",
       "auto_discovered": true,
       "verdict": "FLAGGED_LICENSE_TRAP",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 27,387\u2605 \u00b7 HF 80,052 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Non-commercial weights warning attached",
-      "timestamp": "2026-12-28T07:04:33.544272+00:00"
+      "evidence_summary": "GitHub 27,387\u2605 \u00b7 HF 81,440 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Non-commercial weights warning attached",
+      "timestamp": "2026-12-29T07:05:35.463552+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "csm-1b",
       "entity_name": "csm-1b",
       "auto_discovered": true,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "HF 5,259 dl/30d \u00b7 HF 2,530 likes \u00b7 Auto-discovered via HF",
-      "timestamp": "2026-12-28T07:04:33.544280+00:00"
+      "evidence_summary": "HF 5,335 dl/30d \u00b7 HF 2,530 likes \u00b7 Auto-discovered via HF",
+      "timestamp": "2026-12-29T07:05:35.463557+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "vibevoice-1-5b",
       "entity_name": "VibeVoice-1.5B",
       "auto_discovered": true,
       "verdict": "NEEDS_REVIEW",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 57,956\u2605 \u00b7 HF 46,737 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Excluded from Commercial-Safe filter",
-      "timestamp": "2026-12-28T07:04:33.544287+00:00"
+      "evidence_summary": "GitHub 57,968\u2605 \u00b7 HF 46,220 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Excluded from Commercial-Safe filter",
+      "timestamp": "2026-12-29T07:05:35.463563+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "stable-audio-open-1-0",
       "entity_name": "stable-audio-open-1.0",
       "auto_discovered": true,
       "verdict": "NEEDS_REVIEW",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "HF 20,964 dl/30d \u00b7 HF 2,271 likes \u00b7 Auto-discovered via HF \u00b7 Excluded from Commercial-Safe filter",
-      "timestamp": "2026-12-28T07:04:33.544293+00:00"
+      "evidence_summary": "HF 20,881 dl/30d \u00b7 HF 2,281 likes \u00b7 Auto-discovered via HF \u00b7 Excluded from Commercial-Safe filter",
+      "timestamp": "2026-12-29T07:05:35.463569+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "sulphur-2-base",
       "entity_name": "Sulphur-2-base",
       "auto_discovered": true,
       "verdict": "NEEDS_REVIEW",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "HF 96,113 dl/30d \u00b7 HF 2,253 likes \u00b7 Auto-discovered via HF \u00b7 Excluded from Commercial-Safe filter",
-      "timestamp": "2026-12-28T07:04:33.544299+00:00"
+      "evidence_summary": "HF 99,311 dl/30d \u00b7 HF 2,255 likes \u00b7 Auto-discovered via HF \u00b7 Excluded from Commercial-Safe filter",
+      "timestamp": "2026-12-29T07:05:35.463575+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "ltx-2-3",
       "entity_name": "LTX-2.3",
       "auto_discovered": true,
       "verdict": "NEEDS_REVIEW",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 10,836\u2605 \u00b7 HF 1,721,138 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0 \u00b7 Excluded from Commercial-Safe filter",
-      "timestamp": "2026-12-28T07:04:33.544307+00:00"
+      "evidence_summary": "GitHub 10,854\u2605 \u00b7 HF 1,790,580 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0 \u00b7 Excluded from Commercial-Safe filter",
+      "timestamp": "2026-12-29T07:05:35.463581+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "omnivoice",
       "entity_name": "OmniVoice",
       "auto_discovered": true,
       "verdict": "FLAGGED_GEO_OR_REV_CAP",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 18,865\u2605 \u00b7 HF 2,664,980 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0 \u00b7 Terms: Revenue / MAU or Territory Cap (see card)",
-      "timestamp": "2026-12-28T07:04:33.544313+00:00"
+      "evidence_summary": "GitHub 18,890\u2605 \u00b7 HF 2,610,342 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0 \u00b7 Terms: Revenue / MAU or Territory Cap (see card)",
+      "timestamp": "2026-12-29T07:05:35.463587+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "chattts",
       "entity_name": "ChatTTS",
       "auto_discovered": true,
       "verdict": "FLAGGED_LICENSE_TRAP",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 40,229\u2605 \u00b7 HF 4,334 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=AGPL-3.0 \u00b7 Non-commercial weights warning attached",
-      "timestamp": "2026-12-28T07:04:33.544337+00:00"
+      "evidence_summary": "GitHub 40,231\u2605 \u00b7 HF 3,694 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=AGPL-3.0 \u00b7 Non-commercial weights warning attached",
+      "timestamp": "2026-12-29T07:05:35.463593+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "phi-4-multimodal-instruct",
       "entity_name": "Phi-4-multimodal-instruct",
       "auto_discovered": true,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "HF 68,538 dl/30d \u00b7 HF 1,619 likes \u00b7 Auto-discovered via HF",
-      "timestamp": "2026-12-28T07:04:33.544344+00:00"
+      "evidence_summary": "HF 68,286 dl/30d \u00b7 HF 1,619 likes \u00b7 Auto-discovered via HF",
+      "timestamp": "2026-12-29T07:05:35.463599+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "wan2-1-t2v-14b",
       "entity_name": "Wan2.1-T2V-14B",
       "auto_discovered": true,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 17,840\u2605 \u00b7 HF 195,504 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0",
-      "timestamp": "2026-12-28T07:04:33.544351+00:00"
+      "evidence_summary": "GitHub 17,849\u2605 \u00b7 HF 197,452 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0",
+      "timestamp": "2026-12-29T07:05:35.463605+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "parakeet-tdt-0-6b-v2",
       "entity_name": "parakeet-tdt-0.6b-v2",
       "auto_discovered": true,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 18,878\u2605 \u00b7 HF 115,383 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0",
-      "timestamp": "2026-12-28T07:04:33.544359+00:00"
+      "evidence_summary": "GitHub 18,884\u2605 \u00b7 HF 115,831 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0",
+      "timestamp": "2026-12-29T07:05:35.463612+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "s2-pro",
       "entity_name": "s2-pro",
       "auto_discovered": true,
       "verdict": "FLAGGED_LICENSE_TRAP",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 34,391\u2605 \u00b7 HF 74,467 dl/30d \u00b7 Auto-discovered via HF \u00b7 Non-commercial weights warning attached",
-      "timestamp": "2026-12-28T07:04:33.544364+00:00"
+      "evidence_summary": "GitHub 34,407\u2605 \u00b7 HF 74,697 dl/30d \u00b7 Auto-discovered via HF \u00b7 Non-commercial weights warning attached",
+      "timestamp": "2026-12-29T07:05:35.463617+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
-      "entity_slug": "bark",
-      "entity_name": "bark",
-      "auto_discovered": true,
-      "verdict": "NEEDS_REVIEW",
-      "checks_passed": 4,
-      "checks_failed": 0,
-      "evidence_summary": "GitHub 39,421\u2605 \u00b7 HF 11,092 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Excluded from Commercial-Safe filter",
-      "timestamp": "2026-12-28T07:04:33.544370+00:00"
-    },
-    {
-      "run_id": "media-20261228-070359",
-      "entity_slug": "minimax-music3",
-      "entity_name": "MiniMax-Music3",
-      "auto_discovered": true,
-      "verdict": "NEEDS_REVIEW",
-      "checks_passed": 4,
-      "checks_failed": 0,
-      "evidence_summary": "GitHub 1,095\u2605 \u00b7 HF 5,781 dl/30d \u00b7 Auto-discovered via HF \u00b7 Excluded from Commercial-Safe filter",
-      "timestamp": "2026-12-28T07:04:33.544376+00:00"
-    },
-    {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "ace-music-v1-flash",
       "entity_name": "ACE-Music-V1-Flash",
       "auto_discovered": true,
       "verdict": "NEEDS_REVIEW",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 8,418\u2605 \u00b7 HF 18,660 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0 \u00b7 Excluded from Commercial-Safe filter",
-      "timestamp": "2026-12-28T07:04:33.544382+00:00"
+      "evidence_summary": "GitHub 8,529\u2605 \u00b7 HF 19,621 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0 \u00b7 Excluded from Commercial-Safe filter",
+      "timestamp": "2026-12-29T07:05:35.463622+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
-      "entity_slug": "drama-3",
-      "entity_name": "drama-3",
+      "run_id": "media-20261229-070453",
+      "entity_slug": "bark",
+      "entity_name": "bark",
       "auto_discovered": true,
-      "verdict": "FLAGGED_GEO_OR_REV_CAP",
+      "verdict": "NEEDS_REVIEW",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 34,391\u2605 \u00b7 HF 190,876 dl/30d \u00b7 Auto-discovered via HF \u00b7 Terms: Revenue / MAU or Territory Cap (see card)",
-      "timestamp": "2026-12-28T07:04:33.544388+00:00"
+      "evidence_summary": "GitHub 39,422\u2605 \u00b7 HF 11,089 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Excluded from Commercial-Safe filter",
+      "timestamp": "2026-12-29T07:05:35.463627+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
+      "entity_slug": "minimax-music3",
+      "entity_name": "MiniMax-Music3",
+      "auto_discovered": true,
+      "verdict": "NEEDS_REVIEW",
+      "checks_passed": 4,
+      "checks_failed": 0,
+      "evidence_summary": "GitHub 1,098\u2605 \u00b7 HF 5,856 dl/30d \u00b7 Auto-discovered via HF \u00b7 Excluded from Commercial-Safe filter",
+      "timestamp": "2026-12-29T07:05:35.463632+00:00"
+    },
+    {
+      "run_id": "media-20261229-070453",
       "entity_slug": "cohere-transcribe-2-0",
       "entity_name": "cohere-transcribe-2.0",
       "auto_discovered": true,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "HF 70,545 dl/30d \u00b7 HF 1,474 likes \u00b7 Auto-discovered via HF",
-      "timestamp": "2026-12-28T07:04:33.544397+00:00"
+      "evidence_summary": "HF 73,796 dl/30d \u00b7 HF 1,531 likes \u00b7 Auto-discovered via HF",
+      "timestamp": "2026-12-29T07:05:35.463639+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
+      "entity_slug": "drama-3",
+      "entity_name": "drama-3",
+      "auto_discovered": true,
+      "verdict": "FLAGGED_GEO_OR_REV_CAP",
+      "checks_passed": 4,
+      "checks_failed": 0,
+      "evidence_summary": "GitHub 34,407\u2605 \u00b7 HF 191,246 dl/30d \u00b7 Auto-discovered via HF \u00b7 Terms: Revenue / MAU or Territory Cap (see card)",
+      "timestamp": "2026-12-29T07:05:35.463644+00:00"
+    },
+    {
+      "run_id": "media-20261229-070453",
       "entity_slug": "voxcpm2",
       "entity_name": "VoxCPM2",
       "auto_discovered": true,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 44,920\u2605 \u00b7 HF 1,520,991 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0",
-      "timestamp": "2026-12-28T07:04:33.544404+00:00"
+      "evidence_summary": "GitHub 45,692\u2605 \u00b7 HF 1,534,913 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0",
+      "timestamp": "2026-12-29T07:05:35.463649+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "parakeet-tdt-0-6b-v3",
       "entity_name": "parakeet-tdt-0.6b-v3",
       "auto_discovered": true,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "HF 382,692 dl/30d \u00b7 HF 1,372 likes \u00b7 Auto-discovered via HF",
-      "timestamp": "2026-12-28T07:04:33.544411+00:00"
+      "evidence_summary": "HF 369,209 dl/30d \u00b7 HF 1,376 likes \u00b7 Auto-discovered via HF",
+      "timestamp": "2026-12-29T07:05:35.463655+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "wan2-2-ti2v-5b",
       "entity_name": "Wan2.2-TI2V-5B",
       "auto_discovered": true,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 21,139\u2605 \u00b7 HF 23,937 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0",
-      "timestamp": "2026-12-28T07:04:33.544419+00:00"
+      "evidence_summary": "GitHub 21,347\u2605 \u00b7 HF 24,468 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=Apache-2.0",
+      "timestamp": "2026-12-29T07:05:35.463660+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "vibevoice-asr",
       "entity_name": "VibeVoice-ASR",
       "auto_discovered": true,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 57,956\u2605 \u00b7 HF 735,720 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT",
-      "timestamp": "2026-12-28T07:04:33.544426+00:00"
+      "evidence_summary": "GitHub 57,968\u2605 \u00b7 HF 739,014 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT",
+      "timestamp": "2026-12-29T07:05:35.463666+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "vibevoice-realtime-0-5b",
       "entity_name": "VibeVoice-Realtime-0.5B",
       "auto_discovered": true,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 57,956\u2605 \u00b7 HF 52,126 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT",
-      "timestamp": "2026-12-28T07:04:33.544432+00:00"
+      "evidence_summary": "GitHub 57,968\u2605 \u00b7 HF 52,254 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT",
+      "timestamp": "2026-12-29T07:05:35.463672+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "cohere-transcribe-03-2026",
       "entity_name": "cohere-transcribe-03-2026",
       "auto_discovered": true,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "HF 79,014 dl/30d \u00b7 HF 1,288 likes \u00b7 Auto-discovered via HF",
-      "timestamp": "2026-12-28T07:04:33.544439+00:00"
+      "evidence_summary": "HF 77,944 dl/30d \u00b7 HF 1,288 likes \u00b7 Auto-discovered via HF",
+      "timestamp": "2026-12-29T07:05:35.463677+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "yue2-3b",
       "entity_name": "YuE2-3B",
       "auto_discovered": true,
       "verdict": "FLAGGED_LICENSE_TRAP",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "HF 18,467 dl/30d \u00b7 HF 1,245 likes \u00b7 Auto-discovered via HF \u00b7 Non-commercial weights warning attached",
-      "timestamp": "2026-12-28T07:04:33.544444+00:00"
+      "evidence_summary": "HF 18,489 dl/30d \u00b7 HF 1,245 likes \u00b7 Auto-discovered via HF \u00b7 Non-commercial weights warning attached",
+      "timestamp": "2026-12-29T07:05:35.463682+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "supertonic-3",
       "entity_name": "supertonic-3",
       "auto_discovered": true,
       "verdict": "NEEDS_REVIEW",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 13,753\u2605 \u00b7 HF 190,693 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Excluded from Commercial-Safe filter",
-      "timestamp": "2026-12-28T07:04:33.544451+00:00"
+      "evidence_summary": "GitHub 13,752\u2605 \u00b7 HF 203,485 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Excluded from Commercial-Safe filter",
+      "timestamp": "2026-12-29T07:05:35.463688+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "stable-video-diffusion-img2vid",
       "entity_name": "stable-video-diffusion-img2vid",
       "auto_discovered": true,
       "verdict": "NEEDS_REVIEW",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 27,387\u2605 \u00b7 HF 47,977 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Excluded from Commercial-Safe filter",
-      "timestamp": "2026-12-28T07:04:33.544458+00:00"
+      "evidence_summary": "GitHub 27,387\u2605 \u00b7 HF 48,793 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT \u00b7 Excluded from Commercial-Safe filter",
+      "timestamp": "2026-12-29T07:05:35.463693+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "voxtral-mini-4b-realtime-2602",
       "entity_name": "Voxtral-Mini-4B-Realtime-2602",
       "auto_discovered": true,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "HF 1,537,988 dl/30d \u00b7 HF 1,060 likes \u00b7 Auto-discovered via HF",
-      "timestamp": "2026-12-28T07:04:33.544465+00:00"
+      "evidence_summary": "HF 1,569,442 dl/30d \u00b7 HF 1,061 likes \u00b7 Auto-discovered via HF",
+      "timestamp": "2026-12-29T07:05:35.463698+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "ace-step1-5",
       "entity_name": "Ace-Step1.5",
       "auto_discovered": true,
       "verdict": "APPROVED",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 16,819\u2605 \u00b7 HF 151,168 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT",
-      "timestamp": "2026-12-28T07:04:33.544472+00:00"
+      "evidence_summary": "GitHub 16,898\u2605 \u00b7 HF 154,652 dl/30d \u00b7 Auto-discovered via HF \u00b7 SPDX=MIT",
+      "timestamp": "2026-12-29T07:05:35.463705+00:00"
     },
     {
-      "run_id": "media-20261228-070359",
+      "run_id": "media-20261229-070453",
       "entity_slug": "seamless-m4t-v2-large",
       "entity_name": "seamless-m4t-v2-large",
       "auto_discovered": true,
       "verdict": "FLAGGED_LICENSE_TRAP",
       "checks_passed": 4,
       "checks_failed": 0,
-      "evidence_summary": "GitHub 11,929\u2605 \u00b7 HF 331,509 dl/30d \u00b7 Auto-discovered via HF \u00b7 Non-commercial weights warning attached",
-      "timestamp": "2026-12-28T07:04:33.544477+00:00"
+      "evidence_summary": "GitHub 11,929\u2605 \u00b7 HF 323,074 dl/30d \u00b7 Auto-discovered via HF \u00b7 Non-commercial weights warning attached",
+      "timestamp": "2026-12-29T07:05:35.463709+00:00"
     }
   ]
 }

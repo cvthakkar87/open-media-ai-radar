@@ -1,7 +1,7 @@
-# VoiceVideoRadar Automated Run Report — 2026-12-28
+# VoiceVideoRadar Automated Run Report — 2026-12-29
 
 - **Verification Status:** PASSED
-- **Alert Status:** Silent (no exceptions)
+- **Alert Status:** ALERT TRIGGERED — Data source(s) stopped responding: arXiv API
 - **Pages Published:** 549 total HTML (63 indexed in `sitemap.xml`, 486 `noindex, follow` long-tail)
 - **Model Families:** 41 canonical families (11 near-duplicate variants grouped inside pages)
 - **License Breakdown (41/41):** 20 Commercial-Safe · 5 Conditional/Capped · 9 Needs Review · 7 NC traps
@@ -9,7 +9,7 @@
 - **Models Added Today:** 0
 - **License Verdicts Changed Today:** 0
 - **Flagged `Needs Review`:** 9 (excluded from Commercial-Safe filter)
-- **Data Sources:** GitHub=OK · Hugging Face=OK · arXiv=OK
+- **Data Sources:** GitHub=OK · Hugging Face=OK · arXiv=DOWN
 - **Traffic/Revenue Milestones:** Not connected yet (TODO: add Cloudflare Analytics / Vast.ai API token to evaluate)
 
 ## Models Flagged `Needs Review`

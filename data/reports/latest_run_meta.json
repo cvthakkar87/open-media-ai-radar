@@ -1,22 +1,22 @@
 {
-  "run_id": "media-20261229-070453",
-  "date": "2026-12-29",
-  "generated_at": "2026-12-29T07:05:35.464274+00:00",
+  "run_id": "media-20261230-065120",
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T06:51:44.996467+00:00",
   "stats": {
     "total_models": 41,
     "total_audited_entries": 52,
     "merged_variants_count": 11,
     "curated_seed_count": 18,
     "auto_discovered_count": 23,
-    "total_github_stars": 817737,
-    "total_hf_downloads_30d": 42471163,
+    "total_github_stars": 818853,
+    "total_hf_downloads_30d": 42680841,
     "commercial_safe_count": 20,
     "needs_review_count": 9,
     "geo_or_rev_cap_count": 5,
     "non_commercial_trap_count": 7,
     "comfyui_ready_count": 18,
     "consumer_16gb_count": 31,
-    "fresh_papers_count": 0
+    "fresh_papers_count": 10
   },
   "data_source_health": {
     "github_ok": true,
@@ -26,11 +26,11 @@
     "huggingface_ok": true,
     "huggingface_200_count": 42,
     "huggingface_attempted": 42,
-    "arxiv_ok": false,
-    "arxiv_papers_count": 0
+    "arxiv_ok": true,
+    "arxiv_papers_count": 10
   },
   "new_events": [],
-  "new_papers_archived": 0,
+  "new_papers_archived": 10,
   "needs_review_models": [
     {
       "slug": "vibevoice-1-5b",

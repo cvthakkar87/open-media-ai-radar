@@ -1,7 +1,5 @@
 {
-  "date": "2026-12-29",
-  "alert_triggered": true,
-  "alert_reasons": [
-    "Data source(s) stopped responding: arXiv API"
-  ]
+  "date": "2026-12-30",
+  "alert_triggered": false,
+  "alert_reasons": []
 }

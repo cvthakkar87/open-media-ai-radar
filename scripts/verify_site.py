@@ -322,6 +322,40 @@ def main() -> int:
                         f"Guide /guides/{g_slug}/ contains Checked: {d_str} newer than underlying license_checked_at max {max_data_date}"
                     )
 
+    # 4d. Merged Variant 301 Redirects Gate (site/_redirects)
+    redirect_errors: list[str] = []
+    merged_pairs: list[tuple[str, str]] = []
+    seen_variant_slugs: set[str] = set()
+    for m in models:
+        p_slug = m["slug"]
+        for v in m.get("variants") or []:
+            v_slug = (v.get("slug") or "").strip()
+            if not v_slug or v_slug == p_slug or v_slug in seen_variant_slugs:
+                continue
+            if (SITE / "models" / v_slug / "index.html").exists():
+                continue
+            seen_variant_slugs.add(v_slug)
+            merged_pairs.append((v_slug, p_slug))
+
+    if merged_pairs:
+        redirects_path = SITE / "_redirects"
+        if not redirects_path.exists() or redirects_path.stat().st_size == 0:
+            redirect_errors.append("Missing or empty site/_redirects for merged model variants")
+        else:
+            redirect_lines = {
+                line.strip()
+                for line in redirects_path.read_text(encoding="utf-8").splitlines()
+                if line.strip() and not line.strip().startswith("#")
+            }
+            for v_slug, p_slug in merged_pairs:
+                expected_rule = f"/models/{v_slug}/ /models/{p_slug}/ 301"
+                if expected_rule not in redirect_lines:
+                    redirect_errors.append(f"Missing 301 redirect rule in site/_redirects: {expected_rule}")
+                if not (SITE / "models" / p_slug / "index.html").exists():
+                    redirect_errors.append(
+                        f"Redirect target does not exist for variant '{v_slug}': site/models/{p_slug}/index.html"
+                    )
+
     if broken_links:
         hard_errors.append(f"Found {len(broken_links)} broken internal links")
     if missing_source_pages:
@@ -342,6 +376,8 @@ def main() -> int:
         hard_errors.extend(breakdown_errors)
     if guide_errors:
         hard_errors.extend(guide_errors)
+    if redirect_errors:
+        hard_errors.extend(redirect_errors)
 
     # 5. Load pipeline run metadata & evaluate exception-only alert triggers
     run_meta: dict[str, Any] = {}

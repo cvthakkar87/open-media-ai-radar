@@ -2445,6 +2445,26 @@ def write_sitemap_and_robots(sitemap_urls: list[tuple[str, str]]) -> None:
     (SITE_DIR / "_headers").write_text(cf_headers, encoding="utf-8")
 
 
+def write_redirects(models: list[dict[str, Any]]) -> None:
+    """Auto-generates Cloudflare Workers Static Assets _redirects for merged model variants."""
+    lines = [
+        "# Auto-generated 301 redirects for merged model family variants -> canonical parent pages",
+    ]
+    seen_variants: set[str] = set()
+    for m in models:
+        p_slug = m["slug"]
+        for v in m.get("variants") or []:
+            v_slug = (v.get("slug") or "").strip()
+            if not v_slug or v_slug == p_slug or v_slug in seen_variants:
+                continue
+            if (SITE_DIR / "models" / v_slug / "index.html").exists():
+                continue
+            seen_variants.add(v_slug)
+            lines.append(f"/models/{v_slug} /models/{p_slug}/ 301")
+            lines.append(f"/models/{v_slug}/ /models/{p_slug}/ 301")
+    (SITE_DIR / "_redirects").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     data = json.loads(DATA_JSON.read_text(encoding="utf-8"))
     if SITE_DIR.exists():
@@ -2472,6 +2492,7 @@ def main() -> None:
     generate_comparison_guides(guide_plans, sitemap_urls)
     generate_trust_and_monetization_pages(data, sitemap_urls)
     write_sitemap_and_robots(sitemap_urls)
+    write_redirects(models)
 
     total_html = sum(1 for _ in SITE_DIR.rglob("*.html"))
     mode = "FULL (long-tail indexed)" if INDEX_LONG_TAIL else "LAUNCH THROTTLE (core indexed, long-tail noindex & omitted from sitemap)"

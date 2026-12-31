@@ -1,0 +1,23 @@
+# Auto-generated 301 redirects for merged model family variants -> canonical parent pages
+/models/ltx-2-5 /models/ltx-video/ 301
+/models/ltx-2-5/ /models/ltx-video/ 301
+/models/ltx-2-3 /models/ltx-video/ 301
+/models/ltx-2-3/ /models/ltx-video/ 301
+/models/whisper-large-v3 /models/whisper-large-v3-turbo/ 301
+/models/whisper-large-v3/ /models/whisper-large-v3-turbo/ 301
+/models/vibevoice-realtime-0-5b /models/vibevoice-1-5b/ 301
+/models/vibevoice-realtime-0-5b/ /models/vibevoice-1-5b/ 301
+/models/wan2-1-t2v-14b /models/wan-2-2/ 301
+/models/wan2-1-t2v-14b/ /models/wan-2-2/ 301
+/models/wan2-2-ti2v-5b /models/wan-2-2/ 301
+/models/wan2-2-ti2v-5b/ /models/wan-2-2/ 301
+/models/stable-video-diffusion-img2vid /models/stable-video-diffusion-img2vid-xt/ 301
+/models/stable-video-diffusion-img2vid/ /models/stable-video-diffusion-img2vid-xt/ 301
+/models/s2-pro /models/fish-speech/ 301
+/models/s2-pro/ /models/fish-speech/ 301
+/models/speaker-diarization-community-1 /models/speaker-diarization-3-1/ 301
+/models/speaker-diarization-community-1/ /models/speaker-diarization-3-1/ 301
+/models/cohere-transcribe-03-2026 /models/cohere-transcribe-2-0/ 301
+/models/cohere-transcribe-03-2026/ /models/cohere-transcribe-2-0/ 301
+/models/parakeet-tdt-0-6b-v2 /models/parakeet-tdt-0-6b-v3/ 301
+/models/parakeet-tdt-0-6b-v2/ /models/parakeet-tdt-0-6b-v3/ 301

@@ -1,0 +1,44 @@
+model_slug,model_name,provider,endpoint_id,resolution,includes_audio,raw_unit,raw_price_usd,normalized_usd_per_min,min_monthly_commitment_usd,credits_expire,source_url,last_verified_at
+minimax-hailuo,MiniMax Hailuo 02 / H3 Max,fal,minimax/h3-max-turbo/text-to-video,480p,False,per_second,0.025,1.5,0,False,https://fal.ai/models/minimax/h3-max-turbo/text-to-video,2027-01-01T06:17:43.115718+00:00
+seedance,ByteDance Seedance 2.0 / 1.0,replicate,replicate/bytedance/seedance-1-pro-fast,720p,False,per_second,0.025,1.5,0,False,https://replicate.com/bytedance/seedance-1-pro-fast,2027-01-01T06:17:43.115718+00:00
+seedance,ByteDance Seedance 2.0 / 1.0,replicate,replicate/bytedance/seedance-1-lite,720p,False,per_second,0.036,2.16,0,False,https://replicate.com/bytedance/seedance-1-lite,2027-01-01T06:17:43.115718+00:00
+minimax-hailuo,MiniMax Hailuo 02 / H3 Max,fal,fal-ai/minimax/hailuo-02/standard/text-to-video,720p,False,per_second,0.045,2.7,0,False,https://fal.ai/models/fal-ai/minimax/hailuo-02/standard/text-to-video,2027-01-01T06:17:43.115718+00:00
+runway-gen-4,Runway Gen-4.5 / Gen-4 Turbo,runway,runwayml/gen4_turbo,720p,False,per_credit_sec,0.05,3.0,0,False,https://docs.dev.runwayml.com/guides/pricing/,2027-01-01T06:17:43.115718+00:00
+veo,Google Veo 3.1 / Fast / Lite,fal,fal-ai/veo3.1/lite,720p,False,per_second,0.05,3.0,0,False,https://fal.ai/models/fal-ai/veo3.1/lite,2027-01-01T06:17:43.115718+00:00
+veo,Google Veo 3.1 / Fast / Lite,google_vertex,vertex_ai/veo-3.1-lite-generate-001,720p,False,per_second,0.05,3.0,0,False,https://cloud.google.com/vertex-ai/generative-ai/pricing,2027-01-01T06:17:43.115718+00:00
+seedance,ByteDance Seedance 2.0 / 1.0,replicate,replicate/bytedance/seedance-1-pro,720p,False,per_second,0.06,3.6,0,False,https://replicate.com/bytedance/seedance-1-pro,2027-01-01T06:17:43.115718+00:00
+kling,Kling 4.5 / 4 / 2.5 Turbo,fal,fal-ai/kling-video/v2.5-turbo/pro/text-to-video,1080p,False,per_second,0.07,4.2,0,False,https://fal.ai/models/fal-ai/kling-video/v2.5-turbo/pro/text-to-video,2027-01-01T06:17:43.115718+00:00
+kling,Kling 4.5 / 4 / 2.5 Turbo,replicate,replicate/kwaivgi/kling-v2.5-turbo-pro,1080p,False,per_second,0.07,4.2,0,False,https://replicate.com/kwaivgi/kling-v2.5-turbo-pro,2027-01-01T06:17:43.115718+00:00
+minimax-hailuo,MiniMax Hailuo 02 / H3 Max,fal,fal-ai/minimax/hailuo-02/pro/text-to-video,1080p,False,per_second,0.08,4.8,0,False,https://fal.ai/models/fal-ai/minimax/hailuo-02/pro/text-to-video,2027-01-01T06:17:43.115718+00:00
+minimax-hailuo,MiniMax Hailuo 02 / H3 Max,fal,minimax/h3-max-turbo/text-to-video,1080p,False,per_second,0.08,4.8,0,False,https://fal.ai/models/minimax/h3-max-turbo/text-to-video,2027-01-01T06:17:43.115718+00:00
+veo,Google Veo 3.1 / Fast / Lite,google_vertex,vertex_ai/veo-3.1-lite-generate-001,1080p,False,per_second,0.08,4.8,0,False,https://cloud.google.com/vertex-ai/generative-ai/pricing,2027-01-01T06:17:43.115718+00:00
+wan-video,Alibaba Wan 3.0 / 2.7 / 2.2,fal,fal-ai/wan/v2.2-a14b/text-to-video,720p,False,per_second,0.08,4.8,0,False,https://fal.ai/models/fal-ai/wan/v2.2-a14b/text-to-video,2027-01-01T06:17:43.115718+00:00
+wan-video,Alibaba Wan 3.0 / 2.7 / 2.2,dashscope,dashscope/wan3.0-video,720p,False,per_second,0.082513,4.9508,0,False,https://www.alibabacloud.com/help/en/model-studio/billing,2027-01-01T06:17:43.115718+00:00
+wan-video,Alibaba Wan 3.0 / 2.7 / 2.2,dashscope,dashscope/wan2.7-t2v,720p,False,per_second,0.086012,5.1607,0,False,https://www.alibabacloud.com/help/en/model-studio/billing,2027-01-01T06:17:43.115718+00:00
+kling,Kling 4.5 / 4 / 2.5 Turbo,fal,kling/v4/flash/text-to-video,720p,False,per_second,0.094,5.64,0,False,https://fal.ai/models/kling/v4/flash/text-to-video,2027-01-01T06:17:43.115718+00:00
+minimax-hailuo,MiniMax Hailuo 02 / H3 Max,runway,runwayml/hailuo3,720p,False,per_second,0.1,6.0,0,True,https://docs.dev.runwayml.com/guides/pricing/,2027-01-01T06:17:43.115718+00:00
+veo,Google Veo 3.1 / Fast / Lite,google_vertex,vertex_ai/veo-3.1-fast-generate-001,720p,True,per_second,0.1,6.0,0,False,https://cloud.google.com/vertex-ai/generative-ai/pricing,2027-01-01T06:17:43.115718+00:00
+wan-video,Alibaba Wan 3.0 / 2.7 / 2.2,fal,alibaba/wan-3.0/text-to-video,720p,False,per_second,0.1,6.0,0,False,https://fal.ai/models/alibaba/wan-3.0/text-to-video,2027-01-01T06:17:43.115718+00:00
+wan-video,Alibaba Wan 3.0 / 2.7 / 2.2,fal,fal-ai/wan/v2.7/text-to-video,720p,False,per_second,0.1,6.0,0,False,https://fal.ai/models/fal-ai/wan/v2.7/text-to-video,2027-01-01T06:17:43.115718+00:00
+wan-video,Alibaba Wan 3.0 / 2.7 / 2.2,replicate,replicate/alibaba/wan-3,720p,False,per_second,0.1,6.0,0,False,https://replicate.com/alibaba/wan-3,2027-01-01T06:17:43.115718+00:00
+kling,Kling 4.5 / 4 / 2.5 Turbo,runway,runwayml/kling2.5_turbo_pro,1080p,False,per_second,0.12,7.2,0,False,https://docs.dev.runwayml.com/guides/pricing/,2027-01-01T06:17:43.115718+00:00
+runway-gen-4,Runway Gen-4.5 / Gen-4 Turbo,runway,runwayml/gen4.5,1080p,False,per_credit_sec,0.12,7.2,0,False,https://docs.dev.runwayml.com/guides/pricing/,2027-01-01T06:17:43.115718+00:00
+veo,Google Veo 3.1 / Fast / Lite,google_vertex,vertex_ai/veo-3.1-fast-generate-001,1080p,True,per_second,0.12,7.2,0,False,https://cloud.google.com/vertex-ai/generative-ai/pricing,2027-01-01T06:17:43.115718+00:00
+seedance,ByteDance Seedance 2.0 / 1.0,volcengine,volcengine/doubao-seedance-2-0-260128,720p,False,per_second,0.141943,8.5166,0,False,https://www.volcengine.com/docs/82379/1099320,2027-01-01T06:17:43.115718+00:00
+veo,Google Veo 3.1 / Fast / Lite,fal,fal-ai/veo3.1/fast,1080p,True,per_second,0.15,9.0,0,False,https://fal.ai/models/fal-ai/veo3.1/fast,2027-01-01T06:17:43.115718+00:00
+kling,Kling 4.5 / 4 / 2.5 Turbo,runway,runwayml/kling_4,720p,False,per_second,0.157,9.42,0,False,https://docs.dev.runwayml.com/guides/pricing/,2027-01-01T06:17:43.115718+00:00
+kling,Kling 4.5 / 4 / 2.5 Turbo,replicate,replicate/kwaivgi/kling-v4.5-preview,1080p,False,per_second,0.197,11.82,0,False,https://replicate.com/kwaivgi/kling-v4.5-preview,2027-01-01T06:17:43.115718+00:00
+wan-video,Alibaba Wan 3.0 / 2.7 / 2.2,fal,alibaba/wan-3.0/text-to-video,1080p,False,per_second,0.2,12.0,0,False,https://fal.ai/models/alibaba/wan-3.0/text-to-video,2027-01-01T06:17:43.115718+00:00
+wan-video,Alibaba Wan 3.0 / 2.7 / 2.2,replicate,replicate/alibaba/wan-3,1080p,False,per_second,0.2,12.0,0,False,https://replicate.com/alibaba/wan-3,2027-01-01T06:17:43.115718+00:00
+kling,Kling 4.5 / 4 / 2.5 Turbo,fal,kling/v4/text-to-video,1080p,False,per_second,0.235,14.1,0,False,https://fal.ai/models/kling/v4/text-to-video,2027-01-01T06:17:43.115718+00:00
+kling,Kling 4.5 / 4 / 2.5 Turbo,runway,runwayml/kling_4,1080p,False,per_second,0.235,14.1,0,False,https://docs.dev.runwayml.com/guides/pricing/,2027-01-01T06:17:43.115718+00:00
+kling,Kling 4.5 / 4 / 2.5 Turbo,fal,kling/v4.5-preview/text-to-video,1080p,False,per_second,0.246,14.76,0,False,https://fal.ai/models/kling/v4.5-preview/text-to-video,2027-01-01T06:17:43.115718+00:00
+kling,Kling 4.5 / 4 / 2.5 Turbo,runway,runwayml/kling_4_5,1080p,False,per_second,0.246,14.76,0,False,https://docs.dev.runwayml.com/guides/pricing/,2027-01-01T06:17:43.115718+00:00
+seedance,ByteDance Seedance 2.0 / 1.0,runway,runwayml/seedance2,720p,False,per_second,0.3,18.0,0,False,https://docs.dev.runwayml.com/guides/pricing/,2027-01-01T06:17:43.115718+00:00
+seedance,ByteDance Seedance 2.0 / 1.0,fal,bytedance/seedance-2.0/text-to-video,720p,False,per_second,0.3034,18.204,0,False,https://fal.ai/models/bytedance/seedance-2.0/text-to-video,2027-01-01T06:17:43.115718+00:00
+seedance,ByteDance Seedance 2.0 / 1.0,volcengine,volcengine/doubao-seedance-2-0-260128,1080p,False,per_second,0.354086,21.2451,0,False,https://www.volcengine.com/docs/82379/1099320,2027-01-01T06:17:43.115718+00:00
+seedance,ByteDance Seedance 2.0 / 1.0,fal,bytedance/seedance-2.0/us/text-to-video,720p,False,per_second,0.37,22.2,0,False,https://fal.ai/models/bytedance/seedance-2.0/us/text-to-video,2027-01-01T06:17:43.115718+00:00
+seedance,ByteDance Seedance 2.0 / 1.0,runway,runwayml/seedance2,1080p,False,per_second,0.4,24.0,0,False,https://docs.dev.runwayml.com/guides/pricing/,2027-01-01T06:17:43.115718+00:00
+veo,Google Veo 3.1 / Fast / Lite,fal,fal-ai/veo3.1,1080p,True,per_second,0.4,24.0,0,False,https://fal.ai/models/fal-ai/veo3.1,2027-01-01T06:17:43.115718+00:00
+veo,Google Veo 3.1 / Fast / Lite,google_vertex,vertex_ai/veo-3.1-generate-001,1080p,True,per_second,0.4,24.0,0,False,https://cloud.google.com/vertex-ai/generative-ai/pricing,2027-01-01T06:17:43.115718+00:00
+seedance,ByteDance Seedance 2.0 / 1.0,fal,bytedance/seedance-2.0/text-to-video,1080p,False,per_second,0.682,40.92,0,False,https://fal.ai/models/bytedance/seedance-2.0/text-to-video,2027-01-01T06:17:43.115718+00:00

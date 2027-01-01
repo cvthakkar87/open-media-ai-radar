@@ -18,6 +18,7 @@ Zero external dependencies (Python 3.10+ stdlib only).
 
 from __future__ import annotations
 
+import csv
 import datetime as dt
 import hashlib
 import html
@@ -2651,6 +2652,197 @@ def load_api_radar_data() -> dict[str, Any]:
     return out
 
 
+def write_csv_downloads(
+    local_data: dict[str, Any],
+    api_data: dict[str, Any],
+    out_dir: Path | None = None,
+) -> dict[str, int]:
+    """Exports 4 static CSV sheets (Python stdlib csv only) under site/downloads/."""
+    target_dir = out_dir or (SITE_DIR / "downloads")
+    target_dir.mkdir(parents=True, exist_ok=True)
+
+    def _write_csv(filename: str, headers: list[str], rows: list[list[Any]]) -> int:
+        out_path = target_dir / filename
+        with out_path.open("w", encoding="utf-8", newline="") as fh:
+            writer = csv.writer(fh, lineterminator="\n")
+            writer.writerow(headers)
+            writer.writerows(rows)
+        return len(rows)
+
+    api_by_slug = {m["slug"]: m for m in (api_data.get("models") or [])}
+    routes = api_data.get("routes") or []
+    counts: dict[str, int] = {}
+
+    # 1. video-api-pricing.csv
+    video_routes = sorted(
+        [r for r in routes if r.get("normalized_unit") == "usd_per_min_video"],
+        key=lambda x: (float(x.get("normalized_price_usd") or 0), str(x.get("model_slug") or ""), str(x.get("provider_id") or "")),
+    )
+    counts["video-api-pricing.csv"] = _write_csv(
+        "video-api-pricing.csv",
+        [
+            "model_slug",
+            "model_name",
+            "provider",
+            "endpoint_id",
+            "resolution",
+            "includes_audio",
+            "raw_unit",
+            "raw_price_usd",
+            "normalized_usd_per_min",
+            "min_monthly_commitment_usd",
+            "credits_expire",
+            "source_url",
+            "last_verified_at",
+        ],
+        [
+            [
+                r.get("model_slug", ""),
+                api_by_slug.get(r.get("model_slug", ""), {}).get("name", r.get("model_slug", "")),
+                r.get("provider_id", ""),
+                r.get("endpoint_id", ""),
+                r.get("resolution") or "Standard",
+                r.get("includes_audio") if r.get("includes_audio") is not None else "",
+                r.get("raw_unit", ""),
+                r.get("raw_price_usd", ""),
+                r.get("normalized_price_usd", ""),
+                int(r.get("min_monthly_commitment_usd") or 0),
+                bool(r.get("credits_expire", False)),
+                r.get("source_url", ""),
+                r.get("last_verified_at", ""),
+            ]
+            for r in video_routes
+        ],
+    )
+
+    # 2. voice-api-pricing.csv (all TTS + STT routes with explicit modality column)
+    voice_routes = sorted(
+        [r for r in routes if r.get("normalized_unit") == "usd_per_10min_voice"],
+        key=lambda x: (
+            str(api_by_slug.get(x.get("model_slug", ""), {}).get("modality", "voice_tts")),
+            float(x.get("normalized_price_usd") or 0),
+            str(x.get("provider_id") or ""),
+        ),
+    )
+    counts["voice-api-pricing.csv"] = _write_csv(
+        "voice-api-pricing.csv",
+        [
+            "modality",
+            "model_slug",
+            "model_name",
+            "provider",
+            "endpoint_id",
+            "raw_unit",
+            "raw_price_usd",
+            "normalized_usd_per_10min",
+            "min_monthly_commitment_usd",
+            "credits_expire",
+            "source_url",
+            "last_verified_at",
+        ],
+        [
+            [
+                api_by_slug.get(r.get("model_slug", ""), {}).get("modality", "voice_tts"),
+                r.get("model_slug", ""),
+                api_by_slug.get(r.get("model_slug", ""), {}).get("name", r.get("model_slug", "")),
+                r.get("provider_id", ""),
+                r.get("endpoint_id", ""),
+                r.get("raw_unit", ""),
+                r.get("raw_price_usd", ""),
+                r.get("normalized_price_usd", ""),
+                int(r.get("min_monthly_commitment_usd") or 0),
+                bool(r.get("credits_expire", False)),
+                r.get("source_url", ""),
+                r.get("last_verified_at", ""),
+            ]
+            for r in voice_routes
+        ],
+    )
+
+    # 3. api-deprecations.csv
+    deprecations = api_data.get("deprecations") or []
+    counts["api-deprecations.csv"] = _write_csv(
+        "api-deprecations.csv",
+        [
+            "provider",
+            "model_name",
+            "endpoint_id",
+            "announced_date",
+            "sunset_date",
+            "status",
+            "replacement_model_slug",
+            "still_hosted_on",
+            "source_url",
+        ],
+        [
+            [
+                d.get("provider_id", ""),
+                d.get("model_name", ""),
+                d.get("endpoint_id", ""),
+                d.get("announced_date", ""),
+                d.get("sunset_date", ""),
+                d.get("status", ""),
+                d.get("replacement_model_slug") or "",
+                "; ".join(d.get("still_hosted_on") or []),
+                d.get("source_url", ""),
+            ]
+            for d in deprecations
+        ],
+    )
+
+    # 4. commercial-safe-local-models.csv
+    status_rank = {
+        "commercial_safe": 0,
+        "geo_or_revenue_cap": 1,
+        "needs_review": 2,
+        "split_non_commercial": 3,
+        "archived_non_commercial": 4,
+    }
+    local_sorted = sorted(
+        local_data.get("models") or [],
+        key=lambda m: (status_rank.get(str(m.get("commercial_status") or ""), 5), str(m.get("name") or "").lower()),
+    )
+
+    def _fmt_hw(val: Any) -> Any:
+        return "Not verified yet" if val is None or val == "" else val
+
+    counts["commercial-safe-local-models.csv"] = _write_csv(
+        "commercial-safe-local-models.csv",
+        [
+            "model_name",
+            "slug",
+            "modality",
+            "min_vram_gb",
+            "recommended_vram_gb",
+            "mac_ram_gb",
+            "code_license",
+            "weights_license",
+            "commercial_status",
+            "geo_restrictions",
+            "source_url",
+            "last_verified_at",
+        ],
+        [
+            [
+                m.get("name", ""),
+                m.get("slug", ""),
+                m.get("category", ""),
+                _fmt_hw(m.get("min_vram_gb")),
+                _fmt_hw(m.get("recommended_vram_gb")),
+                _fmt_hw(m.get("mac_ram_gb")),
+                m.get("code_license") or "Not verified yet",
+                m.get("weights_license") or "Not verified yet",
+                m.get("commercial_status", ""),
+                m.get("geo_restrictions") or "None",
+                m.get("license_source_url") or "",
+                m.get("license_checked_at") or "",
+            ]
+            for m in local_sorted
+        ],
+    )
+    return counts
+
+
 def main() -> None:
     data = json.loads(DATA_JSON.read_text(encoding="utf-8"))
     if SITE_DIR.exists():
@@ -2729,6 +2921,9 @@ def main() -> None:
         api_by_slug={m["slug"]: m for m in api_data["models"]},
     )
     (feed_dir / "changes.xml").write_text(rss_xml, encoding="utf-8")
+
+    csv_counts = write_csv_downloads(data, api_data)
+    print(f"[CSV EXPORTS] " + " | ".join(f"{k}={v}" for k, v in csv_counts.items()))
 
     write_sitemap_and_robots(sitemap_urls)
     write_redirects(models)

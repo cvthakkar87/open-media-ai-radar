@@ -18,6 +18,7 @@ Exits non-zero on ANY hard verification failure so CI blocks commit & deploy.
 
 from __future__ import annotations
 
+import csv
 import datetime as dt
 import json
 import os
@@ -421,6 +422,79 @@ def main() -> int:
                 api_radar_errors.append("site/feed/changes.xml missing required <title> or <link> inside <channel>")
         except Exception as exc:
             api_radar_errors.append(f"Invalid XML in site/feed/changes.xml: {exc}")
+
+    expected_csvs = [
+        "video-api-pricing.csv",
+        "voice-api-pricing.csv",
+        "api-deprecations.csv",
+        "commercial-safe-local-models.csv",
+    ]
+    for csv_name in expected_csvs:
+        cfp = SITE / "downloads" / csv_name
+        if not cfp.exists() or cfp.stat().st_size == 0:
+            api_radar_errors.append(f"Missing or empty CSV download: site/downloads/{csv_name}")
+            continue
+        try:
+            with cfp.open("r", encoding="utf-8", newline="") as fh:
+                parsed_rows = list(csv.reader(fh))
+            if len(parsed_rows) < 2 or not parsed_rows[0]:
+                api_radar_errors.append(f"CSV download missing header or data rows: site/downloads/{csv_name}")
+        except Exception as exc:
+            api_radar_errors.append(f"Failed parsing CSV download site/downloads/{csv_name}: {exc}")
+
+    datadownload_pages = {
+        "/api-pricing/video/": ["/downloads/video-api-pricing.csv"],
+        "/api-pricing/voice/": ["/downloads/voice-api-pricing.csv"],
+        "/deprecations/": ["/downloads/api-deprecations.csv"],
+        "/calculators/local-vs-api/": ["/downloads/video-api-pricing.csv", "/downloads/voice-api-pricing.csv"],
+        "/licenses/commercial-safe-ai-audio-video/": ["/downloads/commercial-safe-local-models.csv"],
+    }
+    for rel_u, exp_paths in datadownload_pages.items():
+        fp = SITE / rel_u.strip("/") / "index.html"
+        if not fp.exists():
+            continue
+        p_html = fp.read_text(encoding="utf-8")
+        if 'download="' not in p_html:
+            api_radar_errors.append(f"Page missing download= button attribute: {rel_u}")
+        found_ds = None
+        for raw_ld in ld_re.findall(p_html):
+            try:
+                obj = json.loads(raw_ld)
+            except Exception:
+                continue
+            if isinstance(obj, dict) and obj.get("@type") == "Dataset":
+                found_ds = obj
+                break
+        if not found_ds:
+            api_radar_errors.append(f"Page missing Dataset JSON-LD: {rel_u}")
+            continue
+        if found_ds.get("isAccessibleForFree") is not True:
+            api_radar_errors.append(f"Dataset JSON-LD missing isAccessibleForFree=true: {rel_u}")
+        if found_ds.get("url") != f"{site_url}{rel_u}":
+            api_radar_errors.append(f"Dataset JSON-LD url mismatch on {rel_u}: {found_ds.get('url')}")
+        dist = found_ds.get("distribution")
+        exp_urls = [f"{site_url}{p}" for p in exp_paths]
+        if len(exp_paths) == 1:
+            if not (
+                isinstance(dist, dict)
+                and dist.get("@type") == "DataDownload"
+                and dist.get("encodingFormat") == "text/csv"
+                and dist.get("contentUrl") == exp_urls[0]
+            ):
+                api_radar_errors.append(f"Dataset DataDownload mismatch on {rel_u}: {dist}")
+        else:
+            if not (
+                isinstance(dist, list)
+                and len(dist) == len(exp_paths)
+                and all(
+                    isinstance(d, dict)
+                    and d.get("@type") == "DataDownload"
+                    and d.get("encodingFormat") == "text/csv"
+                    and d.get("contentUrl") == exp_urls[idx]
+                    for idx, d in enumerate(dist)
+                )
+            ):
+                api_radar_errors.append(f"Dataset DataDownload array mismatch on {rel_u}: {dist}")
 
     if broken_links:
         hard_errors.append(f"Found {len(broken_links)} broken internal links")

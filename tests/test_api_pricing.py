@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Unit tests for Cloud API pricing normalization, rollups, and Tier 2 hash diffing."""
 
+import csv
 import sys
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -21,7 +23,8 @@ from api_pricing_sync import (
     normalize_video_price,
     normalize_voice_price,
 )
-from api_radar_pages import build_changes_rss
+from api_radar_pages import _dataset_ld, build_changes_rss
+from generate_seo_site import write_csv_downloads
 
 
 class TestApiPricingSync(unittest.TestCase):
@@ -233,6 +236,138 @@ class TestApiPricingSync(unittest.TestCase):
         empty_xml = build_changes_rss("https://voicevideoradar.com", [], [], "2027-01-03T06:00:00+00:00")
         empty_root = ET.fromstring(empty_xml)
         self.assertEqual(len(empty_root.findall("channel/item")), 0)
+
+    def test_dataset_ld_datadownload(self) -> None:
+        single = _dataset_ld(
+            "https://voicevideoradar.com",
+            "/api-pricing/video/",
+            "Video Dataset",
+            "Desc",
+            "2027-01-01",
+            csv_paths=["/downloads/video-api-pricing.csv"],
+        )
+        self.assertTrue(single["isAccessibleForFree"])
+        self.assertEqual(single["url"], "https://voicevideoradar.com/api-pricing/video/")
+        self.assertEqual(
+            single["distribution"],
+            {
+                "@type": "DataDownload",
+                "contentUrl": "https://voicevideoradar.com/downloads/video-api-pricing.csv",
+                "encodingFormat": "text/csv",
+            },
+        )
+
+        dual = _dataset_ld(
+            "https://voicevideoradar.com",
+            "/calculators/local-vs-api/",
+            "Calc Dataset",
+            "Desc",
+            "2027-01-01",
+            csv_paths=["/downloads/video-api-pricing.csv", "/downloads/voice-api-pricing.csv"],
+        )
+        self.assertIsInstance(dual["distribution"], list)
+        self.assertEqual(len(dual["distribution"]), 2)
+        self.assertEqual(dual["distribution"][1]["contentUrl"], "https://voicevideoradar.com/downloads/voice-api-pricing.csv")
+
+    def test_write_csv_downloads(self) -> None:
+        local_data = {
+            "models": [
+                {
+                    "name": "Kokoro-82M",
+                    "slug": "kokoro-82m",
+                    "category": "Text-to-Speech",
+                    "min_vram_gb": 0,
+                    "recommended_vram_gb": None,
+                    "mac_ram_gb": 8,
+                    "code_license": "Apache-2.0",
+                    "weights_license": "Apache-2.0",
+                    "commercial_status": "commercial_safe",
+                    "geo_restrictions": "None",
+                    "license_source_url": "https://huggingface.co/hexgrad/Kokoro-82M",
+                    "license_checked_at": "2026-12-31",
+                }
+            ]
+        }
+        api_data = {
+            "models": [
+                {"slug": "kling", "name": "Kling", "modality": "video"},
+                {"slug": "elevenlabs", "name": "ElevenLabs", "modality": "voice_tts"},
+                {"slug": "speech-to-text-apis", "name": "STT APIs", "modality": "voice_stt"},
+            ],
+            "routes": [
+                {
+                    "model_slug": "kling",
+                    "provider_id": "fal",
+                    "endpoint_id": "kling/v4",
+                    "resolution": "1080p",
+                    "includes_audio": False,
+                    "raw_unit": "per_second",
+                    "raw_price_usd": 0.2,
+                    "normalized_unit": "usd_per_min_video",
+                    "normalized_price_usd": 12.0,
+                    "min_monthly_commitment_usd": 0,
+                    "credits_expire": False,
+                    "source_url": "https://fal.ai",
+                    "last_verified_at": "2027-01-01T00:00:00+00:00",
+                },
+                {
+                    "model_slug": "elevenlabs",
+                    "provider_id": "elevenlabs",
+                    "endpoint_id": "elevenlabs/v3",
+                    "raw_unit": "per_char",
+                    "raw_price_usd": 0.00008,
+                    "normalized_unit": "usd_per_10min_voice",
+                    "normalized_price_usd": 0.72,
+                    "min_monthly_commitment_usd": 5,
+                    "credits_expire": True,
+                    "source_url": "https://elevenlabs.io/pricing/api",
+                    "last_verified_at": "2027-01-01T00:00:00+00:00",
+                },
+                {
+                    "model_slug": "speech-to-text-apis",
+                    "provider_id": "groq",
+                    "endpoint_id": "groq/whisper-large-v3-turbo",
+                    "raw_unit": "per_second",
+                    "raw_price_usd": 0.000011,
+                    "normalized_unit": "usd_per_10min_voice",
+                    "normalized_price_usd": 0.0066,
+                    "min_monthly_commitment_usd": 0,
+                    "credits_expire": False,
+                    "source_url": "https://groq.com/pricing/",
+                    "last_verified_at": "2027-01-01T00:00:00+00:00",
+                },
+            ],
+            "deprecations": [
+                {
+                    "provider_id": "openai",
+                    "model_name": "sora-1",
+                    "endpoint_id": "sora-1",
+                    "announced_date": "Tracked via LiteLLM",
+                    "sunset_date": "2027-06-01",
+                    "status": "upcoming",
+                    "replacement_model_slug": "veo",
+                    "still_hosted_on": ["azure"],
+                    "source_url": "https://openai.com",
+                }
+            ],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            counts = write_csv_downloads(local_data, api_data, Path(tmp))
+            self.assertEqual(
+                counts,
+                {
+                    "video-api-pricing.csv": 1,
+                    "voice-api-pricing.csv": 2,
+                    "api-deprecations.csv": 1,
+                    "commercial-safe-local-models.csv": 1,
+                },
+            )
+            with (Path(tmp) / "commercial-safe-local-models.csv").open("r", encoding="utf-8") as fh:
+                rows = list(csv.DictReader(fh))
+            self.assertEqual(rows[0]["recommended_vram_gb"], "Not verified yet")
+            with (Path(tmp) / "voice-api-pricing.csv").open("r", encoding="utf-8") as fh:
+                vrows = list(csv.DictReader(fh))
+            self.assertEqual({r["modality"] for r in vrows}, {"voice_tts", "voice_stt"})
 
 
 if __name__ == "__main__":

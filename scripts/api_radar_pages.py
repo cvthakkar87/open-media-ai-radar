@@ -101,17 +101,36 @@ def _faq_ld(items: list[tuple[str, str]]) -> dict[str, Any]:
     }
 
 
-def _dataset_ld(site_url: str, rel_path: str, name: str, description: str, last_modified: str) -> dict[str, Any]:
-    return {
+def _dataset_ld(
+    site_url: str,
+    rel_path: str,
+    name: str,
+    description: str,
+    last_modified: str,
+    csv_paths: list[str] | None = None,
+) -> dict[str, Any]:
+    obj: dict[str, Any] = {
         "@context": "https://schema.org",
         "@type": "Dataset",
         "name": name,
         "description": description,
         "url": f"{site_url}{rel_path}",
+        "isAccessibleForFree": True,
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "dateModified": last_modified,
         "creator": {"@type": "Organization", "name": "VoiceVideoRadar", "url": f"{site_url}/"},
     }
+    if csv_paths:
+        downloads = [
+            {
+                "@type": "DataDownload",
+                "contentUrl": f"{site_url}{p}",
+                "encodingFormat": "text/csv",
+            }
+            for p in csv_paths
+        ]
+        obj["distribution"] = downloads[0] if len(downloads) == 1 else downloads
+    return obj
 
 
 def _render_faq_html(items: list[tuple[str, str]]) -> str:
@@ -279,6 +298,7 @@ def generate_api_radar_pages(
         ds_name: str,
         extra_scripts: str = "",
         priority: str = "0.85",
+        csv_paths: list[str] | None = None,
     ) -> None:
         html_doc = render_page(
             rel_path=rel_path,
@@ -287,7 +307,7 @@ def generate_api_radar_pages(
             body_html=body_html + _render_faq_html(faqs),
             breadcrumbs=breadcrumbs,
             extra_json_ld=[
-                _dataset_ld(site_url, rel_path, ds_name, description[:155], verified_date),
+                _dataset_ld(site_url, rel_path, ds_name, description[:155], verified_date, csv_paths=csv_paths),
                 _faq_ld(faqs),
             ],
             extra_scripts=extra_scripts,
@@ -340,9 +360,9 @@ def generate_api_radar_pages(
           <input id="filter-payg" type="checkbox" /> Pay-As-You-Go Only
         </label>
       </div>
-      <div style="font-size:13px;color:var(--muted);">
-        Estimated self-hosted RunPod RTX 4090 baseline: <strong id="usage-gpu-est" class="mono">$0.00/mo</strong> &middot;
-        <a href="../../calculators/local-vs-api/">Open Full Break-Even Calculator &rarr;</a>
+      <div style="font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <span>Estimated self-hosted RunPod RTX 4090 baseline: <strong id="usage-gpu-est" class="mono">$0.00/mo</strong> &middot; <a href="../../calculators/local-vs-api/">Open Full Break-Even Calculator &rarr;</a></span>
+        <a class="btn" style="padding:5px 11px;font-size:12.5px;" href="../../downloads/video-api-pricing.csv" download="video-api-pricing.csv">Download Live CSV &darr;</a>
       </div>
     </div>
 
@@ -370,6 +390,7 @@ def generate_api_radar_pages(
         "VoiceVideoRadar Video API Pricing Dataset",
         extra_scripts=_slider_script("#video-tbody", 60, "min/mo", 0.59, 6.0),
         priority="0.95",
+        csv_paths=["/downloads/video-api-pricing.csv"],
     )
 
     # 2. /api-pricing/voice/
@@ -417,9 +438,9 @@ def generate_api_radar_pages(
           <input id="filter-payg" type="checkbox" /> Pay-As-You-Go Only
         </label>
       </div>
-      <div style="font-size:13px;color:var(--muted);">
-        Estimated self-hosted RunPod RTX 4090 baseline: <strong id="usage-gpu-est" class="mono">$0.00/mo</strong> &middot;
-        <a href="../../compare/elevenlabs-vs-deepgram-vs-cartesia/">Compare ElevenLabs vs Deepgram vs Cartesia &rarr;</a>
+      <div style="font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <span>Estimated self-hosted RunPod RTX 4090 baseline: <strong id="usage-gpu-est" class="mono">$0.00/mo</strong> &middot; <a href="../../compare/elevenlabs-vs-deepgram-vs-cartesia/">Compare ElevenLabs vs Deepgram vs Cartesia &rarr;</a></span>
+        <a class="btn" style="padding:5px 11px;font-size:12.5px;" href="../../downloads/voice-api-pricing.csv" download="voice-api-pricing.csv">Download Live CSV &darr;</a>
       </div>
     </div>
 
@@ -462,6 +483,7 @@ def generate_api_radar_pages(
         "VoiceVideoRadar Voice API Pricing Dataset",
         extra_scripts=_slider_script(".voice-calc-tbody", 100, "x 10-min blocks", 0.59, 60.0),
         priority="0.95",
+        csv_paths=["/downloads/voice-api-pricing.csv"],
     )
 
     # 3. /deprecations/
@@ -519,12 +541,13 @@ def generate_api_radar_pages(
       <div class="card"><div class="kpi-label">Recently Sunset</div><div class="kpi-value">{len(sunset_deps)}</div><div class="kpi-sub">Check alternative hosts or local models</div></div>
       <div class="card"><div class="kpi-label">Total Tracked</div><div class="kpi-value">{len(deprecations)}</div><div class="kpi-sub">Video, TTS &amp; STT API endpoints</div></div>
     </div>
-    <div class="filter-bar">
+    <div class="filter-bar" style="justify-content:space-between;align-items:center;">
       <select id="dep-filter" aria-label="Filter deprecations by status">
         <option value="ALL">All Statuses ({len(deprecations)})</option>
         <option value="upcoming">Upcoming Only ({len(upcoming_deps)})</option>
         <option value="sunset">Already Sunset ({len(sunset_deps)})</option>
       </select>
+      <a class="btn" style="padding:5px 11px;font-size:12.5px;" href="../downloads/api-deprecations.csv" download="api-deprecations.csv">Download Live CSV &darr;</a>
     </div>
     <div class="table-wrap">
       <table class="responsive-cards">
@@ -548,6 +571,7 @@ def generate_api_radar_pages(
         "VoiceVideoRadar API Deprecation Tracker",
         extra_scripts=dep_script,
         priority="0.9",
+        csv_paths=["/downloads/api-deprecations.csv"],
     )
 
     # 4. /calculators/local-vs-api/
@@ -603,6 +627,10 @@ def generate_api_radar_pages(
     calc_body = f"""
     <h1>Local GPU vs. Cloud API Break-Even Calculator</h1>
     <p class="lead">Compare monthly spend across Cloud APIs, RunPod/Vast.ai GPU rental, and buying local hardware using live normalized API pricing ({_esc(verified_date)}).</p>
+    <div class="btn-row" style="margin-bottom:14px;">
+      <a class="btn" style="padding:5px 11px;font-size:12.5px;" href="../../downloads/video-api-pricing.csv" download="video-api-pricing.csv">Download Video API CSV &darr;</a>
+      <a class="btn" style="padding:5px 11px;font-size:12.5px;" href="../../downloads/voice-api-pricing.csv" download="voice-api-pricing.csv">Download Voice API CSV &darr;</a>
+    </div>
     <div class="card">
       <div class="calc-grid">
         <div>
@@ -654,6 +682,7 @@ def generate_api_radar_pages(
         "VoiceVideoRadar Local vs API Break-Even Model",
         extra_scripts=calc_script,
         priority="0.9",
+        csv_paths=["/downloads/video-api-pricing.csv", "/downloads/voice-api-pricing.csv"],
     )
 
     # ------------------------------------------------------------------
@@ -930,6 +959,9 @@ def generate_api_radar_pages(
     lic_body = f"""
     <h1>Commercial-Safe AI Audio &amp; Video License Audit</h1>
     <p class="lead">Complete split-license audit across all <strong>{len(local_models)}</strong> open-weight voice, video, and music families: <strong>{safe_n}</strong> Commercial-Safe · <strong>{cond_n}</strong> Conditional/Capped · <strong>{nr_n}</strong> Needs Review · <strong>{nc_n}</strong> NC traps.</p>
+    <div class="btn-row" style="margin-bottom:14px;">
+      <a class="btn" style="padding:5px 11px;font-size:12.5px;" href="../../downloads/commercial-safe-local-models.csv" download="commercial-safe-local-models.csv">Download Live CSV &darr;</a>
+    </div>
     <div class="table-wrap">
       <table class="responsive-cards">
         <thead><tr><th>Model Family</th><th>License Verdict &amp; Source</th><th>Geo / Cap Terms</th><th>VRAM Floor</th></tr></thead>
@@ -951,6 +983,7 @@ def generate_api_radar_pages(
         ],
         "VoiceVideoRadar Commercial License Audit Dataset",
         priority="0.9",
+        csv_paths=["/downloads/commercial-safe-local-models.csv"],
     )
 
 

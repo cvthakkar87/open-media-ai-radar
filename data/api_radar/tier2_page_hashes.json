@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "generated_at": "2027-01-01T06:10:49.162053+00:00",
+    "date": "2027-01-01",
+    "litellm_ok": true,
+    "changelog_ok": true,
+    "fal_api_used": false,
+    "fal_routes_updated": 0,
+    "tier2_changed_providers": [],
+    "price_changes_detected": 0
+  },
+  "pages": {
+    "elevenlabs": {
+      "source_hash": "5ef2847955c38979b256489a14229fb3e1eb21a2d403328b7c9c4287a84f5e37",
+      "changed": false,
+      "needs_review": false,
+      "last_verified_at": "2027-01-01T06:10:49.162053+00:00",
+      "last_changed_at": null,
+      "name": "ElevenLabs API Pricing",
+      "url": "https://elevenlabs.io/pricing/api",
+      "http_status": 200,
+      "error": ""
+    },
+    "deepgram": {
+      "name": "Deepgram Pricing",
+      "url": "https://deepgram.com/pricing",
+      "http_status": 429,
+      "error": "HTTP 429",
+      "source_hash": null,
+      "changed": false,
+      "needs_review": false,
+      "last_verified_at": null,
+      "last_changed_at": null
+    },
+    "cartesia": {
+      "source_hash": "edf1565dc3dede28abfd45970b10fdad37221c304c51df8902fd274a13a5683f",
+      "changed": false,
+      "needs_review": false,
+      "last_verified_at": "2027-01-01T06:10:49.162053+00:00",
+      "last_changed_at": null,
+      "name": "Cartesia Pricing",
+      "url": "https://cartesia.ai/pricing",
+      "http_status": 200,
+      "error": ""
+    },
+    "runway": {
+      "source_hash": "e120bb39637311493e9f790e6a4b5413b1e5a5539f9721bf6f291288a7673708",
+      "changed": false,
+      "needs_review": false,
+      "last_verified_at": "2027-01-01T06:10:49.162053+00:00",
+      "last_changed_at": null,
+      "name": "Runway API Pricing Docs",
+      "url": "https://docs.dev.runwayml.com/guides/pricing/",
+      "http_status": 200,
+      "error": ""
+    },
+    "minimax": {
+      "source_hash": "82d0eb1efba6e40624f599183bdd1f96cd8cff8574e415e20a4103b50bda399c",
+      "changed": false,
+      "needs_review": false,
+      "last_verified_at": "2027-01-01T06:10:49.162053+00:00",
+      "last_changed_at": null,
+      "name": "MiniMax API Pricing",
+      "url": "https://www.minimax.io/price",
+      "http_status": 200,
+      "error": ""
+    },
+    "runpod": {
+      "source_hash": "188988d90d365698e691a7cf594ad446c218160733813500848de7cfd5d8b362",
+      "changed": false,
+      "needs_review": false,
+      "last_verified_at": "2027-01-01T06:10:49.162053+00:00",
+      "last_changed_at": null,
+      "name": "RunPod GPU Pricing",
+      "url": "https://www.runpod.io/pricing",
+      "http_status": 200,
+      "error": ""
+    }
+  },
+  "runpod_gpu_baselines": [
+    {
+      "gpu_id": "l4_24gb",
+      "name": "NVIDIA L4 (24 GB VRAM)",
+      "provider": "RunPod",
+      "hourly_usd": 0.44,
+      "vram_gb": 24,
+      "notes": "Reference Baseline (verify current rate at runpod.io/pricing)",
+      "source_url": "https://www.runpod.io/pricing"
+    },
+    {
+      "gpu_id": "rtx_4090_24gb",
+      "name": "NVIDIA RTX 4090 (24 GB VRAM)",
+      "provider": "RunPod",
+      "hourly_usd": 0.59,
+      "vram_gb": 24,
+      "notes": "Reference Baseline (verify current rate at runpod.io/pricing)",
+      "source_url": "https://www.runpod.io/pricing"
+    },
+    {
+      "gpu_id": "a100_80gb",
+      "name": "NVIDIA A100 (80 GB VRAM)",
+      "provider": "RunPod",
+      "hourly_usd": 1.64,
+      "vram_gb": 80,
+      "notes": "Reference Baseline (verify current rate at runpod.io/pricing)",
+      "source_url": "https://www.runpod.io/pricing"
+    },
+    {
+      "gpu_id": "vast_rtx_4090_spot",
+      "name": "RTX 4090 Spot (24 GB VRAM)",
+      "provider": "Vast.ai",
+      "hourly_usd": 0.35,
+      "vram_gb": 24,
+      "notes": "Spot Reference Baseline (verify current rate at cloud.vast.ai)",
+      "source_url": "https://cloud.vast.ai/?ref_id=934170"
+    }
+  ]
+}

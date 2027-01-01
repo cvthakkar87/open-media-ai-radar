@@ -364,6 +364,51 @@ def main() -> int:
                         f"Redirect target does not exist for variant '{v_slug}': site/models/{p_slug}/index.html"
                     )
 
+    # 4e. Cloud API Pricing & Deprecation Radar Pages Gate (16 net-new indexed URLs)
+    api_radar_errors: list[str] = []
+    api_radar_urls = [
+        "/api-pricing/video/",
+        "/api-pricing/voice/",
+        "/deprecations/",
+        "/calculators/local-vs-api/",
+        "/api-pricing/kling/",
+        "/api-pricing/veo/",
+        "/api-pricing/seedance/",
+        "/api-pricing/wan-video/",
+        "/api-pricing/runway-gen-4/",
+        "/api-pricing/elevenlabs/",
+        "/compare/elevenlabs-vs-deepgram-vs-cartesia/",
+        "/compare/fal-vs-replicate-video-pricing/",
+        "/compare/kling-vs-veo-vs-runway-pricing/",
+        "/alternatives/suno-open-source-commercial/",
+        "/hardware/rtx-3060-12gb/",
+        "/licenses/commercial-safe-ai-audio-video/",
+    ]
+    for rel_u in api_radar_urls:
+        fp = SITE / rel_u.strip("/") / "index.html"
+        full_u = f"{site_url}{rel_u}"
+        if not fp.exists() or fp.stat().st_size == 0:
+            api_radar_errors.append(f"Missing or empty API Radar page: site{rel_u}index.html")
+            continue
+        p_html = fp.read_text(encoding="utf-8")
+        if full_u not in sitemap_set:
+            api_radar_errors.append(f"API Radar page missing from sitemap.xml: {full_u}")
+        if 'content="noindex' in p_html.lower():
+            api_radar_errors.append(f"API Radar page must be indexable but has noindex: {rel_u}")
+        if f'<link rel="canonical" href="{full_u}" />' not in p_html:
+            api_radar_errors.append(f"API Radar page missing canonical URL: {full_u}")
+        if '"@type": "Dataset"' not in p_html or '"@type": "FAQPage"' not in p_html:
+            api_radar_errors.append(f"API Radar page missing Dataset or FAQPage JSON-LD: {rel_u}")
+        if p_html.count("data-beehiiv-form=") > 1:
+            api_radar_errors.append(f"API Radar page duplicates beehiiv embed (>1): {rel_u}")
+    if (SITE / "gpu").exists():
+        api_radar_errors.append("Deprecated site/gpu/ directory still exists; GPU pages must live under /hardware/.")
+    voice_fp = SITE / "api-pricing" / "voice" / "index.html"
+    if voice_fp.exists():
+        v_html = voice_fp.read_text(encoding="utf-8")
+        if 'id="voice-tts-tbody"' not in v_html or 'id="voice-stt-tbody"' not in v_html:
+            api_radar_errors.append("/api-pricing/voice/ must separate TTS (voice-tts-tbody) and STT (voice-stt-tbody) tables.")
+
     if broken_links:
         hard_errors.append(f"Found {len(broken_links)} broken internal links")
     if missing_source_pages:
@@ -386,6 +431,8 @@ def main() -> int:
         hard_errors.extend(guide_errors)
     if redirect_errors:
         hard_errors.extend(redirect_errors)
+    if api_radar_errors:
+        hard_errors.extend(api_radar_errors)
 
     # 5. Load pipeline run metadata & evaluate exception-only alert triggers
     run_meta: dict[str, Any] = {}
@@ -486,6 +533,21 @@ def main() -> int:
         encoding="utf-8",
     )
 
+    api_radar_meta_path = ROOT / "data" / "api_radar" / "api_models.json"
+    api_radar_summary = "Not synced yet"
+    if api_radar_meta_path.exists():
+        try:
+            am = json.loads(api_radar_meta_path.read_text(encoding="utf-8"))
+            am_meta = am.get("meta") or {}
+            t2_chg = am_meta.get("tier2_changed_providers") or []
+            api_radar_summary = (
+                f"{len(am.get('models') or [])} API models · "
+                f"{am_meta.get('price_changes_detected', 0)} price change(s) · "
+                f"Tier2 changed={','.join(t2_chg) if t2_chg else 'none'}"
+            )
+        except Exception:
+            api_radar_summary = "Metadata parse error"
+
     md_lines = [
         f"# VoiceVideoRadar Automated Run Report — {today_iso}",
         "",
@@ -494,6 +556,7 @@ def main() -> int:
         f"- **Pages Published:** {len(html_files)} total HTML ({len(sitemap_urls)} indexed in `sitemap.xml`, {noindex_count} `noindex, follow` long-tail)",
         f"- **Model Families:** {len(models)} canonical families ({data.get('stats', {}).get('merged_variants_count', 0)} near-duplicate variants grouped inside pages)",
         f"- **License Breakdown ({data_sum}/{len(models)}):** {data_safe} Commercial-Safe · {data_cond} Conditional/Capped · {data_nr} Needs Review · {data_nc} NC traps",
+        f"- **Cloud API Radar:** {api_radar_summary}",
         f"- **Broken Internal Links Found:** {len(broken_links)}",
         f"- **Models Added Today:** {len(models_added)}",
         f"- **License Verdicts Changed Today:** {len(license_changes)}",

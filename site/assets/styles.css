@@ -740,3 +740,40 @@ tr:last-child td, tr:last-child th { border-bottom: none; }
   font-size: 13.5px;
 }
 
+/* Cloud API Pricing & Deprecation Radar */
+.api-slider-box {
+  margin: 16px 0 18px;
+}
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px 16px;
+}
+.calc-result-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.spread-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 999px;
+  background: var(--warning-bg);
+  color: var(--warning);
+  border: 1px solid var(--warning-bd);
+}
+.trap-pill {
+  font-size: 11px;
+  padding: 2px 7px;
+  margin: 2px 2px 2px 0;
+}
+.countdown-badge {
+  font-weight: 600;
+  color: var(--warning);
+}
+
+

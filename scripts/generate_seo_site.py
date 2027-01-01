@@ -560,20 +560,29 @@ def render_beehiiv_embed() -> str:
     return ""
 
 
-def render_newsletter_section(root_prefix: str = "") -> str:
+def render_newsletter_section(
+    root_prefix: str = "",
+    headline: str | None = None,
+    subcopy: str | None = None,
+) -> str:
     nl = MONETIZATION.get("newsletter") or {}
-    headline = nl.get("headline") or "New commercial-safe models, once a week. No spam."
+    hl = headline or nl.get("headline") or "New commercial-safe models, once a week. No spam."
     pub_name = nl.get("publication_name") or "VoiceVideoRadar Weekly"
     connected = bool(nl.get("connected"))
     embed_html = render_beehiiv_embed()
     privacy_href = f"{root_prefix}privacy/"
+    sub_html = (
+        f'{esc(subcopy)} (<a href="{esc(privacy_href)}">Privacy Policy</a>).'
+        if subcopy
+        else f'One concise email summarizing newly audited Apache-2.0 / MIT voice, video, and music drops plus license changes. Processed by beehiiv; unsubscribe in any email (<a href="{esc(privacy_href)}">Privacy Policy</a>).'
+    )
     if connected and embed_html:
         return f"""
         <section id="newsletter" class="newsletter-card" aria-label="Weekly Email Digest">
           <div class="newsletter-card-header">
             <div class="kpi-label">{esc(pub_name)}</div>
-            <h2 style="margin:6px 0 4px;">{esc(headline)}</h2>
-            <div style="font-size:13.5px;color:var(--muted);">One concise email summarizing newly audited Apache-2.0 / MIT voice, video, and music drops plus license changes. Processed by beehiiv; unsubscribe in any email (<a href="{esc(privacy_href)}">Privacy Policy</a>).</div>
+            <h2 style="margin:6px 0 4px;">{esc(hl)}</h2>
+            <div style="font-size:13.5px;color:var(--muted);">{sub_html}</div>
           </div>
           {embed_html}
         </section>
@@ -584,8 +593,8 @@ def render_newsletter_section(root_prefix: str = "") -> str:
         <section id="newsletter" class="newsletter-card" aria-label="Weekly Email Digest">
           <div class="newsletter-card-header">
             <div class="kpi-label">{esc(pub_name)}</div>
-            <h2 style="margin:6px 0 4px;">{esc(headline)}</h2>
-            <div style="font-size:13.5px;color:var(--muted);">One concise email summarizing newly audited Apache-2.0 / MIT voice, video, and music drops plus license changes.</div>
+            <h2 style="margin:6px 0 4px;">{esc(hl)}</h2>
+            <div style="font-size:13.5px;color:var(--muted);">{sub_html}</div>
           </div>
           <form class="newsletter-form" action="{esc(action_url)}" method="post" target="_blank">
             <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" />
@@ -599,7 +608,7 @@ def render_newsletter_section(root_prefix: str = "") -> str:
     <section id="newsletter" class="newsletter-card" aria-label="Weekly Email Digest">
       <div class="newsletter-card-header">
         <div class="kpi-label">{esc(pub_name)}</div>
-        <h2 style="margin:6px 0 4px;">{esc(headline)}</h2>
+        <h2 style="margin:6px 0 4px;">{esc(hl)}</h2>
         <div style="font-size:13.5px;color:var(--muted);">Automated weekly signup is launching soon (no email provider connected yet—we don't use fake forms). Email us to join the early list or watch our GitHub repo for daily updates.</div>
       </div>
       <div class="btn-row" style="margin-top:0;justify-content:center;">
@@ -610,13 +619,30 @@ def render_newsletter_section(root_prefix: str = "") -> str:
     """
 
 
+_INLINE_NEWSLETTER_PREFIXES = (
+    "/guides/",
+    "/api-pricing/",
+    "/deprecations/",
+    "/calculators/",
+    "/alternatives/",
+    "/licenses/",
+)
+_INLINE_NEWSLETTER_EXACT = {
+    "/",
+    "/hardware/rtx-3060-12gb/",
+    "/compare/elevenlabs-vs-deepgram-vs-cartesia/",
+    "/compare/fal-vs-replicate-video-pricing/",
+    "/compare/kling-vs-veo-vs-runway-pricing/",
+}
+
+
 def render_footer_newsletter(rel_path: str, root_prefix: str) -> str:
     nl = MONETIZATION.get("newsletter") or {}
     if not nl.get("connected"):
         return ""
     headline = nl.get("headline") or "New commercial-safe models, once a week. No spam."
     pub_name = nl.get("publication_name") or "VoiceVideoRadar Weekly"
-    if rel_path == "/" or rel_path.startswith("/guides/"):
+    if rel_path in _INLINE_NEWSLETTER_EXACT or rel_path.startswith(_INLINE_NEWSLETTER_PREFIXES):
         return f"""
         <div class="footer-newsletter">
           <div class="footer-newsletter-copy">
@@ -729,12 +755,11 @@ def render_page(
     <div class="container header-inner">
       <a class="brand" href="{esc(root_prefix or './')}"><img src="/favicon.svg" alt="" width="24" height="24" class="brand-logo" />VoiceVideoRadar</a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="{esc(root_prefix or './')}">All Models</a>
-        <a href="{esc(root_prefix)}hardware/">Can My PC Run It?</a>
-        <a href="{esc(root_prefix)}compare/">Comparisons</a>
-        <a href="{esc(root_prefix)}category/video-generation/">Video AI</a>
-        <a href="{esc(root_prefix)}category/voice-cloning/">Voice AI</a>
-        <a href="{esc(root_prefix)}category/music-audio-gen/">Music AI</a>
+        <a href="{esc(root_prefix or './')}">Local Models</a>
+        <a href="{esc(root_prefix)}api-pricing/video/">Cloud APIs</a>
+        <a href="{esc(root_prefix)}api-pricing/voice/">Voice APIs</a>
+        <a href="{esc(root_prefix)}deprecations/">Deprecations</a>
+        <a href="{esc(root_prefix)}calculators/local-vs-api/">Local vs. API</a>
         <a href="{esc(root_prefix)}sponsor/">Sponsor</a>
       </nav>
     </div>
@@ -772,9 +797,10 @@ def render_page(
 def write_html(
     rel_dir: str,
     content: str,
-    sitemap_urls: list[tuple[str, str]],
+    sitemap_urls: list[tuple[Any, ...]],
     priority: str = "0.7",
     include_in_sitemap: bool = True,
+    lastmod: str | None = None,
 ) -> None:
     if rel_dir == "/":
         out = SITE_DIR / "index.html"
@@ -786,7 +812,7 @@ def write_html(
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(content, encoding="utf-8")
     if include_in_sitemap:
-        sitemap_urls.append((f"{SITE_URL}{canonical_path}", priority))
+        sitemap_urls.append((f"{SITE_URL}{canonical_path}", priority, lastmod or TODAY_ISO))
 
 
 def build_comparison_pairs(models: list[dict[str, Any]]) -> list[tuple[dict[str, Any], dict[str, Any]]]:
@@ -811,11 +837,11 @@ def build_comparison_pairs(models: list[dict[str, Any]]) -> list[tuple[dict[str,
     return pairs
 
 
-def generate_homepage(data: dict[str, Any], pairs: list[tuple[dict[str, Any], dict[str, Any]]], sitemap_urls: list[tuple[str, str]]) -> None:
+def generate_homepage(data: dict[str, Any], pairs: list[tuple[dict[str, Any], dict[str, Any]]], sitemap_urls: list[tuple[Any, ...]]) -> None:
     models = data["models"]
     stats = data["stats"]
 
-    indexed_core_pages = 1 + len(models) + (len(DEVICES) + 1) + len(CATEGORY_SLUGS) + 1 + 4 + len(COMPARISON_GUIDES)
+    indexed_core_pages = 1 + len(models) + (len(DEVICES) + 1) + len(CATEGORY_SLUGS) + 1 + 4 + len(COMPARISON_GUIDES) + 16
     long_tail_pages = (len(models) * len(DEVICES)) + (len(pairs) + 1)
     total_seo_pages = indexed_core_pages + long_tail_pages
     auto_count = stats.get("auto_discovered_count", sum(1 for m in models if m.get("auto_discovered")))
@@ -988,6 +1014,32 @@ def generate_homepage(data: dict[str, Any], pairs: list[tuple[dict[str, Any], di
     {render_cloud_affiliate_card("Wan 2.2 or LTX-2.5", "RTX 4090 from ~$0.35/hr")}
     {render_newsletter_section()}
     {render_ad_slot("adsense_slot_inline")}
+
+    <section aria-label="Cloud API Pricing & Deprecation Radar">
+      <h2>Cloud API Pricing &amp; Deprecation Radar</h2>
+      <div class="grid grid-4">
+        <a class="card" href="api-pricing/video/" style="display:block;color:inherit;text-decoration:none;">
+          <div class="kpi-label">USD / Min Video</div>
+          <div style="font-weight:700;margin:6px 0 4px;">Video API Pricing</div>
+          <div style="font-size:13px;color:var(--muted);">Kling, Veo, Seedance, Wan &amp; Runway &rarr;</div>
+        </a>
+        <a class="card" href="api-pricing/voice/" style="display:block;color:inherit;text-decoration:none;">
+          <div class="kpi-label">USD / 10 Min Voice</div>
+          <div style="font-weight:700;margin:6px 0 4px;">Voice &amp; STT APIs</div>
+          <div style="font-size:13px;color:var(--muted);">ElevenLabs, Deepgram, Cartesia &amp; OpenAI &rarr;</div>
+        </a>
+        <a class="card" href="deprecations/" style="display:block;color:inherit;text-decoration:none;">
+          <div class="kpi-label">Sunset Countdowns</div>
+          <div style="font-weight:700;margin:6px 0 4px;">Deprecation Tracker</div>
+          <div style="font-size:13px;color:var(--muted);">Retiring endpoints &amp; replacements &rarr;</div>
+        </a>
+        <a class="card" href="calculators/local-vs-api/" style="display:block;color:inherit;text-decoration:none;">
+          <div class="kpi-label">Break-Even Math</div>
+          <div style="font-weight:700;margin:6px 0 4px;">Local vs. Cloud API</div>
+          <div style="font-size:13px;color:var(--muted);">Compare API vs RunPod vs buying GPU &rarr;</div>
+        </a>
+      </div>
+    </section>
 
     <section aria-label="Comparison Guides">
       <h2>Comparison Guides</h2>
@@ -1270,6 +1322,12 @@ def generate_model_pages(
         <div class="grid grid-3">{"".join(hw_cards)}</div>
 
         {render_cloud_affiliate_card(m['name'], m['cloud_gpu_tier'])}
+        <div class="featured-in-bar" style="margin-top:14px;">
+          <strong>Cloud API &amp; GPU Rental Cost:</strong>
+          Compare <a href="../../api-pricing/{'video' if m['category'] == 'Video Generation' else 'voice'}/">live {'Video' if m['category'] == 'Video Generation' else 'Voice &amp; STT'} API rates</a>
+          &middot; <a href="../../calculators/local-vs-api/">Local vs. Cloud API Break-Even Calculator &rarr;</a>
+          &middot; <a href="../../licenses/commercial-safe-ai-audio-video/">Full License Audit</a>
+        </div>
         {render_ad_slot("adsense_slot_inline")}
         {render_flag_error_bar(m['name'], f"/models/{m['slug']}/", bool(m.get("auto_discovered")))}
 
@@ -1500,6 +1558,9 @@ def generate_hardware_hubs(models: list[dict[str, Any]], sitemap_urls: list[tupl
           <div class="card"><div class="kpi-label">Tight (Quantized)</div><div class="kpi-value">{len(tight)}</div><div class="kpi-sub">Works with FP8/Q4 or offload</div></div>
           <div class="card"><div class="kpi-label">Needs Cloud GPU</div><div class="kpi-value">{len(cloud)}</div><div class="kpi-sub">{len(unknown)} not verified yet</div></div>
         </div>
+        <div class="featured-in-bar">
+          <strong>Cloud API Alternative:</strong> Compare <a href="../../api-pricing/video/">Video API USD/min</a> &middot; <a href="../../api-pricing/voice/">Voice API USD/10 min</a> &middot; <a href="../../calculators/local-vs-api/">Local vs. Cloud Break-Even Calculator</a> &middot; <a href="../../hardware/rtx-3060-12gb/">RTX 3060 12GB Guide</a>
+        </div>
 
         {render_hardware_upgrade_card(d['key'])}
 
@@ -1522,6 +1583,21 @@ def generate_hardware_hubs(models: list[dict[str, Any]], sitemap_urls: list[tupl
             breadcrumbs=[("Home", "/"), ("Hardware Guides", "/hardware/"), (d["short"], f"/hardware/{d['slug']}/")],
         )
         write_html(f"/hardware/{d['slug']}", html_doc, sitemap_urls, priority="0.85")
+
+    fits_12_smooth = sum(1 for m in models if m.get("min_vram_gb") is not None and m["min_vram_gb"] <= 8)
+    fits_12_tight = sum(1 for m in models if m.get("min_vram_gb") is not None and 8 < m["min_vram_gb"] <= 12)
+    hub_cards.append(
+        f"""
+        <a class="card" href="rtx-3060-12gb/" style="display:block;color:inherit;text-decoration:none;">
+          <h3>RTX 3060 12GB</h3>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">NVIDIA 12 GB VRAM budget sweet spot (FP16 vs. quantized)</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="badge badge-success">{fits_12_smooth} Smooth</span>
+            <span class="badge badge-warning">{fits_12_tight} Tight</span>
+          </div>
+        </a>
+        """
+    )
 
     # Hardware Index Page (/hardware/)
     idx_body = f"""
@@ -2201,6 +2277,12 @@ def generate_comparison_guides(
             <strong>Licenses last verified in pipeline: {esc(last_verified)}</strong>.
           </p>
           <p class="disclosure-note" style="margin-top:0;">{esc(EDITORIAL_DISCLOSURE)}</p>
+          <div class="featured-in-bar" style="margin-top:10px;">
+            <strong>Compare Cloud API Costs:</strong>
+            <a href="../../api-pricing/{'video' if 'Video Generation' in g['categories'] else 'voice'}/">{'Video API USD/min' if 'Video Generation' in g['categories'] else 'Voice &amp; STT API USD/10 min'}</a>
+            &middot; <a href="../../calculators/local-vs-api/">Local vs. Cloud Break-Even Calculator</a>
+            &middot; <a href="../../deprecations/">API Deprecation Tracker</a>
+          </div>
         </section>
 
         <section class="card guide-quick-picks" aria-label="Quick Picks">
@@ -2450,14 +2532,37 @@ def generate_trust_and_monetization_pages(data: dict[str, Any], sitemap_urls: li
     )
 
 
-def write_sitemap_and_robots(sitemap_urls: list[tuple[str, str]]) -> None:
+def write_sitemap_and_robots(sitemap_urls: list[tuple[Any, ...]]) -> None:
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for url, prio in sitemap_urls:
-        lines.append(f"  <url><loc>{esc(url)}</loc><lastmod>{TODAY_ISO}</lastmod><priority>{prio}</priority></url>")
+    for item in sitemap_urls:
+        if len(item) == 3:
+            url, prio, lastmod = item
+        else:
+            url, prio = item
+            lastmod = TODAY_ISO
+        lines.append(f"  <url><loc>{esc(url)}</loc><lastmod>{esc(lastmod)}</lastmod><priority>{prio}</priority></url>")
     lines.append("</urlset>")
     (SITE_DIR / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    robots = f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n"
+    robots = "\n".join([
+        "User-agent: *",
+        "Allow: /",
+        "",
+        "User-agent: Googlebot",
+        "Allow: /",
+        "",
+        "User-agent: OAI-SearchBot",
+        "Allow: /",
+        "",
+        "User-agent: PerplexityBot",
+        "Allow: /",
+        "",
+        "User-agent: ClaudeBot",
+        "Allow: /",
+        "",
+        f"Sitemap: {SITE_URL}/sitemap.xml",
+        "",
+    ])
     (SITE_DIR / "robots.txt").write_text(robots, encoding="utf-8")
 
     # Auto-generate ads.txt for Google AdSense verification
@@ -2501,6 +2606,41 @@ def write_redirects(models: list[dict[str, Any]]) -> None:
     (SITE_DIR / "_redirects").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def load_api_radar_data() -> dict[str, Any]:
+    api_dir = ROOT / "data" / "api_radar"
+    out: dict[str, Any] = {
+        "meta": {},
+        "models": [],
+        "routes": [],
+        "deprecations": [],
+        "snapshots": [],
+        "runpod_gpu_baselines": [],
+    }
+    models_p = api_dir / "api_models.json"
+    routes_p = api_dir / "api_routes.json"
+    deps_p = api_dir / "api_deprecations.json"
+    t2_p = api_dir / "tier2_page_hashes.json"
+    snaps_p = api_dir / "api_price_snapshots.jsonl"
+
+    if models_p.exists():
+        d = json.loads(models_p.read_text(encoding="utf-8"))
+        out["meta"] = d.get("meta") or {}
+        out["models"] = d.get("models") or []
+    if routes_p.exists():
+        out["routes"] = (json.loads(routes_p.read_text(encoding="utf-8"))).get("routes") or []
+    if deps_p.exists():
+        out["deprecations"] = (json.loads(deps_p.read_text(encoding="utf-8"))).get("deprecations") or []
+    if t2_p.exists():
+        out["runpod_gpu_baselines"] = (json.loads(t2_p.read_text(encoding="utf-8"))).get("runpod_gpu_baselines") or []
+    if snaps_p.exists():
+        out["snapshots"] = [
+            json.loads(line)
+            for line in snaps_p.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+    return out
+
+
 def main() -> None:
     data = json.loads(DATA_JSON.read_text(encoding="utf-8"))
     if SITE_DIR.exists():
@@ -2524,7 +2664,7 @@ def main() -> None:
             if src.exists():
                 shutil.copy2(src, SITE_DIR / "assets" / asset_icon)
 
-    sitemap_urls: list[tuple[str, str]] = []
+    sitemap_urls: list[tuple[Any, ...]] = []
     models = data["models"]
     pairs = build_comparison_pairs(models)
     guide_plans = [select_guide_data(g, models) for g in COMPARISON_GUIDES]
@@ -2543,6 +2683,32 @@ def main() -> None:
     generate_papers_page(data, sitemap_urls)
     generate_comparison_guides(guide_plans, sitemap_urls)
     generate_trust_and_monetization_pages(data, sitemap_urls)
+
+    api_data = load_api_radar_data()
+    api_page_count = 0
+    if api_data["models"]:
+        import sys as _sys
+        _sys.path.insert(0, str(ROOT / "scripts"))
+        from api_radar_pages import API_RADAR_NEW_URLS, generate_api_radar_pages
+        generate_api_radar_pages(
+            data,
+            api_data,
+            sitemap_urls,
+            {
+                "site_url": SITE_URL,
+                "render_page": render_page,
+                "write_html": write_html,
+                "render_newsletter_section": render_newsletter_section,
+                "license_badge": license_badge,
+                "render_license_verdict": render_license_verdict,
+                "fmt_vram_pair": fmt_vram_pair,
+                "fmt_mac_ram": fmt_mac_ram,
+                "fmt_num": fmt_num,
+                "editorial_disclosure": EDITORIAL_DISCLOSURE,
+            },
+        )
+        api_page_count = len(API_RADAR_NEW_URLS)
+
     write_sitemap_and_robots(sitemap_urls)
     write_redirects(models)
 
@@ -2551,7 +2717,7 @@ def main() -> None:
     print(
         f"[SEO BUILD COMPLETE] Mode: {mode} | "
         f"Total HTML pages: {total_html} | Indexed in sitemap.xml: {len(sitemap_urls)} "
-        f"(1 home + {len(models)} models + {len(DEVICES)+1} hardware hubs + {len(CATEGORY_SLUGS)} categories + {len(COMPARISON_GUIDES)} guides + 1 papers + 4 trust/sponsor"
+        f"(1 home + {len(models)} models + {len(DEVICES)+1} hardware hubs + {len(CATEGORY_SLUGS)} categories + {len(COMPARISON_GUIDES)} guides + {api_page_count} api-radar + 1 papers + 4 trust/sponsor"
         f"{f' + {len(models)*len(DEVICES)} fit + {len(pairs)+1} compare' if INDEX_LONG_TAIL else ''})."
     )
 

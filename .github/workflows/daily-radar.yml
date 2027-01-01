@@ -28,6 +28,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 agents/pipeline.py
 
+      - name: Run Cloud API Pricing & Deprecation Sync
+        id: api_sync
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+        run: python3 agents/api_pricing_sync.py
+
       - name: Regenerate Multi-Page Programmatic SEO Site + Sitemap
         id: build
         env:
@@ -53,7 +59,7 @@ jobs:
         run: |
           git config user.name "media-ai-radar-bot[bot]"
           git config user.email "bot@open-media-ai-radar.local"
-          git add data/radar_data.json data/discovered_models.json data/history/ data/reports/ site/
+          git add data/radar_data.json data/discovered_models.json data/api_radar/ data/history/ data/reports/ site/
           if ! git diff --cached --quiet; then
             git commit -m "chore(seo): daily automated 5-agent refresh & verified rebuild $(date -u +%Y-%m-%d)"
             git push

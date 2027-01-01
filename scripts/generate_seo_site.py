@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_JSON = ROOT / "data" / "radar_data.json"
 MONETIZATION_JSON = ROOT / "monetization.json"
 CSS_SRC = ROOT / "templates" / "styles.css"
+ICONS_DIR = ROOT / "templates" / "icons"
 SITE_DIR = ROOT / "site"
 
 SITE_NAME = "Open Voice & Video AI Radar"
@@ -711,6 +712,14 @@ def render_page(
   <meta property="og:type" content="website" />
   <meta property="og:url" content="{esc(canonical)}" />
   <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta property="og:image" content="{esc(SITE_URL)}/assets/logo-512.png" />
+  <meta name="twitter:image" content="{esc(SITE_URL)}/assets/logo-512.png" />
   <link rel="stylesheet" href="{esc(css_href)}" />
   {head_ad}
   {"".join(ld_blocks)}
@@ -718,7 +727,7 @@ def render_page(
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="{esc(root_prefix or './')}">Open Voice &amp; Video AI Radar</a>
+      <a class="brand" href="{esc(root_prefix or './')}"><img src="/favicon.svg" alt="" width="24" height="24" class="brand-logo" />Open Voice &amp; Video AI Radar</a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="{esc(root_prefix or './')}">All Models</a>
         <a href="{esc(root_prefix)}hardware/">Can My PC Run It?</a>
@@ -1082,11 +1091,34 @@ def generate_homepage(data: dict[str, Any], pairs: list[tuple[dict[str, Any], di
     </script>
     """
 
+    homepage_ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": SITE_NAME,
+            "alternateName": ["VoiceVideoRadar", "voicevideoradar.com"],
+            "url": f"{SITE_URL}/",
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": SITE_NAME,
+            "url": f"{SITE_URL}/",
+            "logo": {
+                "@type": "ImageObject",
+                "url": f"{SITE_URL}/assets/logo-512.png",
+                "width": 512,
+                "height": 512,
+            },
+        },
+    ]
+
     html_doc = render_page(
         rel_path="/",
         title=f"Open Voice & Video AI Radar ({YEAR}) — Commercial License & Mac/GPU Index",
         description="Find open-source voice, video, and music AI you can legally sell with and actually run on your Mac or GPU. Audited daily with official license source links.",
         body_html=body,
+        extra_json_ld=homepage_ld,
         extra_scripts=script,
     )
     write_html("/", html_doc, sitemap_urls, priority="1.0")
@@ -2471,6 +2503,22 @@ def main() -> None:
         shutil.rmtree(SITE_DIR)
     (SITE_DIR / "assets").mkdir(parents=True, exist_ok=True)
     shutil.copy2(CSS_SRC, SITE_DIR / "assets" / "styles.css")
+    if ICONS_DIR.exists():
+        for root_icon in (
+            "favicon.ico",
+            "favicon.svg",
+            "favicon-48x48.png",
+            "favicon-96x96.png",
+            "apple-touch-icon.png",
+            "site.webmanifest",
+        ):
+            src = ICONS_DIR / root_icon
+            if src.exists():
+                shutil.copy2(src, SITE_DIR / root_icon)
+        for asset_icon in ("logo-192.png", "logo-512.png"):
+            src = ICONS_DIR / asset_icon
+            if src.exists():
+                shutil.copy2(src, SITE_DIR / "assets" / asset_icon)
 
     sitemap_urls: list[tuple[str, str]] = []
     models = data["models"]

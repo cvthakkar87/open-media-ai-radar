@@ -56,6 +56,14 @@ KEY_FILES = [
     "ads.txt",
     "_headers",
     "assets/styles.css",
+    "favicon.ico",
+    "favicon.svg",
+    "favicon-48x48.png",
+    "favicon-96x96.png",
+    "apple-touch-icon.png",
+    "site.webmanifest",
+    "assets/logo-192.png",
+    "assets/logo-512.png",
 ]
 
 

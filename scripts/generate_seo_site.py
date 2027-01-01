@@ -727,7 +727,7 @@ def render_page(
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="{esc(root_prefix or './')}"><img src="/favicon.svg" alt="" width="24" height="24" class="brand-logo" />Open Voice &amp; Video AI Radar</a>
+      <a class="brand" href="{esc(root_prefix or './')}"><img src="/favicon.svg" alt="" width="24" height="24" class="brand-logo" />VoiceVideoRadar</a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="{esc(root_prefix or './')}">All Models</a>
         <a href="{esc(root_prefix)}hardware/">Can My PC Run It?</a>
@@ -750,7 +750,7 @@ def render_page(
       {footer_nl}
       <div class="footer-grid">
         <div>
-          <strong>{esc(SITE_NAME)}</strong> · Automated daily index of open-source Voice, Video &amp; Music AI models (Hugging Face, GitHub, arXiv).
+          <strong>VoiceVideoRadar</strong> (voicevideoradar.com) · Automated daily index of open-source Voice, Video &amp; Music AI models (Hugging Face, GitHub, arXiv).
           <br />{esc(EDITORIAL_DISCLOSURE)} Always verify official repository LICENSE files before commercial use. Checked: {esc(footer_chk)}.
         </div>
         <div>
@@ -900,7 +900,7 @@ def generate_homepage(data: dict[str, Any], pairs: list[tuple[dict[str, Any], di
     <section style="padding:24px 0 8px;">
       <h1>Find open-source voice and video AI you can legally sell with &mdash; and actually run on your Mac or GPU.</h1>
       <p class="lead">
-        Audited daily from Hugging Face, GitHub, and arXiv. Every license verdict links to its official source file, ambiguous terms are flagged <strong>Needs Review</strong>, and missing benchmarks are labeled honestly instead of guessed.
+        <strong>VoiceVideoRadar</strong> (voicevideoradar.com) is an automated daily directory of open-source voice, video, and music AI models audited from Hugging Face, GitHub, and arXiv. Every license verdict links to its official source file, ambiguous terms are flagged <strong>Needs Review</strong>, and missing benchmarks are labeled honestly instead of guessed.
       </p>
       {kpi_html}
     </section>
@@ -1095,28 +1095,32 @@ def generate_homepage(data: dict[str, Any], pairs: list[tuple[dict[str, Any], di
         {
             "@context": "https://schema.org",
             "@type": "WebSite",
-            "name": SITE_NAME,
-            "alternateName": ["VoiceVideoRadar", "voicevideoradar.com"],
+            "name": "VoiceVideoRadar",
+            "alternateName": ["Open Voice & Video AI Radar", "voicevideoradar.com"],
             "url": f"{SITE_URL}/",
+            "description": "Automated daily index of open-source voice, video, and music AI models, commercial license audits, and local Mac/GPU hardware compatibility.",
         },
         {
             "@context": "https://schema.org",
             "@type": "Organization",
-            "name": SITE_NAME,
+            "name": "VoiceVideoRadar",
+            "alternateName": "Open Voice & Video AI Radar",
             "url": f"{SITE_URL}/",
+            "description": "Independent automated directory auditing open-source voice, video, and music AI models for commercial licensing and local hardware compatibility.",
             "logo": {
                 "@type": "ImageObject",
                 "url": f"{SITE_URL}/assets/logo-512.png",
                 "width": 512,
                 "height": 512,
             },
+            "sameAs": [f"https://github.com/{GITHUB_REPO}"],
         },
     ]
 
     html_doc = render_page(
         rel_path="/",
-        title=f"Open Voice & Video AI Radar ({YEAR}) — Commercial License & Mac/GPU Index",
-        description="Find open-source voice, video, and music AI you can legally sell with and actually run on your Mac or GPU. Audited daily with official license source links.",
+        title=f"VoiceVideoRadar ({YEAR}) — Open-Source Voice & Video AI License & Mac/GPU Index",
+        description="VoiceVideoRadar (voicevideoradar.com) is an automated daily directory of open-source voice, video, and music AI models—audited for commercial-safe licenses and Mac/GPU hardware fit.",
         body_html=body,
         extra_json_ld=homepage_ld,
         extra_scripts=script,
@@ -2352,8 +2356,8 @@ def generate_trust_and_monetization_pages(data: dict[str, Any], sitemap_urls: li
         for a in data.get("agent_status", [])
     )
     about_body = f"""
-    <h1>About {esc(SITE_NAME)} &amp; Our Automated Methodology</h1>
-    <p class="lead">We maintain an independent, daily-updated index of open-source Voice (TTS, Voice Cloning, STT, Speech-to-Speech), Video Generation, and Music AI models so creators and developers can quickly verify commercial licensing and local hardware compatibility.</p>
+    <h1>About VoiceVideoRadar (voicevideoradar.com) &amp; Our Automated Methodology</h1>
+    <p class="lead"><strong>VoiceVideoRadar</strong> (voicevideoradar.com) is an independent, daily-updated directory of open-source Voice (TTS, Voice Cloning, STT, Speech-to-Speech), Video Generation, and Music AI models so creators and developers can quickly verify commercial licensing and local hardware compatibility.</p>
 
     <h2>How Our 5-Agent Automated Pipeline Works</h2>
     <div class="table-wrap">
@@ -2374,8 +2378,8 @@ def generate_trust_and_monetization_pages(data: dict[str, Any], sitemap_urls: li
         "/about",
         render_page(
             rel_path="/about/",
-            title=f"About & Methodology — {SITE_NAME}",
-            description="How our automated 5-agent pipeline indexes Hugging Face, GitHub, and arXiv daily for open-source voice and video AI models.",
+            title="About VoiceVideoRadar — Automated Methodology & License Auditing",
+            description="About VoiceVideoRadar (voicevideoradar.com): how our automated 5-agent pipeline audits Hugging Face, GitHub, and arXiv daily for open-source voice, video, and music AI models.",
             body_html=about_body,
             breadcrumbs=[("Home", "/"), ("About", "/about/")],
         ),

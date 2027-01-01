@@ -408,6 +408,19 @@ def main() -> int:
         v_html = voice_fp.read_text(encoding="utf-8")
         if 'id="voice-tts-tbody"' not in v_html or 'id="voice-stt-tbody"' not in v_html:
             api_radar_errors.append("/api-pricing/voice/ must separate TTS (voice-tts-tbody) and STT (voice-stt-tbody) tables.")
+    feed_fp = SITE / "feed" / "changes.xml"
+    if not feed_fp.exists() or feed_fp.stat().st_size == 0:
+        api_radar_errors.append("Missing or empty RSS changelog: site/feed/changes.xml")
+    else:
+        try:
+            feed_root = ET.parse(feed_fp).getroot()
+            channel = feed_root.find("channel")
+            if feed_root.tag != "rss" or channel is None:
+                api_radar_errors.append("Invalid RSS structure in site/feed/changes.xml (expected <rss><channel>)")
+            elif channel.find("title") is None or channel.find("link") is None:
+                api_radar_errors.append("site/feed/changes.xml missing required <title> or <link> inside <channel>")
+        except Exception as exc:
+            api_radar_errors.append(f"Invalid XML in site/feed/changes.xml: {exc}")
 
     if broken_links:
         hard_errors.append(f"Found {len(broken_links)} broken internal links")

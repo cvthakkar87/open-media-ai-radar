@@ -1,25 +1,31 @@
 {
   "meta": {
-    "generated_at": "2027-01-01T06:10:49.162053+00:00",
+    "generated_at": "2027-01-01T06:17:43.115718+00:00",
     "date": "2027-01-01",
     "litellm_ok": true,
     "changelog_ok": true,
     "fal_api_used": false,
     "fal_routes_updated": 0,
+    "tier2_hash_mode": "numeric_pricing_v1",
     "tier2_changed_providers": [],
-    "price_changes_detected": 0
+    "price_changes_detected": 0,
+    "new_deprecations_detected": 0,
+    "lkg_fallback_count": 0
   },
   "pages": {
     "elevenlabs": {
-      "source_hash": "5ef2847955c38979b256489a14229fb3e1eb21a2d403328b7c9c4287a84f5e37",
+      "source_hash": "ec3a9938e2003de7e8c86ea3047745b316f31005659724b4dd65f9c1ba28ec1f",
+      "hash_mode": "numeric_pricing_v1",
+      "prev_hash": null,
       "changed": false,
       "needs_review": false,
-      "last_verified_at": "2027-01-01T06:10:49.162053+00:00",
+      "last_verified_at": "2027-01-01T06:17:43.115718+00:00",
       "last_changed_at": null,
       "name": "ElevenLabs API Pricing",
       "url": "https://elevenlabs.io/pricing/api",
       "http_status": 200,
-      "error": ""
+      "error": "",
+      "pricing_token_count": 281
     },
     "deepgram": {
       "name": "Deepgram Pricing",
@@ -27,54 +33,68 @@
       "http_status": 429,
       "error": "HTTP 429",
       "source_hash": null,
+      "hash_mode": null,
+      "pricing_token_count": null,
       "changed": false,
       "needs_review": false,
       "last_verified_at": null,
       "last_changed_at": null
     },
     "cartesia": {
-      "source_hash": "edf1565dc3dede28abfd45970b10fdad37221c304c51df8902fd274a13a5683f",
+      "source_hash": "7585060f011e88320de06fd150cd556acafee110f7eeebd1a1f22368c12611d5",
+      "hash_mode": "numeric_pricing_v1",
+      "prev_hash": null,
       "changed": false,
       "needs_review": false,
-      "last_verified_at": "2027-01-01T06:10:49.162053+00:00",
+      "last_verified_at": "2027-01-01T06:17:43.115718+00:00",
       "last_changed_at": null,
       "name": "Cartesia Pricing",
       "url": "https://cartesia.ai/pricing",
       "http_status": 200,
-      "error": ""
+      "error": "",
+      "pricing_token_count": 52
     },
     "runway": {
-      "source_hash": "e120bb39637311493e9f790e6a4b5413b1e5a5539f9721bf6f291288a7673708",
+      "source_hash": "d641368540391e155a8a263957053d753aff606c5d9d08347317b35acab88125",
+      "hash_mode": "numeric_pricing_v1",
+      "prev_hash": null,
       "changed": false,
       "needs_review": false,
-      "last_verified_at": "2027-01-01T06:10:49.162053+00:00",
+      "last_verified_at": "2027-01-01T06:17:43.115718+00:00",
       "last_changed_at": null,
       "name": "Runway API Pricing Docs",
       "url": "https://docs.dev.runwayml.com/guides/pricing/",
       "http_status": 200,
-      "error": ""
+      "error": "",
+      "pricing_token_count": 332
     },
     "minimax": {
-      "source_hash": "82d0eb1efba6e40624f599183bdd1f96cd8cff8574e415e20a4103b50bda399c",
+      "source_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hash_mode": "numeric_pricing_v1",
+      "prev_hash": null,
       "changed": false,
       "needs_review": false,
-      "last_verified_at": "2027-01-01T06:10:49.162053+00:00",
+      "last_verified_at": "2027-01-01T06:17:43.115718+00:00",
       "last_changed_at": null,
       "name": "MiniMax API Pricing",
       "url": "https://www.minimax.io/price",
       "http_status": 200,
-      "error": ""
+      "error": "",
+      "pricing_token_count": 0
     },
     "runpod": {
-      "source_hash": "188988d90d365698e691a7cf594ad446c218160733813500848de7cfd5d8b362",
+      "source_hash": "8c6b0e0e5e607ef69715e2575e9b8839622b64c83d6edce3f724b4ae9e11c68e",
+      "hash_mode": "numeric_pricing_v1",
+      "prev_hash": null,
       "changed": false,
       "needs_review": false,
-      "last_verified_at": "2027-01-01T06:10:49.162053+00:00",
+      "last_verified_at": "2027-01-01T06:17:43.115718+00:00",
       "last_changed_at": null,
       "name": "RunPod GPU Pricing",
       "url": "https://www.runpod.io/pricing",
       "http_status": 200,
-      "error": ""
+      "error": "",
+      "pricing_token_count": 55
     }
   },
   "runpod_gpu_baselines": [

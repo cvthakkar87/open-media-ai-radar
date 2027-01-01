@@ -3,18 +3,25 @@
 
 import sys
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "agents"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from api_pricing_sync import (
+    TIER2_HASH_MODE,
+    apply_lkg_route_guard,
+    build_tier2_skipped_entry,
     compute_model_rollup,
     evaluate_tier2_hash,
     extract_plain_text_hash,
+    extract_pricing_numbers_hash,
     normalize_video_price,
     normalize_voice_price,
 )
+from api_radar_pages import build_changes_rss
 
 
 class TestApiPricingSync(unittest.TestCase):
@@ -101,12 +108,25 @@ class TestApiPricingSync(unittest.TestCase):
         self.assertEqual(extract_plain_text_hash(html_a), extract_plain_text_hash(html_b))
         self.assertNotEqual(extract_plain_text_hash(html_a), extract_plain_text_hash(html_c))
 
+    def test_extract_pricing_numbers_hash_ignores_marketing_copy(self) -> None:
+        page_a = "<main><h1>Best Voice AI!</h1><p>Starter: $5/mo for 30,000 credits</p><p>API: $0.15/sec</p></main>"
+        page_b = "<main><h1>New 2027 Headline &amp; Trusted by Teams</h1><p>API: $0.15 / sec</p><p>Plan: $5/mo with 30000 credits included</p></main>"
+        page_c = "<main><h1>Best Voice AI!</h1><p>Starter: $11/mo for 30,000 credits</p><p>API: $0.15/sec</p></main>"
+        h_a, n_a = extract_pricing_numbers_hash(page_a)
+        h_b, n_b = extract_pricing_numbers_hash(page_b)
+        h_c, _ = extract_pricing_numbers_hash(page_c)
+        self.assertEqual(n_a, 3)
+        self.assertEqual(n_a, n_b)
+        self.assertEqual(h_a, h_b)
+        self.assertNotEqual(h_a, h_c)
+
     def test_evaluate_tier2_hash_skip_and_change(self) -> None:
         # First-ever fetch: no previous hash -> not flagged as changed
         first = evaluate_tier2_hash(None, "abc123", "2027-01-01T00:00:00+00:00")
         self.assertFalse(first["changed"])
         self.assertFalse(first["needs_review"])
         self.assertEqual(first["source_hash"], "abc123")
+        self.assertEqual(first["hash_mode"], TIER2_HASH_MODE)
 
         # Same hash on next run -> skipped (changed=False, needs_review=False, timestamp updated)
         same = evaluate_tier2_hash(first, "abc123", "2027-01-02T00:00:00+00:00")
@@ -121,6 +141,98 @@ class TestApiPricingSync(unittest.TestCase):
         self.assertEqual(diff["prev_hash"], "abc123")
         self.assertEqual(diff["source_hash"], "def456")
         self.assertEqual(diff["last_changed_at"], "2027-01-03T00:00:00+00:00")
+
+        # Legacy entry without hash_mode -> baseline reset cleanly (no false diff)
+        legacy = {"source_hash": "old_fulltext_hash", "last_verified_at": "2027-01-01T00:00:00+00:00"}
+        migrated = evaluate_tier2_hash(legacy, "new_numeric_hash", "2027-01-02T00:00:00+00:00")
+        self.assertFalse(migrated["changed"])
+        self.assertFalse(migrated["needs_review"])
+        self.assertEqual(migrated["hash_mode"], TIER2_HASH_MODE)
+
+    def test_build_tier2_skipped_entry_preserves_hash(self) -> None:
+        cfg = {"provider_id": "deepgram", "name": "Deepgram Pricing", "url": "https://deepgram.com/pricing"}
+        prev = {"source_hash": "keepme", "hash_mode": TIER2_HASH_MODE, "pricing_token_count": 12, "last_verified_at": "2027-01-01T00:00:00+00:00"}
+        skipped = build_tier2_skipped_entry(cfg, prev, 429, "HTTP 429")
+        self.assertEqual(skipped["source_hash"], "keepme")
+        self.assertEqual(skipped["hash_mode"], TIER2_HASH_MODE)
+        self.assertEqual(skipped["pricing_token_count"], 12)
+        self.assertFalse(skipped["changed"])
+        self.assertFalse(skipped["needs_review"])
+
+    def test_apply_lkg_route_guard(self) -> None:
+        prev = {"route_id": "kling__fal__v4", "normalized_price_usd": 10.0}
+        # Normal change (20%) accepted
+        ok, warn = apply_lkg_route_guard({"route_id": "kling__fal__v4", "normalized_price_usd": 12.0}, prev)
+        self.assertIsNone(warn)
+        self.assertEqual(ok["normalized_price_usd"], 12.0)
+
+        # Boundary 300% change accepted (10 -> 40)
+        ok_b, warn_b = apply_lkg_route_guard({"route_id": "kling__fal__v4", "normalized_price_usd": 40.0}, prev)
+        self.assertIsNone(warn_b)
+        self.assertEqual(ok_b["normalized_price_usd"], 40.0)
+
+        # >300% swing keeps LKG
+        guarded, warn_hi = apply_lkg_route_guard({"route_id": "kling__fal__v4", "normalized_price_usd": 45.0}, prev)
+        self.assertIsNotNone(warn_hi)
+        self.assertEqual(guarded["normalized_price_usd"], 10.0)
+
+        # Drop to 0 keeps LKG
+        guarded0, warn0 = apply_lkg_route_guard({"route_id": "kling__fal__v4", "normalized_price_usd": 0.0}, prev)
+        self.assertIsNotNone(warn0)
+        self.assertEqual(guarded0["normalized_price_usd"], 10.0)
+
+        # Missing upstream candidate keeps LKG
+        guarded_m, warn_m = apply_lkg_route_guard(None, prev)
+        self.assertIsNotNone(warn_m)
+        self.assertEqual(guarded_m["normalized_price_usd"], 10.0)
+
+    def test_build_changes_rss(self) -> None:
+        snaps = [
+            {
+                "route_id": "kling__fal__v4",
+                "model_slug": "kling",
+                "provider_id": "fal",
+                "old_normalized_usd": 10.0,
+                "new_normalized_usd": 9.0,
+                "pct_change": -10.0,  # Filtered out (<15%)
+                "detected_at": "2027-01-01T06:00:00+00:00",
+            },
+            {
+                "route_id": "veo__fal__fast",
+                "model_slug": "veo",
+                "provider_id": "fal",
+                "old_normalized_usd": 10.0,
+                "new_normalized_usd": 7.5,
+                "pct_change": -25.0,  # Included (>=15%)
+                "detected_at": "2027-01-02T06:00:00+00:00",
+                "note": "Price drop",
+            },
+        ]
+        dep_events = [
+            {
+                "event_id": "dep__openai__sora-1__2027-01-03",
+                "id": "openai__sora-1",
+                "provider_id": "openai",
+                "model_name": "sora-1",
+                "modality": "video",
+                "sunset_date": "2027-06-01",
+                "replacement_model_slug": "veo",
+                "source_url": "https://platform.openai.com/docs/deprecations",
+                "detected_at": "2027-01-03T06:00:00+00:00",
+            }
+        ]
+        xml_text = build_changes_rss("https://voicevideoradar.com", snaps, dep_events, "2027-01-03T06:00:00+00:00")
+        root = ET.fromstring(xml_text)
+        self.assertEqual(root.tag, "rss")
+        items = root.findall("channel/item")
+        self.assertEqual(len(items), 2)
+        titles = [it.findtext("title") or "" for it in items]
+        self.assertIn("sora-1", titles[0])
+        self.assertIn("25.0%", titles[1])
+
+        empty_xml = build_changes_rss("https://voicevideoradar.com", [], [], "2027-01-03T06:00:00+00:00")
+        empty_root = ET.fromstring(empty_xml)
+        self.assertEqual(len(empty_root.findall("channel/item")), 0)
 
 
 if __name__ == "__main__":

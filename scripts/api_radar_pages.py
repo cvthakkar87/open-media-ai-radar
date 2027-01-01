@@ -21,9 +21,11 @@ Every page is pure server-rendered static HTML with:
 from __future__ import annotations
 
 import datetime as dt
+from email.utils import format_datetime
 import html
 import json
 from typing import Any, Callable
+from xml.sax.saxutils import escape as xml_escape
 
 API_RADAR_NEW_URLS = [
     "/api-pricing/video/",
@@ -950,3 +952,116 @@ def generate_api_radar_pages(
         "VoiceVideoRadar Commercial License Audit Dataset",
         priority="0.9",
     )
+
+
+def _to_rfc2822(iso_str: str | None) -> str:
+    if iso_str:
+        try:
+            parsed = dt.datetime.fromisoformat(str(iso_str).replace("Z", "+00:00"))
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=dt.timezone.utc)
+            return format_datetime(parsed.astimezone(dt.timezone.utc), usegmt=True)
+        except Exception:
+            pass
+    return format_datetime(dt.datetime.now(dt.timezone.utc), usegmt=True)
+
+
+def build_changes_rss(
+    site_url: str,
+    snapshots: list[dict[str, Any]],
+    deprecation_events: list[dict[str, Any]],
+    generated_at_iso: str | None = None,
+    api_by_slug: dict[str, dict[str, Any]] | None = None,
+) -> str:
+    """Emits RSS 2.0 XML from verified price moves (>=15%) and newly added deprecations."""
+    base = site_url.rstrip("/")
+    feed_url = f"{base}/feed/changes.xml"
+    lookup = api_by_slug or {}
+    items: list[dict[str, str]] = []
+
+    for s in snapshots:
+        pct = float(s.get("pct_change") or 0)
+        if abs(pct) < 15.0:
+            continue
+        slug = str(s.get("model_slug") or "")
+        prov = str(s.get("provider_id") or "")
+        direction = "dropped" if pct < 0 else "increased"
+        if slug in CLUSTER_B_SLUGS:
+            link = f"{base}/api-pricing/{slug}/"
+        elif lookup.get(slug, {}).get("modality") in ("voice_tts", "voice_stt"):
+            link = f"{base}/api-pricing/voice/"
+        else:
+            link = f"{base}/api-pricing/video/"
+        old_p = float(s.get("old_normalized_usd") or 0)
+        new_p = float(s.get("new_normalized_usd") or 0)
+        det = str(s.get("detected_at") or generated_at_iso or "")
+        note = str(s.get("note") or "").strip()
+        items.append(
+            {
+                "sort_key": det,
+                "title": f"Price {direction} {abs(pct):.1f}%: {slug} on {prov}",
+                "link": link,
+                "guid": f"price:{s.get('route_id', slug)}:{det}",
+                "category": "Price Change",
+                "pub_date": _to_rfc2822(det),
+                "description": (
+                    f"{s.get('route_id', slug)} ({prov}) moved from ${old_p:.2f} to ${new_p:.2f} "
+                    f"({pct:+.1f}%). {note}".strip()
+                ),
+            }
+        )
+
+    for d in deprecation_events:
+        det = str(d.get("detected_at") or d.get("first_seen_at") or generated_at_iso or "")
+        model_name = str(d.get("model_name") or d.get("endpoint_id") or "API endpoint")
+        prov = str(d.get("provider_id") or "")
+        sunset = str(d.get("sunset_date") or "")
+        rep = str(d.get("replacement_model_slug") or "see tracker")
+        src = str(d.get("source_url") or "")
+        items.append(
+            {
+                "sort_key": det,
+                "title": f"Deprecation notice: {model_name} ({prov}) sunsets {sunset}",
+                "link": f"{base}/deprecations/",
+                "guid": f"deprecation:{d.get('event_id') or d.get('id') or model_name}",
+                "category": "Deprecation",
+                "pub_date": _to_rfc2822(det),
+                "description": (
+                    f"Endpoint {model_name} on {prov} ({d.get('modality', 'audio/video')}) "
+                    f"scheduled to sunset on {sunset}. Suggested replacement: {rep}. "
+                    f"Source: {src}".strip()
+                ),
+            }
+        )
+
+    items.sort(key=lambda x: x["sort_key"], reverse=True)
+    item_blocks = []
+    for it in items[:50]:
+        item_blocks.append(
+            "    <item>\n"
+            f"      <title>{xml_escape(it['title'])}</title>\n"
+            f"      <link>{xml_escape(it['link'])}</link>\n"
+            f"      <guid isPermaLink=\"false\">{xml_escape(it['guid'])}</guid>\n"
+            f"      <category>{xml_escape(it['category'])}</category>\n"
+            f"      <pubDate>{xml_escape(it['pub_date'])}</pubDate>\n"
+            f"      <description>{xml_escape(it['description'])}</description>\n"
+            "    </item>"
+        )
+
+    items_xml = ("\n" + "\n".join(item_blocks) + "\n") if item_blocks else "\n"
+    build_date = _to_rfc2822(generated_at_iso)
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "  <channel>\n"
+        "    <title>VoiceVideoRadar Price &amp; Deprecation Changes</title>\n"
+        f"    <link>{xml_escape(base)}/</link>\n"
+        "    <description>Automated feed of verified cloud AI voice/video API price moves (15%+) and newly announced endpoint deprecations.</description>\n"
+        "    <language>en-us</language>\n"
+        f"    <lastBuildDate>{xml_escape(build_date)}</lastBuildDate>\n"
+        f'    <atom:link href="{xml_escape(feed_url)}" rel="self" type="application/rss+xml" />'
+        f"{items_xml}"
+        "  </channel>\n"
+        "</rss>\n"
+    )
+

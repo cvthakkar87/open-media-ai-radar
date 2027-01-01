@@ -42,7 +42,9 @@ API_MODELS_PATH = API_RADAR_DIR / "api_models.json"
 API_ROUTES_PATH = API_RADAR_DIR / "api_routes.json"
 API_SNAPSHOTS_PATH = API_RADAR_DIR / "api_price_snapshots.jsonl"
 API_DEPRECATIONS_PATH = API_RADAR_DIR / "api_deprecations.json"
+API_DEPRECATION_EVENTS_PATH = API_RADAR_DIR / "api_deprecation_events.jsonl"
 TIER2_HASHES_PATH = API_RADAR_DIR / "tier2_page_hashes.json"
+TIER2_HASH_MODE = "numeric_pricing_v1"
 
 LITELLM_COSTS_URL = "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
 LITELLM_CHANGELOG_URL = "https://models.litellm.ai/changelog.xml"
@@ -415,8 +417,44 @@ def compute_model_rollup(routes: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def extract_plain_text_hash(html_text: str) -> str:
-    """Strips boilerplate tags (script/style/nav/header/footer) and returns SHA-256 of plain text."""
+def apply_lkg_route_guard(
+    candidate: dict[str, Any] | None,
+    prev: dict[str, Any] | None,
+    max_pct_change: float = 300.0,
+) -> tuple[dict[str, Any] | None, str | None]:
+    """Protects routes with Last-Known-Good (LKG) fallback on missing data, <=0 prices, or >300% single-run swings."""
+    prev_p = float((prev or {}).get("normalized_price_usd") or 0)
+    has_lkg = prev is not None and prev_p > 0
+
+    if candidate is None:
+        if has_lkg:
+            return dict(prev), f"{prev.get('route_id', 'route')}: missing upstream data -> kept LKG ${prev_p}"
+        return None, None
+
+    new_p = float(candidate.get("normalized_price_usd") or 0)
+    route_id = str(candidate.get("route_id") or (prev or {}).get("route_id") or "route")
+    if new_p <= 0:
+        if has_lkg:
+            return dict(prev), f"{route_id}: normalized price dropped to {new_p} -> kept LKG ${prev_p}"
+        return None, f"{route_id}: invalid <=0 price ({new_p}) with no LKG"
+
+    if has_lkg:
+        pct_diff = abs((new_p - prev_p) / prev_p) * 100.0
+        if pct_diff > max_pct_change:
+            return (
+                dict(prev),
+                f"{route_id}: {pct_diff:.1f}% single-run swing (${prev_p} -> ${new_p}) exceeds {max_pct_change:g}% cap -> kept LKG ${prev_p}",
+            )
+    return candidate, None
+
+
+_PRICING_TOKEN_RE = re.compile(
+    r"(?:(?:\$|USD\s*)\d+(?:,\d{3})*(?:\.\d+)?(?:\s*/\s*[a-zA-Z0-9]+)?|\b\d+(?:,\d{3})*(?:\.\d+)?\s*(?:credits?|cr)\b(?:\s*/\s*[a-zA-Z0-9]+)?|\b\d+(?:\.\d+)?\s*¢)",
+    re.I,
+)
+
+
+def _strip_html_to_text(html_text: str) -> str:
     cleaned = re.sub(
         r"<(script|style|nav|header|footer|noscript|svg)\b[^>]*>.*?</\1>",
         " ",
@@ -425,16 +463,47 @@ def extract_plain_text_hash(html_text: str) -> str:
     )
     cleaned = re.sub(r"<[^>]+>", " ", cleaned)
     cleaned = html.unescape(cleaned)
-    cleaned = re.sub(r"\s+", " ", cleaned).strip()
-    return hashlib.sha256(cleaned.encode("utf-8")).hexdigest()
+    return re.sub(r"\s+", " ", cleaned).strip()
 
 
-def evaluate_tier2_hash(prev_entry: dict[str, Any] | None, new_hash: str, now_iso: str) -> dict[str, Any]:
+def extract_plain_text_hash(html_text: str) -> str:
+    """Strips boilerplate tags (script/style/nav/header/footer) and returns SHA-256 of plain text."""
+    return hashlib.sha256(_strip_html_to_text(html_text).encode("utf-8")).hexdigest()
+
+
+def extract_pricing_numbers(html_text: str) -> list[str]:
+    """Extracts normalized currency/price and credit tokens only, ignoring marketing copy."""
+    plain = _strip_html_to_text(html_text)
+    tokens: list[str] = []
+    for raw_tok in _PRICING_TOKEN_RE.findall(plain):
+        tok = raw_tok.lower().replace(",", "")
+        tok = re.sub(r"\s*/\s*", "/", tok)
+        tok = re.sub(r"\s+", " ", tok).strip()
+        tokens.append(tok)
+    return sorted(tokens)
+
+
+def extract_pricing_numbers_hash(html_text: str) -> tuple[str, int]:
+    """Returns (SHA-256 hash, token_count) computed solely from extracted price/credit numbers."""
+    tokens = extract_pricing_numbers(html_text)
+    digest = hashlib.sha256("\n".join(tokens).encode("utf-8")).hexdigest()
+    return digest, len(tokens)
+
+
+def evaluate_tier2_hash(
+    prev_entry: dict[str, Any] | None,
+    new_hash: str,
+    now_iso: str,
+    hash_mode: str = TIER2_HASH_MODE,
+) -> dict[str, Any]:
     """Determines whether a Tier 2 pricing page changed compared to its cached SHA-256 hash."""
-    prev_hash = (prev_entry or {}).get("source_hash")
+    prev_mode = (prev_entry or {}).get("hash_mode")
+    # Reset baseline cleanly when migrating hash modes (e.g., full-text -> numeric_pricing_v1)
+    prev_hash = (prev_entry or {}).get("source_hash") if prev_mode == hash_mode else None
     if prev_hash and prev_hash == new_hash:
         return {
             "source_hash": new_hash,
+            "hash_mode": hash_mode,
             "changed": False,
             "needs_review": False,
             "last_verified_at": now_iso,
@@ -442,11 +511,34 @@ def evaluate_tier2_hash(prev_entry: dict[str, Any] | None, new_hash: str, now_is
         }
     return {
         "source_hash": new_hash,
+        "hash_mode": hash_mode,
         "prev_hash": prev_hash,
         "changed": bool(prev_hash),
         "needs_review": bool(prev_hash),
         "last_verified_at": now_iso,
         "last_changed_at": now_iso if prev_hash else (prev_entry or {}).get("last_changed_at"),
+    }
+
+
+def build_tier2_skipped_entry(
+    page_cfg: dict[str, Any],
+    prev_entry: dict[str, Any] | None,
+    http_status: int,
+    err: str,
+) -> dict[str, Any]:
+    """Preserves prior Tier 2 hash state on 403/429/5xx/timeouts without failing the workflow."""
+    return {
+        "name": page_cfg["name"],
+        "url": page_cfg["url"],
+        "http_status": http_status,
+        "error": err or f"HTTP {http_status}",
+        "source_hash": (prev_entry or {}).get("source_hash"),
+        "hash_mode": (prev_entry or {}).get("hash_mode"),
+        "pricing_token_count": (prev_entry or {}).get("pricing_token_count"),
+        "changed": False,
+        "needs_review": False,
+        "last_verified_at": (prev_entry or {}).get("last_verified_at"),
+        "last_changed_at": (prev_entry or {}).get("last_changed_at"),
     }
 
 
@@ -599,24 +691,35 @@ def _extract_deprecations(litellm_data: dict[str, Any], today_iso: str) -> list[
     return upcoming[:30] + sunsets[:15]
 
 
-def _fetch_fal_overrides(routes: list[dict[str, Any]], fal_key: str) -> int:
-    """Tier 1A: If FAL_KEY is present, query fal.ai Pricing API for tracked fal endpoints."""
+def _fetch_fal_overrides(
+    routes: list[dict[str, Any]],
+    fal_key: str,
+    prev_routes_by_id: dict[str, dict[str, Any]] | None = None,
+) -> tuple[int, list[str]]:
+    """Tier 1A: If FAL_KEY is present, query fal.ai Pricing API with LKG guards."""
     fal_routes = [r for r in routes if r["provider_id"] == "fal"]
     if not fal_routes:
-        return 0
+        return 0, []
     endpoint_ids = sorted({r["endpoint_id"] for r in fal_routes})
     updated = 0
+    warnings: list[str] = []
+    prev_map = prev_routes_by_id or {}
     for i in range(0, len(endpoint_ids), 20):
         batch = endpoint_ids[i : i + 20]
         qs = urllib.parse.urlencode([("endpoint_id", eid) for eid in batch])
         url = f"{FAL_PRICING_API_URL}?{qs}"
         status, body, err = _fetch_bytes(url, headers={"Authorization": f"Key {fal_key}"}, timeout=15)
         if status != 200:
-            print(f"[WARN] fal.ai Pricing API batch returned {status or err}; keeping LiteLLM fal_ai prices.")
+            msg = f"fal.ai Pricing API batch returned {status or err}; keeping LKG/LiteLLM fal_ai prices."
+            print(f"[WARN] {msg}")
+            warnings.append(msg)
             continue
         try:
             payload = json.loads(body.decode("utf-8"))
-        except Exception:
+        except Exception as exc:
+            msg = f"fal.ai Pricing API JSON parse error ({exc}); keeping LKG/LiteLLM fal_ai prices."
+            print(f"[WARN] {msg}")
+            warnings.append(msg)
             continue
         prices = payload.get("prices") or []
         by_eid = {p.get("endpoint_id"): p for p in prices if p.get("endpoint_id") and p.get("unit_price") is not None}
@@ -625,16 +728,29 @@ def _fetch_fal_overrides(routes: list[dict[str, Any]], fal_key: str) -> int:
             if not p:
                 continue
             unit_price = float(p["unit_price"])
-            if unit_price <= 0:
+            cand = dict(r)
+            cand["raw_price_usd"] = round(unit_price, 6)
+            cand["ingestion_type"] = "fal_api"
+            try:
+                if r["normalized_unit"] == "usd_per_min_video":
+                    cand["normalized_price_usd"] = normalize_video_price(unit_price, "per_second") if unit_price > 0 else unit_price
+                else:
+                    cand["normalized_price_usd"] = normalize_voice_price(unit_price, "per_char") if unit_price > 0 else unit_price
+            except ValueError as exc:
+                msg = f"{r['route_id']}: fal_api invalid price ({exc}); kept LKG."
+                print(f"   [WARN] {msg}")
+                warnings.append(msg)
                 continue
-            r["raw_price_usd"] = round(unit_price, 6)
-            r["ingestion_type"] = "fal_api"
-            if r["normalized_unit"] == "usd_per_min_video":
-                r["normalized_price_usd"] = normalize_video_price(unit_price, "per_second")
-            else:
-                r["normalized_price_usd"] = normalize_voice_price(unit_price, "per_char")
-            updated += 1
-    return updated
+            prev_ref = prev_map.get(r["route_id"]) or r
+            guarded, warn = apply_lkg_route_guard(cand, prev_ref)
+            if warn:
+                print(f"   [WARN] LKG guard (fal_api): {warn}")
+                warnings.append(warn)
+                continue
+            if guarded is not None:
+                r.update(guarded)
+                updated += 1
+    return updated, warnings
 
 
 def main() -> int:
@@ -650,13 +766,30 @@ def main() -> int:
         for m in radar_data.get("models") or []:
             local_by_slug[m["slug"]] = m
 
-    # Load prior routes for price-change snapshot diffing
+    # Load prior routes for LKG fallback & price-change snapshot diffing
+    prev_routes_list: list[dict[str, Any]] = []
     prev_routes_by_id: dict[str, dict[str, Any]] = {}
     if API_ROUTES_PATH.exists():
         try:
             prev_payload = json.loads(API_ROUTES_PATH.read_text(encoding="utf-8"))
-            for r in prev_payload.get("routes") or []:
+            prev_routes_list = prev_payload.get("routes") or []
+            for r in prev_routes_list:
                 prev_routes_by_id[r["route_id"]] = r
+        except Exception:
+            pass
+
+    # Load prior deprecations to detect newly added deprecations cleanly
+    prev_deprecations: list[dict[str, Any]] = []
+    prev_deps_by_id: dict[str, dict[str, Any]] = {}
+    prev_deps_generated_at: str | None = None
+    if API_DEPRECATIONS_PATH.exists():
+        try:
+            prev_dep_payload = json.loads(API_DEPRECATIONS_PATH.read_text(encoding="utf-8"))
+            prev_deps_generated_at = (prev_dep_payload.get("meta") or {}).get("generated_at")
+            prev_deprecations = prev_dep_payload.get("deprecations") or []
+            for d in prev_deprecations:
+                if d.get("id"):
+                    prev_deps_by_id[d["id"]] = d
         except Exception:
             pass
 
@@ -669,84 +802,112 @@ def main() -> int:
         except Exception:
             pass
 
+    lkg_warnings: list[str] = []
+
     # --- Tier 1B: LiteLLM Public Cost Map & Changelog ---
     print("-> Tier 1B: Fetching LiteLLM public pricing JSON...")
     ll_status, ll_bytes, ll_err = _fetch_bytes(LITELLM_COSTS_URL, timeout=25)
-    if ll_status != 200:
-        print(f"[ERROR] Failed to fetch LiteLLM pricing JSON ({ll_status} {ll_err})", file=sys.stderr)
-        return 1
-    litellm_data = json.loads(ll_bytes.decode("utf-8"))
-    print(f"   Loaded {len(litellm_data):,} entries from LiteLLM JSON.")
+    litellm_data: dict[str, Any] = {}
+    litellm_ok = False
+    if ll_status == 200 and ll_bytes:
+        try:
+            litellm_data = json.loads(ll_bytes.decode("utf-8"))
+            litellm_ok = True
+            print(f"   Loaded {len(litellm_data):,} entries from LiteLLM JSON.")
+        except Exception as exc:
+            ll_err = f"JSON parse error: {exc}"
+
+    if not litellm_ok:
+        if prev_routes_by_id:
+            print(
+                f"[WARN] LiteLLM fetch failed ({ll_status} {ll_err}); keeping Last-Known-Good "
+                f"{len(prev_routes_list)} routes and {len(prev_deprecations)} deprecations."
+            )
+            lkg_warnings.append(f"LiteLLM unavailable ({ll_status} {ll_err}): reused LKG dataset")
+        else:
+            print(f"[ERROR] Failed to fetch LiteLLM pricing JSON ({ll_status} {ll_err}) with no LKG cache.", file=sys.stderr)
+            return 1
 
     cl_status, cl_bytes, _ = _fetch_bytes(LITELLM_CHANGELOG_URL, timeout=15)
     changelog_ok = cl_status == 200 and len(cl_bytes) > 0
     print(f"   LiteLLM changelog.xml: status={cl_status} ok={changelog_ok}")
 
-    # Build normalized routes
+    # Build normalized routes with per-route LKG guard
     api_routes: list[dict[str, Any]] = []
-    for m_cfg in TRACKED_MODELS:
-        modality = m_cfg["modality"]
-        norm_unit = "usd_per_min_video" if modality == "video" else "usd_per_10min_voice"
-        for r_cfg in m_cfg["routes"]:
-            key = r_cfg["key"]
-            entry = litellm_data.get(key)
-            if not isinstance(entry, dict):
-                print(f"   [WARN] LiteLLM key missing: {key}")
-                continue
-            raw_price, raw_unit = _extract_raw_cost(entry, modality, r_cfg.get("cost_field"))
-            if raw_price is None:
-                print(f"   [WARN] No usable cost for LiteLLM key: {key}")
-                continue
-            if r_cfg.get("raw_unit_override"):
-                raw_unit = r_cfg["raw_unit_override"]
+    if litellm_ok:
+        for m_cfg in TRACKED_MODELS:
+            modality = m_cfg["modality"]
+            norm_unit = "usd_per_min_video" if modality == "video" else "usd_per_10min_voice"
+            for r_cfg in m_cfg["routes"]:
+                key = r_cfg["key"]
+                route_id = f"{m_cfg['slug']}__{r_cfg['provider_id']}__{r_cfg['tier_key']}"
+                prev_r = prev_routes_by_id.get(route_id)
+                entry = litellm_data.get(key)
+                candidate: dict[str, Any] | None = None
+                if isinstance(entry, dict):
+                    raw_price, raw_unit = _extract_raw_cost(entry, modality, r_cfg.get("cost_field"))
+                    if raw_price is not None:
+                        if r_cfg.get("raw_unit_override"):
+                            raw_unit = r_cfg["raw_unit_override"]
+                        try:
+                            norm_price = (
+                                normalize_video_price(raw_price, raw_unit)
+                                if modality == "video"
+                                else normalize_voice_price(raw_price, raw_unit)
+                            ) if raw_price > 0 else float(raw_price)
+                            endpoint_id = key[len("fal_ai/"):] if key.startswith("fal_ai/") else key
+                            dep_date = str(entry.get("deprecation_date") or "")[:10] or None
+                            candidate = {
+                                "route_id": route_id,
+                                "model_slug": m_cfg["slug"],
+                                "tier_group": r_cfg.get("tier_group") or r_cfg["tier_key"],
+                                "tier_group_label": r_cfg.get("tier_group_label") or r_cfg["tier_key"],
+                                "provider_id": r_cfg["provider_id"],
+                                "provider_label": PROVIDER_META.get(r_cfg["provider_id"], {}).get("label", r_cfg["provider_id"]),
+                                "endpoint_id": endpoint_id,
+                                "source_url": r_cfg.get("url") or PROVIDER_META.get(r_cfg["provider_id"], {}).get("default_url", LITELLM_COSTS_URL),
+                                "ingestion_type": "litellm_json",
+                                "raw_unit": raw_unit,
+                                "raw_price_usd": round(raw_price, 6),
+                                "resolution": r_cfg.get("res"),
+                                "includes_audio": r_cfg.get("audio"),
+                                "normalized_unit": norm_unit,
+                                "normalized_price_usd": norm_price,
+                                "min_monthly_commitment_usd": int(r_cfg.get("min_monthly", 0)),
+                                "credits_expire": bool(r_cfg.get("credits_expire", False)),
+                                "deprecation_date": dep_date,
+                                "source_hash": None,
+                                "last_verified_at": now_iso,
+                            }
+                        except ValueError as exc:
+                            print(f"   [WARN] Invalid cost/unit for {key}: {exc}")
+                    else:
+                        print(f"   [WARN] No usable cost for LiteLLM key: {key}")
+                else:
+                    print(f"   [WARN] LiteLLM key missing: {key}")
 
-            norm_price = (
-                normalize_video_price(raw_price, raw_unit)
-                if modality == "video"
-                else normalize_voice_price(raw_price, raw_unit)
-            )
-            # Clean fal endpoint id for optional Tier 1A override
-            endpoint_id = key[len("fal_ai/"):] if key.startswith("fal_ai/") else key
-            route_id = f"{m_cfg['slug']}__{r_cfg['provider_id']}__{r_cfg['tier_key']}"
-            dep_date = str(entry.get("deprecation_date") or "")[:10] or None
-
-            api_routes.append(
-                {
-                    "route_id": route_id,
-                    "model_slug": m_cfg["slug"],
-                    "tier_group": r_cfg.get("tier_group") or r_cfg["tier_key"],
-                    "tier_group_label": r_cfg.get("tier_group_label") or r_cfg["tier_key"],
-                    "provider_id": r_cfg["provider_id"],
-                    "provider_label": PROVIDER_META.get(r_cfg["provider_id"], {}).get("label", r_cfg["provider_id"]),
-                    "endpoint_id": endpoint_id,
-                    "source_url": r_cfg.get("url") or PROVIDER_META.get(r_cfg["provider_id"], {}).get("default_url", LITELLM_COSTS_URL),
-                    "ingestion_type": "litellm_json",
-                    "raw_unit": raw_unit,
-                    "raw_price_usd": round(raw_price, 6),
-                    "resolution": r_cfg.get("res"),
-                    "includes_audio": r_cfg.get("audio"),
-                    "normalized_unit": norm_unit,
-                    "normalized_price_usd": norm_price,
-                    "min_monthly_commitment_usd": int(r_cfg.get("min_monthly", 0)),
-                    "credits_expire": bool(r_cfg.get("credits_expire", False)),
-                    "deprecation_date": dep_date,
-                    "source_hash": None,
-                    "last_verified_at": now_iso,
-                }
-            )
+                guarded, warn = apply_lkg_route_guard(candidate, prev_r)
+                if warn:
+                    print(f"   [WARN] LKG guard: {warn}")
+                    lkg_warnings.append(warn)
+                if guarded is not None:
+                    api_routes.append(guarded)
+    else:
+        api_routes = [dict(r) for r in prev_routes_list]
 
     # --- Tier 1A: Optional fal.ai Pricing API ---
     fal_key = (os.getenv("FAL_KEY") or "").strip()
     fal_updated = 0
     if fal_key:
         print("-> Tier 1A: Querying fal.ai Pricing API with FAL_KEY...")
-        fal_updated = _fetch_fal_overrides(api_routes, fal_key)
+        fal_updated, fal_warns = _fetch_fal_overrides(api_routes, fal_key, prev_routes_by_id=prev_routes_by_id)
+        lkg_warnings.extend(fal_warns)
         print(f"   Updated {fal_updated} fal.ai routes via live API.")
     else:
         print("-> Tier 1A: FAL_KEY not set — skipping live fal.ai API (using LiteLLM fal_ai entries).")
 
-    # --- Tier 2: SHA-256 hash diffing on official pricing pages ---
-    print("-> Tier 2: Checking SHA-256 hashes for 6 official pricing pages...")
+    # --- Tier 2: Numeric-only SHA-256 hash diffing on official pricing pages ---
+    print(f"-> Tier 2: Checking numeric-only SHA-256 hashes ({TIER2_HASH_MODE}) for 6 official pricing pages...")
     tier2_results: dict[str, dict[str, Any]] = {}
     tier2_changed: list[str] = []
     for p in TIER2_PRICING_PAGES:
@@ -754,25 +915,23 @@ def main() -> int:
         status, raw_html, err = _fetch_bytes(p["url"], timeout=12)
         prev = prev_tier2_cache.get(pid)
         if status == 200 and raw_html:
-            new_hash = extract_plain_text_hash(raw_html.decode("utf-8", errors="ignore"))
-            res = evaluate_tier2_hash(prev, new_hash, now_iso)
-            res.update({"name": p["name"], "url": p["url"], "http_status": status, "error": ""})
+            new_hash, num_count = extract_pricing_numbers_hash(raw_html.decode("utf-8", errors="ignore"))
+            res = evaluate_tier2_hash(prev, new_hash, now_iso, hash_mode=TIER2_HASH_MODE)
+            res.update(
+                {
+                    "name": p["name"],
+                    "url": p["url"],
+                    "http_status": status,
+                    "error": "",
+                    "pricing_token_count": num_count,
+                }
+            )
             if res["changed"]:
                 tier2_changed.append(pid)
-            print(f"   {pid:12s}: HTTP {status} | changed={res['changed']} | hash={new_hash[:12]}")
+            print(f"   {pid:12s}: HTTP {status} | tokens={num_count} | changed={res['changed']} | hash={new_hash[:12]}")
         else:
-            res = {
-                "name": p["name"],
-                "url": p["url"],
-                "http_status": status,
-                "error": err or f"HTTP {status}",
-                "source_hash": (prev or {}).get("source_hash"),
-                "changed": False,
-                "needs_review": False,
-                "last_verified_at": (prev or {}).get("last_verified_at"),
-                "last_changed_at": (prev or {}).get("last_changed_at"),
-            }
-            print(f"   {pid:12s}: SKIPPED ({err or status})")
+            res = build_tier2_skipped_entry(p, prev, status, err)
+            print(f"   [WARN] {pid:12s}: SKIPPED ({err or status}) — kept prior hash without failing")
         tier2_results[pid] = res
 
     # Attach Tier 2 source_hash to matching direct routes
@@ -837,22 +996,56 @@ def main() -> int:
                 "local_alternative_slug": local_slug,
                 "min_local_vram_gb": local_m.get("min_vram_gb"),
                 "local_commercial_status": local_m.get("commercial_status"),
-                "last_verified_at": now_iso,
+                "last_verified_at": now_iso if litellm_ok else (prev_routes_list[0].get("last_verified_at") if prev_routes_list else now_iso),
             }
         )
 
-    # --- Deprecations extracted directly from LiteLLM JSON ---
-    deprecations = _extract_deprecations(litellm_data, today_iso)
+    # --- Deprecations extracted directly from LiteLLM JSON (+ new-item event log) ---
+    new_dep_events: list[dict[str, Any]] = []
+    if litellm_ok:
+        deprecations = _extract_deprecations(litellm_data, today_iso)
+        for d in deprecations:
+            prev_d = prev_deps_by_id.get(d["id"])
+            if prev_deps_by_id and prev_d is None:
+                d["first_seen_at"] = now_iso
+                new_dep_events.append(
+                    {
+                        "event_id": f"dep__{d['id']}__{today_iso}",
+                        "id": d["id"],
+                        "provider_id": d["provider_id"],
+                        "model_name": d["model_name"],
+                        "modality": d["modality"],
+                        "sunset_date": d["sunset_date"],
+                        "status": d["status"],
+                        "replacement_model_slug": d.get("replacement_model_slug"),
+                        "source_url": d["source_url"],
+                        "detected_at": now_iso,
+                    }
+                )
+            else:
+                d["first_seen_at"] = (prev_d or {}).get("first_seen_at") or prev_deps_generated_at or now_iso
+    else:
+        deprecations = prev_deprecations
+
+    if new_dep_events:
+        with API_DEPRECATION_EVENTS_PATH.open("a", encoding="utf-8") as fh:
+            for ev in new_dep_events:
+                fh.write(json.dumps(ev) + "\n")
+    elif not API_DEPRECATION_EVENTS_PATH.exists():
+        API_DEPRECATION_EVENTS_PATH.write_text("", encoding="utf-8")
 
     meta = {
         "generated_at": now_iso,
         "date": today_iso,
-        "litellm_ok": True,
+        "litellm_ok": litellm_ok,
         "changelog_ok": changelog_ok,
         "fal_api_used": bool(fal_key),
         "fal_routes_updated": fal_updated,
+        "tier2_hash_mode": TIER2_HASH_MODE,
         "tier2_changed_providers": tier2_changed,
         "price_changes_detected": len(new_snapshots),
+        "new_deprecations_detected": len(new_dep_events),
+        "lkg_fallback_count": len(lkg_warnings),
     }
 
     API_MODELS_PATH.write_text(json.dumps({"meta": meta, "models": api_models}, indent=2) + "\n", encoding="utf-8")
@@ -873,8 +1066,9 @@ def main() -> int:
 
     print(
         f"[API RADAR DONE] models={len(api_models)} | routes={len(api_routes)} | "
-        f"deprecations={len(deprecations)} | price_changes={len(new_snapshots)} | "
-        f"tier2_changed={len(tier2_changed)}"
+        f"deprecations={len(deprecations)} | new_deps={len(new_dep_events)} | "
+        f"price_changes={len(new_snapshots)} | tier2_changed={len(tier2_changed)} | "
+        f"lkg_fallbacks={len(lkg_warnings)}"
     )
     return 0
 

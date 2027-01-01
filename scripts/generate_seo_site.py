@@ -733,6 +733,7 @@ def render_page(
   <meta name="description" content="{esc(description)}" />
   {robots_meta}
   <link rel="canonical" href="{esc(canonical)}" />
+  <link rel="alternate" type="application/rss+xml" title="VoiceVideoRadar Price &amp; Deprecation Changes" href="{esc(SITE_URL)}/feed/changes.xml" />
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(description)}" />
   <meta property="og:type" content="website" />
@@ -783,7 +784,8 @@ def render_page(
           <a href="{esc(root_prefix)}privacy/">Privacy Policy</a> ·
           <a href="{esc(root_prefix)}contact/">Contact</a> ·
           <a href="{esc(root_prefix)}sponsor/">Sponsor</a> ·
-          <a href="{esc(root_prefix)}sitemap.xml">Sitemap</a>
+          <a href="{esc(root_prefix)}sitemap.xml">Sitemap</a> ·
+          <a href="{esc(root_prefix)}feed/changes.xml">RSS Changelog</a>
         </div>
       </div>
     </div>
@@ -2613,12 +2615,14 @@ def load_api_radar_data() -> dict[str, Any]:
         "models": [],
         "routes": [],
         "deprecations": [],
+        "deprecation_events": [],
         "snapshots": [],
         "runpod_gpu_baselines": [],
     }
     models_p = api_dir / "api_models.json"
     routes_p = api_dir / "api_routes.json"
     deps_p = api_dir / "api_deprecations.json"
+    dep_ev_p = api_dir / "api_deprecation_events.jsonl"
     t2_p = api_dir / "tier2_page_hashes.json"
     snaps_p = api_dir / "api_price_snapshots.jsonl"
 
@@ -2630,6 +2634,12 @@ def load_api_radar_data() -> dict[str, Any]:
         out["routes"] = (json.loads(routes_p.read_text(encoding="utf-8"))).get("routes") or []
     if deps_p.exists():
         out["deprecations"] = (json.loads(deps_p.read_text(encoding="utf-8"))).get("deprecations") or []
+    if dep_ev_p.exists():
+        out["deprecation_events"] = [
+            json.loads(line)
+            for line in dep_ev_p.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
     if t2_p.exists():
         out["runpod_gpu_baselines"] = (json.loads(t2_p.read_text(encoding="utf-8"))).get("runpod_gpu_baselines") or []
     if snaps_p.exists():
@@ -2686,10 +2696,10 @@ def main() -> None:
 
     api_data = load_api_radar_data()
     api_page_count = 0
+    import sys as _sys
+    _sys.path.insert(0, str(ROOT / "scripts"))
+    from api_radar_pages import API_RADAR_NEW_URLS, build_changes_rss, generate_api_radar_pages
     if api_data["models"]:
-        import sys as _sys
-        _sys.path.insert(0, str(ROOT / "scripts"))
-        from api_radar_pages import API_RADAR_NEW_URLS, generate_api_radar_pages
         generate_api_radar_pages(
             data,
             api_data,
@@ -2708,6 +2718,17 @@ def main() -> None:
             },
         )
         api_page_count = len(API_RADAR_NEW_URLS)
+
+    feed_dir = SITE_DIR / "feed"
+    feed_dir.mkdir(parents=True, exist_ok=True)
+    rss_xml = build_changes_rss(
+        SITE_URL,
+        api_data["snapshots"],
+        api_data["deprecation_events"],
+        api_data["meta"].get("generated_at"),
+        api_by_slug={m["slug"]: m for m in api_data["models"]},
+    )
+    (feed_dir / "changes.xml").write_text(rss_xml, encoding="utf-8")
 
     write_sitemap_and_robots(sitemap_urls)
     write_redirects(models)

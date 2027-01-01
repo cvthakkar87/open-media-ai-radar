@@ -1,13 +1,16 @@
 {
   "meta": {
-    "generated_at": "2027-01-01T06:10:49.162053+00:00",
+    "generated_at": "2027-01-01T06:17:43.115718+00:00",
     "date": "2027-01-01",
     "litellm_ok": true,
     "changelog_ok": true,
     "fal_api_used": false,
     "fal_routes_updated": 0,
+    "tier2_hash_mode": "numeric_pricing_v1",
     "tier2_changed_providers": [],
-    "price_changes_detected": 0
+    "price_changes_detected": 0,
+    "new_deprecations_detected": 0,
+    "lkg_fallback_count": 0
   },
   "deprecations": [
     {
@@ -21,7 +24,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-krea-wan-14b-text-to-video",
@@ -34,7 +38,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-krea-wan-14b-video-to-video",
@@ -47,7 +52,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-22-vace-fun-a14b-depth",
@@ -60,7 +66,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-22-vace-fun-a14b-inpainting",
@@ -73,7 +80,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-22-vace-fun-a14b-outpainting",
@@ -86,7 +94,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-22-vace-fun-a14b-reframe",
@@ -99,7 +108,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-i2v-lora",
@@ -112,7 +122,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-pro-image-to-video",
@@ -125,7 +136,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-t2v-lora",
@@ -138,7 +150,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-vace-14b",
@@ -151,7 +164,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-vace-14b-depth",
@@ -164,7 +178,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-vace-14b-inpainting",
@@ -177,7 +192,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-vace-14b-outpainting",
@@ -190,7 +206,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-vace-14b-pose",
@@ -203,7 +220,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-vace-14b-reframe",
@@ -216,7 +234,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-vace-apps-long-reframe",
@@ -229,7 +248,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-vace-apps-video-edit",
@@ -242,7 +262,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-v2-2-14b-animate-move",
@@ -255,7 +276,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-v2-2-14b-animate-replace",
@@ -268,7 +290,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-v2-2-14b-speech-to-video",
@@ -281,7 +304,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-v2-2-5b-image-to-video",
@@ -294,7 +318,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-v2-2-5b-text-to-video",
@@ -307,7 +332,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-v2-2-a14b-image-to-video",
@@ -320,7 +346,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-v2-2-a14b-image-to-video-lora",
@@ -333,7 +360,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-v2-2-a14b-text-to-video",
@@ -346,7 +374,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-v2-2-a14b-text-to-video-lora",
@@ -359,7 +388,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-fal-ai-wan-v2-2-a14b-video-to-video",
@@ -372,7 +402,8 @@
       "status": "upcoming",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "together__together-ai-cartesia-sonic-3",
@@ -387,7 +418,8 @@
       "still_hosted_on": [
         "cartesia"
       ],
-      "source_url": "https://docs.together.ai/docs/deprecations"
+      "source_url": "https://docs.together.ai/docs/deprecations",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "openai__gpt-4o-mini-tts",
@@ -400,7 +432,8 @@
       "status": "upcoming",
       "replacement_model_slug": "kokoro-82m",
       "still_hosted_on": [],
-      "source_url": "https://developers.openai.com/api/docs/deprecations"
+      "source_url": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-decart-lucy-2-5-realtime",
@@ -413,7 +446,8 @@
       "status": "sunset",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-decart-lucy-2-6-realtime",
@@ -426,7 +460,8 @@
       "status": "sunset",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-decart-lucy-restyle",
@@ -439,7 +474,8 @@
       "status": "sunset",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "fal__fal-ai-decart-lucy2-vton-realtime",
@@ -452,7 +488,8 @@
       "status": "sunset",
       "replacement_model_slug": "wan-video",
       "still_hosted_on": [],
-      "source_url": "https://api.fal.ai/v1/models"
+      "source_url": "https://api.fal.ai/v1/models",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "together__together-ai-canopylabs-orpheus-3b-0-1-ft",
@@ -465,7 +502,8 @@
       "status": "sunset",
       "replacement_model_slug": "elevenlabs",
       "still_hosted_on": [],
-      "source_url": "https://docs.together.ai/docs/deprecations"
+      "source_url": "https://docs.together.ai/docs/deprecations",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "azure__azure-sora-2",
@@ -478,7 +516,8 @@
       "status": "sunset",
       "replacement_model_slug": "veo",
       "still_hosted_on": [],
-      "source_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
+      "source_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "openai__openai-sora-2",
@@ -493,7 +532,8 @@
       "still_hosted_on": [
         "azure"
       ],
-      "source_url": "https://developers.openai.com/api/docs/deprecations"
+      "source_url": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "openai__openai-sora-2-pro",
@@ -508,7 +548,8 @@
       "still_hosted_on": [
         "azure"
       ],
-      "source_url": "https://developers.openai.com/api/docs/deprecations"
+      "source_url": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "openai__openai-sora-2-pro-high-res",
@@ -523,7 +564,8 @@
       "still_hosted_on": [
         "azure"
       ],
-      "source_url": "https://developers.openai.com/api/docs/deprecations"
+      "source_url": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "openai__sora-2",
@@ -538,7 +580,8 @@
       "still_hosted_on": [
         "azure"
       ],
-      "source_url": "https://developers.openai.com/api/docs/deprecations"
+      "source_url": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "openai__sora-2-pro",
@@ -553,7 +596,8 @@
       "still_hosted_on": [
         "azure"
       ],
-      "source_url": "https://developers.openai.com/api/docs/deprecations"
+      "source_url": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "openai__sora-2-pro-high-res",
@@ -568,7 +612,8 @@
       "still_hosted_on": [
         "azure"
       ],
-      "source_url": "https://developers.openai.com/api/docs/deprecations"
+      "source_url": "https://developers.openai.com/api/docs/deprecations",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "google_vertex__vertex-ai-veo-2-0-generate-001",
@@ -581,7 +626,8 @@
       "status": "sunset",
       "replacement_model_slug": "veo",
       "still_hosted_on": [],
-      "source_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions"
+      "source_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "google_vertex__vertex-ai-veo-3-0-fast-generate-001",
@@ -594,7 +640,8 @@
       "status": "sunset",
       "replacement_model_slug": "veo",
       "still_hosted_on": [],
-      "source_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions"
+      "source_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     },
     {
       "id": "google_vertex__vertex-ai-veo-3-0-generate-001",
@@ -607,7 +654,8 @@
       "status": "sunset",
       "replacement_model_slug": "veo",
       "still_hosted_on": [],
-      "source_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions"
+      "source_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions",
+      "first_seen_at": "2027-01-01T06:10:49.162053+00:00"
     }
   ]
 }

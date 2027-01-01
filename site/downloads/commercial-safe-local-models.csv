@@ -1,42 +1,42 @@
 model_name,slug,modality,min_vram_gb,recommended_vram_gb,mac_ram_gb,code_license,weights_license,commercial_status,geo_restrictions,source_url,last_verified_at
-Ace-Step1.5,ace-step1-5,Music & Audio Gen,Not verified yet,Not verified yet,Not verified yet,MIT,MIT,commercial_safe,None,https://huggingface.co/ACE-Music/Ace-Step1.5/blob/main/README.md,2026-12-31
-Chatterbox,chatterbox,Voice Cloning,6,8,16,MIT,MIT,commercial_safe,None,https://huggingface.co/ResembleAI/chatterbox/blob/main/README.md,2026-12-31
-cohere-transcribe-2.0,cohere-transcribe-2-0,Speech-to-Text,8,12,16,Apache-2.0,Apache-2.0,commercial_safe,None,https://huggingface.co/CohereLabs/cohere-transcribe-2.0/blob/main/README.md,2026-12-31
-CosyVoice 3,cosyvoice,Voice Cloning,4,8,16,Apache-2.0,Apache-2.0,commercial_safe,None,https://github.com/FunAudioLLM/CosyVoice/blob/HEAD/LICENSE,2026-12-31
-csm-1b,csm-1b,Text-to-Speech,8,12,16,Apache-2.0,Apache-2.0,commercial_safe,None,https://huggingface.co/sesame/csm-1b/blob/main/README.md,2026-12-31
-Dia 1.6B,dia,Text-to-Speech,10,16,16,Apache-2.0,Apache-2.0,commercial_safe,None,https://huggingface.co/nari-labs/Dia-1.6B/blob/main/README.md,2026-12-31
-Faster-Whisper,faster-whisper,Speech-to-Text,0,6,8,MIT,MIT,commercial_safe,None,https://github.com/SYSTRAN/faster-whisper/blob/HEAD/LICENSE,2026-12-31
-Kokoro-82M,kokoro-82m,Text-to-Speech,0,4,8,Apache-2.0,Apache-2.0,commercial_safe,None,https://huggingface.co/hexgrad/Kokoro-82M/blob/main/README.md,2026-12-31
-Moshi,moshi,Speech-to-Speech,16,24,24,Apache-2.0 / MIT,CC-BY-4.0,commercial_safe,None,https://github.com/kyutai-labs/moshi/blob/HEAD/LICENSE,2026-12-31
-Orpheus TTS,orpheus-tts,Text-to-Speech,8,12,16,Apache-2.0,Apache-2.0,commercial_safe,None,https://huggingface.co/canopylabs/orpheus-3b-0.1-ft/blob/main/README.md,2026-12-31
-parakeet-tdt-0.6b-v3,parakeet-tdt-0-6b-v3,Speech-to-Text,4,8,16,CC-BY-4.0,CC-BY-4.0,commercial_safe,None,https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/blob/main/README.md,2026-12-31
-Phi-4-multimodal-instruct,phi-4-multimodal-instruct,Speech-to-Text,12,16,24,MIT,MIT,commercial_safe,None,https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/main/LICENSE,2026-12-31
-Qwen3-ASR,qwen3-asr,Speech-to-Text,4,8,16,Apache-2.0,Apache-2.0,commercial_safe,None,https://github.com/QwenLM/Qwen3-ASR/blob/HEAD/LICENSE,2026-12-31
-Qwen3-TTS,qwen3-tts,Voice Cloning,4,8,16,Apache-2.0,Apache-2.0,commercial_safe,None,https://github.com/QwenLM/Qwen3-TTS/blob/HEAD/LICENSE,2026-12-31
-speaker-diarization-3.1,speaker-diarization-3-1,Speech-to-Text,Not verified yet,Not verified yet,Not verified yet,MIT,MIT,commercial_safe,None,https://huggingface.co/pyannote/speaker-diarization-3.1/blob/main/README.md,2026-12-31
-VibeVoice-ASR,vibevoice-asr,Speech-to-Text,24,32,32,MIT,MIT,commercial_safe,None,https://huggingface.co/microsoft/VibeVoice-ASR/blob/main/README.md,2026-12-31
-VoxCPM2,voxcpm2,Voice Cloning,8,12,16,Apache-2.0,Apache-2.0,commercial_safe,None,https://huggingface.co/openbmb/VoxCPM2/blob/main/README.md,2026-12-31
-Voxtral-Mini-4B-Realtime-2602,voxtral-mini-4b-realtime-2602,Speech-to-Text,12,16,24,Apache-2.0,Apache-2.0,commercial_safe,None,https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602/blob/main/README.md,2026-12-31
-Wan 2.2,wan-2-2,Video Generation,16,24,32,Apache-2.0,Apache-2.0,commercial_safe,None,https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B/blob/main/README.md,2026-12-31
-whisper-large-v3-turbo,whisper-large-v3-turbo,Speech-to-Text,4,8,16,MIT,MIT,commercial_safe,None,https://huggingface.co/openai/whisper-large-v3-turbo/blob/main/README.md,2026-12-31
-CogVideoX 1.5,cogvideox,Video Generation,16,24,32,Apache-2.0,CogVideoX Model License (Registration / Terms),geo_or_revenue_cap,None (commercial registration required for 5B),https://github.com/zai-org/CogVideo/blob/HEAD/LICENSE,2026-12-31
-drama-3,drama-3,Voice Cloning,24,32,32,Not verified yet,fishaudio Community License,geo_or_revenue_cap,Revenue / MAU or Territory Cap (see card),https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE,2026-12-31
-HunyuanVideo,hunyuanvideo,Video Generation,14,24,32,Tencent Hunyuan Community License,Tencent Community License (Geo & MAU Caps),geo_or_revenue_cap,"Excludes EU, UK & South Korea; 100M MAU cap",https://huggingface.co/tencent/HunyuanVideo/blob/main/README.md,2026-12-31
-LTX-Video / LTX-2,ltx-video,Video Generation,12,24,24,Apache-2.0,LTX Open Model License (Free < $10M Revenue),geo_or_revenue_cap,US & EU allowed; commercial cap >= $10M ARR,https://huggingface.co/Lightricks/LTX-Video/blob/main/README.md,2026-12-31
-OmniVoice,omnivoice,Voice Cloning,4,8,16,Not verified yet,k2-fsa Community License,geo_or_revenue_cap,Revenue / MAU or Territory Cap (see card),https://huggingface.co/k2-fsa/OmniVoice/blob/main/README.md,2026-12-31
-ACE-Music-V1-Flash,ace-music-v1-flash,Music & Audio Gen,Not verified yet,Not verified yet,Not verified yet,Not verified yet,Not verified yet,needs_review,Ambiguous or missing license metadata,https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE,2026-12-31
-bark,bark,Text-to-Speech,Not verified yet,Not verified yet,Not verified yet,MIT,Mixed / Research or NC Caveat,needs_review,Review model card caveats,https://huggingface.co/suno/bark/blob/main/README.md,2026-12-31
-MiniMax-Music3,minimax-music3,Music & Audio Gen,8,12,16,Not verified yet,Not verified yet,needs_review,Ambiguous or missing license metadata,https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE,2026-12-31
-Moonshine,moonshine,Speech-to-Text,0,0,8,MIT,MIT (English) / Moonshine Community (Non-EN),needs_review,Verify non-English Community License terms,https://github.com/usefulsensors/moonshine/blob/HEAD/LICENSE,2026-12-31
-SkyReels-V2,skyreels-v2,Video Generation,24,48,48,Skywork Open License (Custom),Skywork Open License (Custom),needs_review,Review custom Skywork acceptable-use terms,https://github.com/SkyworkAI/SkyReels-V2/blob/HEAD/LICENSE,2026-12-31
-stable-audio-open-1.0,stable-audio-open-1-0,Music & Audio Gen,8,12,16,Not verified yet,Not verified yet,needs_review,Ambiguous or missing license metadata,https://huggingface.co/stabilityai/stable-audio-open-1.0/blob/main/LICENSE.md,2026-12-31
-Sulphur-2-base,sulphur-2-base,Video Generation,Not verified yet,Not verified yet,Not verified yet,Not verified yet,Not verified yet,needs_review,Ambiguous or missing license metadata,https://huggingface.co/SulphurAI/Sulphur-2-base/blob/main/LICENSE.txt,2026-12-31
-supertonic-3,supertonic-3,Voice Cloning,Not verified yet,Not verified yet,Not verified yet,openrail,openrail,needs_review,Ambiguous or missing license metadata,https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE,2026-12-31
-VibeVoice-1.5B,vibevoice-1-5b,Text-to-Speech,8,12,16,MIT,Mixed / Research or NC Caveat,needs_review,Review model card caveats,https://huggingface.co/microsoft/VibeVoice-1.5B/blob/main/README.md,2026-12-31
-ChatTTS,chattts,Text-to-Speech,Not verified yet,Not verified yet,Not verified yet,Not verified yet,CC-BY-NC-4.0,split_non_commercial,Non-commercial research only,https://huggingface.co/2Noise/ChatTTS/blob/main/README.md,2026-12-31
-F5-TTS,f5-tts,Voice Cloning,8,12,16,MIT,CC-BY-NC-4.0 (Emilia Dataset Inherited),split_non_commercial,None,https://huggingface.co/SWivid/F5-TTS/blob/main/README.md,2026-12-31
-Fish Speech / S2,fish-speech,Voice Cloning,8,16,16,Apache-2.0,CC-BY-NC-SA-4.0 (Non-Commercial Weights),split_non_commercial,None,https://github.com/fishaudio/fish-speech/blob/HEAD/LICENSE,2026-12-31
-seamless-m4t-v2-large,seamless-m4t-v2-large,Speech-to-Text,8,12,16,Not verified yet,CC-BY-NC-4.0,split_non_commercial,Non-commercial research only,https://huggingface.co/facebook/seamless-m4t-v2-large/blob/main/README.md,2026-12-31
-stable-video-diffusion-img2vid-xt,stable-video-diffusion-img2vid-xt,Video Generation,8,12,16,Not verified yet,Non-Commercial / Research Only,split_non_commercial,Non-commercial research only,https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt/blob/main/LICENSE.md,2026-12-31
-YuE2-3B,yue2-3b,Music & Audio Gen,12,16,24,Not verified yet,CC-BY-NC-4.0,split_non_commercial,Non-commercial research only,https://huggingface.co/m-a-p/YuE2-3B/blob/main/LICENSE,2026-12-31
-Coqui XTTS-v2,coqui-xtts,Voice Cloning,6,8,16,MPL-2.0,Coqui Public Model License (Non-Commercial),archived_non_commercial,None,https://github.com/coqui-ai/TTS/blob/HEAD/LICENSE,2026-12-31
+Ace-Step1.5,ace-step1-5,Music & Audio Gen,Not verified yet,Not verified yet,Not verified yet,MIT,MIT,commercial_safe,None,https://huggingface.co/ACE-Music/Ace-Step1.5/blob/main/README.md,2027-01-01
+Chatterbox,chatterbox,Voice Cloning,6,8,16,MIT,MIT,commercial_safe,None,https://huggingface.co/ResembleAI/chatterbox/blob/main/README.md,2027-01-01
+cohere-transcribe-2.0,cohere-transcribe-2-0,Speech-to-Text,8,12,16,Apache-2.0,Apache-2.0,commercial_safe,None,https://huggingface.co/CohereLabs/cohere-transcribe-2.0/blob/main/README.md,2027-01-01
+CosyVoice 3,cosyvoice,Voice Cloning,4,8,16,Apache-2.0,Apache-2.0,commercial_safe,None,https://github.com/FunAudioLLM/CosyVoice/blob/HEAD/LICENSE,2027-01-01
+csm-1b,csm-1b,Text-to-Speech,8,12,16,Apache-2.0,Apache-2.0,commercial_safe,None,https://huggingface.co/sesame/csm-1b/blob/main/README.md,2027-01-01
+Dia 1.6B,dia,Text-to-Speech,10,16,16,Apache-2.0,Apache-2.0,commercial_safe,None,https://huggingface.co/nari-labs/Dia-1.6B/blob/main/README.md,2027-01-01
+Faster-Whisper,faster-whisper,Speech-to-Text,0,6,8,MIT,MIT,commercial_safe,None,https://github.com/SYSTRAN/faster-whisper/blob/HEAD/LICENSE,2027-01-01
+Kokoro-82M,kokoro-82m,Text-to-Speech,0,4,8,Apache-2.0,Apache-2.0,commercial_safe,None,https://huggingface.co/hexgrad/Kokoro-82M/blob/main/README.md,2027-01-01
+Moshi,moshi,Speech-to-Speech,16,24,24,Apache-2.0 / MIT,CC-BY-4.0,commercial_safe,None,https://github.com/kyutai-labs/moshi/blob/HEAD/LICENSE,2027-01-01
+Orpheus TTS,orpheus-tts,Text-to-Speech,8,12,16,Apache-2.0,Apache-2.0,commercial_safe,None,https://huggingface.co/canopylabs/orpheus-3b-0.1-ft/blob/main/README.md,2027-01-01
+parakeet-tdt-0.6b-v3,parakeet-tdt-0-6b-v3,Speech-to-Text,4,8,16,CC-BY-4.0,CC-BY-4.0,commercial_safe,None,https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/blob/main/README.md,2027-01-01
+Phi-4-multimodal-instruct,phi-4-multimodal-instruct,Speech-to-Text,12,16,24,MIT,MIT,commercial_safe,None,https://huggingface.co/microsoft/Phi-4-multimodal-instruct/blob/main/LICENSE,2027-01-01
+Qwen3-ASR,qwen3-asr,Speech-to-Text,4,8,16,Apache-2.0,Apache-2.0,commercial_safe,None,https://github.com/QwenLM/Qwen3-ASR/blob/HEAD/LICENSE,2027-01-01
+Qwen3-TTS,qwen3-tts,Voice Cloning,4,8,16,Apache-2.0,Apache-2.0,commercial_safe,None,https://github.com/QwenLM/Qwen3-TTS/blob/HEAD/LICENSE,2027-01-01
+speaker-diarization-3.1,speaker-diarization-3-1,Speech-to-Text,Not verified yet,Not verified yet,Not verified yet,MIT,MIT,commercial_safe,None,https://huggingface.co/pyannote/speaker-diarization-3.1/blob/main/README.md,2027-01-01
+VibeVoice-ASR,vibevoice-asr,Speech-to-Text,24,32,32,MIT,MIT,commercial_safe,None,https://huggingface.co/microsoft/VibeVoice-ASR/blob/main/README.md,2027-01-01
+VoxCPM2,voxcpm2,Voice Cloning,8,12,16,Apache-2.0,Apache-2.0,commercial_safe,None,https://huggingface.co/openbmb/VoxCPM2/blob/main/README.md,2027-01-01
+Voxtral-Mini-4B-Realtime-2602,voxtral-mini-4b-realtime-2602,Speech-to-Text,12,16,24,Apache-2.0,Apache-2.0,commercial_safe,None,https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602/blob/main/README.md,2027-01-01
+Wan 2.2,wan-2-2,Video Generation,16,24,32,Apache-2.0,Apache-2.0,commercial_safe,None,https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B/blob/main/README.md,2027-01-01
+whisper-large-v3-turbo,whisper-large-v3-turbo,Speech-to-Text,4,8,16,MIT,MIT,commercial_safe,None,https://huggingface.co/openai/whisper-large-v3-turbo/blob/main/README.md,2027-01-01
+CogVideoX 1.5,cogvideox,Video Generation,16,24,32,Apache-2.0,CogVideoX Model License (Registration / Terms),geo_or_revenue_cap,None (commercial registration required for 5B),https://github.com/zai-org/CogVideo/blob/HEAD/LICENSE,2027-01-01
+drama-3,drama-3,Voice Cloning,24,32,32,Not verified yet,fishaudio Community License,geo_or_revenue_cap,Revenue / MAU or Territory Cap (see card),https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE,2027-01-01
+HunyuanVideo,hunyuanvideo,Video Generation,14,24,32,Tencent Hunyuan Community License,Tencent Community License (Geo & MAU Caps),geo_or_revenue_cap,"Excludes EU, UK & South Korea; 100M MAU cap",https://huggingface.co/tencent/HunyuanVideo/blob/main/README.md,2027-01-01
+LTX-Video / LTX-2,ltx-video,Video Generation,12,24,24,Apache-2.0,LTX Open Model License (Free < $10M Revenue),geo_or_revenue_cap,US & EU allowed; commercial cap >= $10M ARR,https://huggingface.co/Lightricks/LTX-Video/blob/main/README.md,2027-01-01
+OmniVoice,omnivoice,Voice Cloning,4,8,16,Not verified yet,k2-fsa Community License,geo_or_revenue_cap,Revenue / MAU or Territory Cap (see card),https://huggingface.co/k2-fsa/OmniVoice/blob/main/README.md,2027-01-01
+ACE-Music-V1-Flash,ace-music-v1-flash,Music & Audio Gen,Not verified yet,Not verified yet,Not verified yet,Not verified yet,Not verified yet,needs_review,Ambiguous or missing license metadata,https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE,2027-01-01
+bark,bark,Text-to-Speech,Not verified yet,Not verified yet,Not verified yet,MIT,Mixed / Research or NC Caveat,needs_review,Review model card caveats,https://huggingface.co/suno/bark/blob/main/README.md,2027-01-01
+MiniMax-Music3,minimax-music3,Music & Audio Gen,8,12,16,Not verified yet,Not verified yet,needs_review,Ambiguous or missing license metadata,https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE,2027-01-01
+Moonshine,moonshine,Speech-to-Text,0,0,8,MIT,MIT (English) / Moonshine Community (Non-EN),needs_review,Verify non-English Community License terms,https://github.com/usefulsensors/moonshine/blob/HEAD/LICENSE,2027-01-01
+SkyReels-V2,skyreels-v2,Video Generation,24,48,48,Skywork Open License (Custom),Skywork Open License (Custom),needs_review,Review custom Skywork acceptable-use terms,https://github.com/SkyworkAI/SkyReels-V2/blob/HEAD/LICENSE,2027-01-01
+stable-audio-open-1.0,stable-audio-open-1-0,Music & Audio Gen,8,12,16,Not verified yet,Not verified yet,needs_review,Ambiguous or missing license metadata,https://huggingface.co/stabilityai/stable-audio-open-1.0/blob/main/LICENSE.md,2027-01-01
+Sulphur-2-base,sulphur-2-base,Video Generation,Not verified yet,Not verified yet,Not verified yet,Not verified yet,Not verified yet,needs_review,Ambiguous or missing license metadata,https://huggingface.co/SulphurAI/Sulphur-2-base/blob/main/LICENSE.txt,2027-01-01
+supertonic-3,supertonic-3,Voice Cloning,Not verified yet,Not verified yet,Not verified yet,openrail,openrail,needs_review,Ambiguous or missing license metadata,https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE,2027-01-01
+VibeVoice-1.5B,vibevoice-1-5b,Text-to-Speech,8,12,16,MIT,Mixed / Research or NC Caveat,needs_review,Review model card caveats,https://huggingface.co/microsoft/VibeVoice-1.5B/blob/main/README.md,2027-01-01
+ChatTTS,chattts,Text-to-Speech,Not verified yet,Not verified yet,Not verified yet,Not verified yet,CC-BY-NC-4.0,split_non_commercial,Non-commercial research only,https://huggingface.co/2Noise/ChatTTS/blob/main/README.md,2027-01-01
+F5-TTS,f5-tts,Voice Cloning,8,12,16,MIT,CC-BY-NC-4.0 (Emilia Dataset Inherited),split_non_commercial,None,https://huggingface.co/SWivid/F5-TTS/blob/main/README.md,2027-01-01
+Fish Speech / S2,fish-speech,Voice Cloning,8,16,16,Apache-2.0,CC-BY-NC-SA-4.0 (Non-Commercial Weights),split_non_commercial,None,https://github.com/fishaudio/fish-speech/blob/HEAD/LICENSE,2027-01-01
+seamless-m4t-v2-large,seamless-m4t-v2-large,Speech-to-Text,8,12,16,Not verified yet,CC-BY-NC-4.0,split_non_commercial,Non-commercial research only,https://huggingface.co/facebook/seamless-m4t-v2-large/blob/main/README.md,2027-01-01
+stable-video-diffusion-img2vid-xt,stable-video-diffusion-img2vid-xt,Video Generation,8,12,16,Not verified yet,Non-Commercial / Research Only,split_non_commercial,Non-commercial research only,https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt/blob/main/LICENSE.md,2027-01-01
+YuE2-3B,yue2-3b,Music & Audio Gen,12,16,24,Not verified yet,CC-BY-NC-4.0,split_non_commercial,Non-commercial research only,https://huggingface.co/m-a-p/YuE2-3B/blob/main/LICENSE,2027-01-01
+Coqui XTTS-v2,coqui-xtts,Voice Cloning,6,8,16,MPL-2.0,Coqui Public Model License (Non-Commercial),archived_non_commercial,None,https://github.com/coqui-ai/TTS/blob/HEAD/LICENSE,2027-01-01

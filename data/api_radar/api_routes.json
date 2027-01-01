@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2027-01-01T06:17:43.115718+00:00",
+    "generated_at": "2027-01-01T06:55:58.192585+00:00",
     "date": "2027-01-01",
     "litellm_ok": true,
     "changelog_ok": true,
@@ -33,7 +33,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "kling__fal__v4_5_preview_t2v",
@@ -55,7 +55,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "kling__runway__kling_4_5",
@@ -77,7 +77,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": "d641368540391e155a8a263957053d753aff606c5d9d08347317b35acab88125",
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "kling__runway__kling_4",
@@ -99,7 +99,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": "d641368540391e155a8a263957053d753aff606c5d9d08347317b35acab88125",
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "kling__runway__kling_4_1080p",
@@ -121,7 +121,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": "d641368540391e155a8a263957053d753aff606c5d9d08347317b35acab88125",
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "kling__fal__v4_t2v",
@@ -143,7 +143,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "kling__fal__v4_flash_t2v",
@@ -165,7 +165,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "kling__fal__v2_5_turbo_pro",
@@ -187,7 +187,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "kling__replicate__v2_5_turbo_pro",
@@ -209,7 +209,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "kling__runway__v2_5_turbo_pro",
@@ -231,7 +231,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": "d641368540391e155a8a263957053d753aff606c5d9d08347317b35acab88125",
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "veo__google_vertex__veo_3_1",
@@ -253,7 +253,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "veo__fal__veo_3_1",
@@ -275,7 +275,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "veo__google_vertex__veo_3_1_fast_720p",
@@ -297,7 +297,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "veo__google_vertex__veo_3_1_fast_1080p",
@@ -319,7 +319,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "veo__fal__veo_3_1_fast_1080p",
@@ -341,7 +341,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "veo__google_vertex__veo_3_1_lite_720p",
@@ -363,7 +363,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "veo__google_vertex__veo_3_1_lite_1080p",
@@ -385,7 +385,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "veo__fal__veo_3_1_lite_720p",
@@ -407,7 +407,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "seedance__volcengine__v2_0_720p",
@@ -429,7 +429,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "seedance__volcengine__v2_0_1080p",
@@ -451,7 +451,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "seedance__fal__v2_0_720p",
@@ -473,7 +473,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "seedance__fal__v2_0_1080p",
@@ -495,7 +495,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "seedance__fal__v2_0_us_720p",
@@ -517,7 +517,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "seedance__runway__v2_0_720p",
@@ -539,7 +539,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": "d641368540391e155a8a263957053d753aff606c5d9d08347317b35acab88125",
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "seedance__runway__v2_0_1080p",
@@ -561,7 +561,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": "d641368540391e155a8a263957053d753aff606c5d9d08347317b35acab88125",
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "seedance__replicate__v1_pro_720p",
@@ -583,7 +583,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "seedance__replicate__v1_pro_fast_720p",
@@ -605,7 +605,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "seedance__replicate__v1_lite_720p",
@@ -627,7 +627,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "wan-video__fal__v2_2_a14b_720p",
@@ -649,7 +649,7 @@
       "credits_expire": false,
       "deprecation_date": "2027-01-04",
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "wan-video__dashscope__v3_0_720p",
@@ -671,7 +671,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "wan-video__fal__v3_0_720p",
@@ -693,7 +693,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "wan-video__fal__v3_0_1080p",
@@ -715,7 +715,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "wan-video__replicate__v3_0_720p",
@@ -737,7 +737,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "wan-video__replicate__v3_0_1080p",
@@ -759,7 +759,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "wan-video__dashscope__v2_7_720p",
@@ -781,7 +781,7 @@
       "credits_expire": false,
       "deprecation_date": "2027-03-01",
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "wan-video__fal__v2_7_720p",
@@ -803,7 +803,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "runway-gen-4__runway__gen4_turbo_720p",
@@ -825,7 +825,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": "d641368540391e155a8a263957053d753aff606c5d9d08347317b35acab88125",
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "runway-gen-4__runway__gen4_5_1080p",
@@ -847,7 +847,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": "d641368540391e155a8a263957053d753aff606c5d9d08347317b35acab88125",
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "minimax-hailuo__fal__hailuo_02_std_720p",
@@ -869,7 +869,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "minimax-hailuo__fal__hailuo_02_pro_1080p",
@@ -891,7 +891,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "minimax-hailuo__fal__h3_max_turbo_480p",
@@ -913,7 +913,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "minimax-hailuo__fal__h3_max_turbo_1080p",
@@ -935,7 +935,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "minimax-hailuo__runway__hailuo3_720p",
@@ -957,7 +957,7 @@
       "credits_expire": true,
       "deprecation_date": null,
       "source_hash": "d641368540391e155a8a263957053d753aff606c5d9d08347317b35acab88125",
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "elevenlabs__elevenlabs__eleven_v4_direct",
@@ -979,7 +979,7 @@
       "credits_expire": true,
       "deprecation_date": null,
       "source_hash": "ec3a9938e2003de7e8c86ea3047745b316f31005659724b4dd65f9c1ba28ec1f",
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "elevenlabs__elevenlabs__eleven_v4_turbo_direct",
@@ -1001,7 +1001,7 @@
       "credits_expire": true,
       "deprecation_date": null,
       "source_hash": "ec3a9938e2003de7e8c86ea3047745b316f31005659724b4dd65f9c1ba28ec1f",
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "elevenlabs__elevenlabs__eleven_v3_direct",
@@ -1023,7 +1023,7 @@
       "credits_expire": true,
       "deprecation_date": null,
       "source_hash": "ec3a9938e2003de7e8c86ea3047745b316f31005659724b4dd65f9c1ba28ec1f",
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "elevenlabs__elevenlabs__flash_v2_5_direct",
@@ -1045,7 +1045,7 @@
       "credits_expire": true,
       "deprecation_date": null,
       "source_hash": "ec3a9938e2003de7e8c86ea3047745b316f31005659724b4dd65f9c1ba28ec1f",
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "elevenlabs__replicate__eleven_v3_payg",
@@ -1067,7 +1067,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "elevenlabs__replicate__flash_v2_5_payg",
@@ -1089,7 +1089,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "deepgram-aura__deepgram__aura_v1",
@@ -1111,7 +1111,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "deepgram-aura__deepgram__aura_v2",
@@ -1133,7 +1133,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "cartesia-sonic__together__sonic_payg",
@@ -1155,7 +1155,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "cartesia-sonic__together__sonic_3_payg",
@@ -1177,7 +1177,7 @@
       "credits_expire": false,
       "deprecation_date": "2027-01-04",
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "cartesia-sonic__cartesia__sonic_3_ref",
@@ -1199,7 +1199,7 @@
       "credits_expire": true,
       "deprecation_date": null,
       "source_hash": "7585060f011e88320de06fd150cd556acafee110f7eeebd1a1f22368c12611d5",
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "openai-tts__openai__tts_1",
@@ -1221,7 +1221,7 @@
       "credits_expire": false,
       "deprecation_date": "2027-01-06",
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "openai-tts__openai__tts_1_hd",
@@ -1243,7 +1243,7 @@
       "credits_expire": false,
       "deprecation_date": "2027-01-06",
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "openai-tts__openai__gpt4o_mini_tts",
@@ -1265,7 +1265,7 @@
       "credits_expire": false,
       "deprecation_date": "2027-01-06",
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "minimax-speech__minimax__speech_2_6_hd",
@@ -1287,7 +1287,7 @@
       "credits_expire": true,
       "deprecation_date": null,
       "source_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "minimax-speech__minimax__speech_2_6_turbo",
@@ -1309,7 +1309,7 @@
       "credits_expire": true,
       "deprecation_date": null,
       "source_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "minimax-speech__replicate__speech_2_8_hd",
@@ -1331,7 +1331,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "hosted-open-voice__together__kokoro_82m",
@@ -1353,7 +1353,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "hosted-open-voice__replicate__chatterbox",
@@ -1375,7 +1375,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "hosted-open-voice__replicate__qwen3_tts",
@@ -1397,7 +1397,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "speech-to-text-apis__openai__whisper_1",
@@ -1419,7 +1419,7 @@
       "credits_expire": false,
       "deprecation_date": "2027-02-26",
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "speech-to-text-apis__deepgram__base_general",
@@ -1441,7 +1441,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "speech-to-text-apis__groq__whisper_v3_turbo",
@@ -1463,7 +1463,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "speech-to-text-apis__cloudflare__whisper_v3_turbo",
@@ -1485,7 +1485,7 @@
       "credits_expire": false,
       "deprecation_date": null,
       "source_hash": null,
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     },
     {
       "route_id": "speech-to-text-apis__elevenlabs__scribe_v3_live",
@@ -1507,7 +1507,7 @@
       "credits_expire": true,
       "deprecation_date": null,
       "source_hash": "ec3a9938e2003de7e8c86ea3047745b316f31005659724b4dd65f9c1ba28ec1f",
-      "last_verified_at": "2027-01-01T06:17:43.115718+00:00"
+      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
     }
   ]
 }

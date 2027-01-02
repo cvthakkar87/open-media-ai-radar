@@ -1,17 +1,17 @@
 {
-  "run_id": "media-20270101-065522",
-  "date": "2027-01-01",
-  "generated_at": "2027-01-01T06:55:58.083408+00:00",
+  "run_id": "media-20270102-063717",
+  "date": "2027-01-02",
+  "generated_at": "2027-01-02T06:37:38.285892+00:00",
   "stats": {
-    "total_models": 41,
-    "total_audited_entries": 52,
+    "total_models": 43,
+    "total_audited_entries": 54,
     "merged_variants_count": 11,
     "curated_seed_count": 18,
-    "auto_discovered_count": 23,
-    "total_github_stars": 821581,
-    "total_hf_downloads_30d": 42761841,
-    "commercial_safe_count": 20,
-    "needs_review_count": 9,
+    "auto_discovered_count": 25,
+    "total_github_stars": 839037,
+    "total_hf_downloads_30d": 42538012,
+    "commercial_safe_count": 21,
+    "needs_review_count": 10,
     "geo_or_rev_cap_count": 5,
     "non_commercial_trap_count": 7,
     "comfyui_ready_count": 18,
@@ -20,17 +20,40 @@
   },
   "data_source_health": {
     "github_ok": true,
-    "github_200_count": 40,
-    "github_attempted": 40,
+    "github_200_count": 41,
+    "github_attempted": 41,
     "github_rate_limited": false,
     "huggingface_ok": true,
-    "huggingface_200_count": 42,
-    "huggingface_attempted": 42,
+    "huggingface_200_count": 44,
+    "huggingface_attempted": 44,
     "arxiv_ok": true,
     "arxiv_papers_count": 10
   },
-  "new_events": [],
-  "new_papers_archived": 6,
+  "new_events": [
+    {
+      "schema_version": 1,
+      "date": "2027-01-02",
+      "slug": "tinyasr",
+      "name": "TinyASR",
+      "event_type": "model_added",
+      "category": "Speech-to-Text",
+      "commercial_status": "commercial_safe",
+      "min_vram_gb": null,
+      "license_source_url": "https://huggingface.co/TelegramMessenger/TinyASR/blob/main/LICENSE"
+    },
+    {
+      "schema_version": 1,
+      "date": "2027-01-02",
+      "slug": "neutts-mini-1",
+      "name": "neutts-mini-1",
+      "event_type": "model_added",
+      "category": "Text-to-Speech",
+      "commercial_status": "needs_review",
+      "min_vram_gb": null,
+      "license_source_url": "https://huggingface.co/neuphonic/neutts-mini-1/blob/main/LICENSE"
+    }
+  ],
+  "new_papers_archived": 0,
   "needs_review_models": [
     {
       "slug": "vibevoice-1-5b",
@@ -79,6 +102,14 @@
       "weights_license": "MIT (English) / Moonshine Community (Non-EN)",
       "reason": "NEEDS REVIEW: English weights and code are MIT, but select non-English weights use the Moonshine Community License. Verify exact language checkpoint terms before commercial use.",
       "license_source_url": "https://github.com/usefulsensors/moonshine/blob/HEAD/LICENSE"
+    },
+    {
+      "slug": "neutts-mini-1",
+      "name": "neutts-mini-1",
+      "code_license": "Not verified yet",
+      "weights_license": "Not verified yet",
+      "reason": "NEEDS REVIEW: No standard MIT/Apache-2.0/BSD/CC-BY-4.0 SPDX license was verified (raw tag: 'other'). Excluded from Commercial-Safe.",
+      "license_source_url": "https://huggingface.co/neuphonic/neutts-mini-1/blob/main/LICENSE"
     },
     {
       "slug": "skyreels-v2",

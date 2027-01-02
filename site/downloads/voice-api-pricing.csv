@@ -1,26 +1,26 @@
 modality,model_slug,model_name,provider,endpoint_id,raw_unit,raw_price_usd,normalized_usd_per_10min,min_monthly_commitment_usd,credits_expire,source_url,last_verified_at
-voice_stt,speech-to-text-apis,"STT APIs (Whisper, Deepgram, Groq, Cloudflare, ElevenLabs Scribe)",cloudflare,cloudflare/@cf/openai/whisper-large-v3-turbo,per_second,8e-06,0.0051,0,False,https://developers.cloudflare.com/workers-ai/platform/pricing/,2027-01-01T06:55:58.192585+00:00
-voice_stt,speech-to-text-apis,"STT APIs (Whisper, Deepgram, Groq, Cloudflare, ElevenLabs Scribe)",groq,groq/whisper-large-v3-turbo,per_second,1.1e-05,0.0067,0,False,https://groq.com/pricing/,2027-01-01T06:55:58.192585+00:00
-voice_stt,speech-to-text-apis,"STT APIs (Whisper, Deepgram, Groq, Cloudflare, ElevenLabs Scribe)",elevenlabs,elevenlabs/scribe_v3_live,per_second,6.1e-05,0.0367,5,True,https://elevenlabs.io/pricing/api,2027-01-01T06:55:58.192585+00:00
-voice_stt,speech-to-text-apis,"STT APIs (Whisper, Deepgram, Groq, Cloudflare, ElevenLabs Scribe)",openai,whisper-1,per_second,0.0001,0.06,0,False,https://openai.com/api/pricing/,2027-01-01T06:55:58.192585+00:00
-voice_stt,speech-to-text-apis,"STT APIs (Whisper, Deepgram, Groq, Cloudflare, ElevenLabs Scribe)",deepgram,deepgram/base-general,per_second,0.000208,0.125,0,False,https://deepgram.com/pricing,2027-01-01T06:55:58.192585+00:00
-voice_tts,hosted-open-voice,"Hosted Open-Weight Voice (Kokoro, Chatterbox, Qwen3-TTS)",together,together_ai/hexgrad/Kokoro-82M,per_char,4e-06,0.036,0,False,https://www.together.ai/pricing,2027-01-01T06:55:58.192585+00:00
-voice_tts,deepgram-aura,Deepgram Aura / Aura-2 TTS,deepgram,deepgram/aura,per_char,1.5e-05,0.135,0,False,https://deepgram.com/pricing,2027-01-01T06:55:58.192585+00:00
-voice_tts,openai-tts,OpenAI TTS-1 / HD / GPT-4o Mini TTS,openai,tts-1,per_char,1.5e-05,0.135,0,False,https://openai.com/api/pricing/,2027-01-01T06:55:58.192585+00:00
-voice_tts,openai-tts,OpenAI TTS-1 / HD / GPT-4o Mini TTS,openai,gpt-4o-mini-tts,per_second,0.00025,0.15,0,False,https://openai.com/api/pricing/,2027-01-01T06:55:58.192585+00:00
-voice_tts,hosted-open-voice,"Hosted Open-Weight Voice (Kokoro, Chatterbox, Qwen3-TTS)",replicate,replicate/qwen/qwen3-tts,per_char,2e-05,0.18,0,False,https://replicate.com/qwen/qwen3-tts,2027-01-01T06:55:58.192585+00:00
-voice_tts,hosted-open-voice,"Hosted Open-Weight Voice (Kokoro, Chatterbox, Qwen3-TTS)",replicate,replicate/resemble-ai/chatterbox,per_char,2.5e-05,0.225,0,False,https://replicate.com/resemble-ai/chatterbox,2027-01-01T06:55:58.192585+00:00
-voice_tts,deepgram-aura,Deepgram Aura / Aura-2 TTS,deepgram,deepgram/aura-2,per_char,3e-05,0.27,0,False,https://deepgram.com/pricing,2027-01-01T06:55:58.192585+00:00
-voice_tts,openai-tts,OpenAI TTS-1 / HD / GPT-4o Mini TTS,openai,tts-1-hd,per_char,3e-05,0.27,0,False,https://openai.com/api/pricing/,2027-01-01T06:55:58.192585+00:00
-voice_tts,elevenlabs,ElevenLabs v4 / v4 Turbo / v3 / Flash,elevenlabs,elevenlabs/eleven_v4_turbo,per_char,4e-05,0.36,5,True,https://elevenlabs.io/pricing/api,2027-01-01T06:55:58.192585+00:00
-voice_tts,elevenlabs,ElevenLabs v4 / v4 Turbo / v3 / Flash,elevenlabs,elevenlabs/eleven_flash_v2_5,per_char,4e-05,0.36,5,True,https://elevenlabs.io/pricing/api,2027-01-01T06:55:58.192585+00:00
-voice_tts,elevenlabs,ElevenLabs v4 / v4 Turbo / v3 / Flash,replicate,replicate/elevenlabs/flash-v2.5,per_char,5e-05,0.45,0,False,https://replicate.com/elevenlabs/flash-v2.5,2027-01-01T06:55:58.192585+00:00
-voice_tts,minimax-speech,MiniMax Speech 2.6 / 2.8 HD & Turbo,minimax,minimax/speech-2.6-turbo,per_char,6e-05,0.54,0,True,https://www.minimax.io/price,2027-01-01T06:55:58.192585+00:00
-voice_tts,cartesia-sonic,Cartesia Sonic TTS,cartesia,opencode/sonic-3,per_char,6.5e-05,0.585,5,True,https://cartesia.ai/pricing,2027-01-01T06:55:58.192585+00:00
-voice_tts,cartesia-sonic,Cartesia Sonic TTS,together,together_ai/cartesia/sonic,per_char,6.5e-05,0.585,0,False,https://www.together.ai/pricing,2027-01-01T06:55:58.192585+00:00
-voice_tts,cartesia-sonic,Cartesia Sonic TTS,together,together_ai/cartesia/sonic-3,per_char,6.5e-05,0.585,0,False,https://www.together.ai/pricing,2027-01-01T06:55:58.192585+00:00
-voice_tts,elevenlabs,ElevenLabs v4 / v4 Turbo / v3 / Flash,elevenlabs,elevenlabs/eleven_v4,per_char,8e-05,0.72,5,True,https://elevenlabs.io/pricing/api,2027-01-01T06:55:58.192585+00:00
-voice_tts,elevenlabs,ElevenLabs v4 / v4 Turbo / v3 / Flash,elevenlabs,elevenlabs/eleven_v3,per_char,8e-05,0.72,5,True,https://elevenlabs.io/pricing/api,2027-01-01T06:55:58.192585+00:00
-voice_tts,minimax-speech,MiniMax Speech 2.6 / 2.8 HD & Turbo,minimax,minimax/speech-2.6-hd,per_char,0.0001,0.9,0,True,https://www.minimax.io/price,2027-01-01T06:55:58.192585+00:00
-voice_tts,elevenlabs,ElevenLabs v4 / v4 Turbo / v3 / Flash,replicate,replicate/elevenlabs/v3,per_char,0.0001,0.9,0,False,https://replicate.com/elevenlabs/v3,2027-01-01T06:55:58.192585+00:00
-voice_tts,minimax-speech,MiniMax Speech 2.6 / 2.8 HD & Turbo,replicate,replicate/minimax/speech-2.8-hd,per_char,0.0001,0.9,0,False,https://replicate.com/minimax/speech-2.8-hd,2027-01-01T06:55:58.192585+00:00
+voice_stt,speech-to-text-apis,"STT APIs (Whisper, Deepgram, Groq, Cloudflare, ElevenLabs Scribe)",cloudflare,cloudflare/@cf/openai/whisper-large-v3-turbo,per_second,8e-06,0.0051,0,False,https://developers.cloudflare.com/workers-ai/platform/pricing/,2027-01-02T06:37:38.401903+00:00
+voice_stt,speech-to-text-apis,"STT APIs (Whisper, Deepgram, Groq, Cloudflare, ElevenLabs Scribe)",groq,groq/whisper-large-v3-turbo,per_second,1.1e-05,0.0067,0,False,https://groq.com/pricing/,2027-01-02T06:37:38.401903+00:00
+voice_stt,speech-to-text-apis,"STT APIs (Whisper, Deepgram, Groq, Cloudflare, ElevenLabs Scribe)",elevenlabs,elevenlabs/scribe_v3_live,per_second,6.1e-05,0.0367,5,True,https://elevenlabs.io/pricing/api,2027-01-02T06:37:38.401903+00:00
+voice_stt,speech-to-text-apis,"STT APIs (Whisper, Deepgram, Groq, Cloudflare, ElevenLabs Scribe)",openai,whisper-1,per_second,0.0001,0.06,0,False,https://openai.com/api/pricing/,2027-01-02T06:37:38.401903+00:00
+voice_stt,speech-to-text-apis,"STT APIs (Whisper, Deepgram, Groq, Cloudflare, ElevenLabs Scribe)",deepgram,deepgram/base-general,per_second,0.000208,0.125,0,False,https://deepgram.com/pricing,2027-01-02T06:37:38.401903+00:00
+voice_tts,hosted-open-voice,"Hosted Open-Weight Voice (Kokoro, Chatterbox, Qwen3-TTS)",together,together_ai/hexgrad/Kokoro-82M,per_char,4e-06,0.036,0,False,https://www.together.ai/pricing,2027-01-02T06:37:38.401903+00:00
+voice_tts,deepgram-aura,Deepgram Aura / Aura-2 TTS,deepgram,deepgram/aura,per_char,1.5e-05,0.135,0,False,https://deepgram.com/pricing,2027-01-02T06:37:38.401903+00:00
+voice_tts,openai-tts,OpenAI TTS-1 / HD / GPT-4o Mini TTS,openai,tts-1,per_char,1.5e-05,0.135,0,False,https://openai.com/api/pricing/,2027-01-02T06:37:38.401903+00:00
+voice_tts,openai-tts,OpenAI TTS-1 / HD / GPT-4o Mini TTS,openai,gpt-4o-mini-tts,per_second,0.00025,0.15,0,False,https://openai.com/api/pricing/,2027-01-02T06:37:38.401903+00:00
+voice_tts,hosted-open-voice,"Hosted Open-Weight Voice (Kokoro, Chatterbox, Qwen3-TTS)",replicate,replicate/qwen/qwen3-tts,per_char,2e-05,0.18,0,False,https://replicate.com/qwen/qwen3-tts,2027-01-02T06:37:38.401903+00:00
+voice_tts,hosted-open-voice,"Hosted Open-Weight Voice (Kokoro, Chatterbox, Qwen3-TTS)",replicate,replicate/resemble-ai/chatterbox,per_char,2.5e-05,0.225,0,False,https://replicate.com/resemble-ai/chatterbox,2027-01-02T06:37:38.401903+00:00
+voice_tts,deepgram-aura,Deepgram Aura / Aura-2 TTS,deepgram,deepgram/aura-2,per_char,3e-05,0.27,0,False,https://deepgram.com/pricing,2027-01-02T06:37:38.401903+00:00
+voice_tts,openai-tts,OpenAI TTS-1 / HD / GPT-4o Mini TTS,openai,tts-1-hd,per_char,3e-05,0.27,0,False,https://openai.com/api/pricing/,2027-01-02T06:37:38.401903+00:00
+voice_tts,elevenlabs,ElevenLabs v4 / v4 Turbo / v3 / Flash,elevenlabs,elevenlabs/eleven_v4_turbo,per_char,4e-05,0.36,5,True,https://elevenlabs.io/pricing/api,2027-01-02T06:37:38.401903+00:00
+voice_tts,elevenlabs,ElevenLabs v4 / v4 Turbo / v3 / Flash,elevenlabs,elevenlabs/eleven_flash_v2_5,per_char,4e-05,0.36,5,True,https://elevenlabs.io/pricing/api,2027-01-02T06:37:38.401903+00:00
+voice_tts,elevenlabs,ElevenLabs v4 / v4 Turbo / v3 / Flash,replicate,replicate/elevenlabs/flash-v2.5,per_char,5e-05,0.45,0,False,https://replicate.com/elevenlabs/flash-v2.5,2027-01-02T06:37:38.401903+00:00
+voice_tts,minimax-speech,MiniMax Speech 2.6 / 2.8 HD & Turbo,minimax,minimax/speech-2.6-turbo,per_char,6e-05,0.54,0,True,https://www.minimax.io/price,2027-01-02T06:37:38.401903+00:00
+voice_tts,cartesia-sonic,Cartesia Sonic TTS,cartesia,opencode/sonic-3,per_char,6.5e-05,0.585,5,True,https://cartesia.ai/pricing,2027-01-02T06:37:38.401903+00:00
+voice_tts,cartesia-sonic,Cartesia Sonic TTS,together,together_ai/cartesia/sonic,per_char,6.5e-05,0.585,0,False,https://www.together.ai/pricing,2027-01-02T06:37:38.401903+00:00
+voice_tts,cartesia-sonic,Cartesia Sonic TTS,together,together_ai/cartesia/sonic-3,per_char,6.5e-05,0.585,0,False,https://www.together.ai/pricing,2027-01-02T06:37:38.401903+00:00
+voice_tts,elevenlabs,ElevenLabs v4 / v4 Turbo / v3 / Flash,elevenlabs,elevenlabs/eleven_v4,per_char,8e-05,0.72,5,True,https://elevenlabs.io/pricing/api,2027-01-02T06:37:38.401903+00:00
+voice_tts,elevenlabs,ElevenLabs v4 / v4 Turbo / v3 / Flash,elevenlabs,elevenlabs/eleven_v3,per_char,8e-05,0.72,5,True,https://elevenlabs.io/pricing/api,2027-01-02T06:37:38.401903+00:00
+voice_tts,minimax-speech,MiniMax Speech 2.6 / 2.8 HD & Turbo,minimax,minimax/speech-2.6-hd,per_char,0.0001,0.9,0,True,https://www.minimax.io/price,2027-01-02T06:37:38.401903+00:00
+voice_tts,elevenlabs,ElevenLabs v4 / v4 Turbo / v3 / Flash,replicate,replicate/elevenlabs/v3,per_char,0.0001,0.9,0,False,https://replicate.com/elevenlabs/v3,2027-01-02T06:37:38.401903+00:00
+voice_tts,minimax-speech,MiniMax Speech 2.6 / 2.8 HD & Turbo,replicate,replicate/minimax/speech-2.8-hd,per_char,0.0001,0.9,0,False,https://replicate.com/minimax/speech-2.8-hd,2027-01-02T06:37:38.401903+00:00

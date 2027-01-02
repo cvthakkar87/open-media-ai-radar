@@ -1,7 +1,7 @@
 {
   "meta": {
-    "generated_at": "2027-01-01T06:55:58.192585+00:00",
-    "date": "2027-01-01",
+    "generated_at": "2027-01-02T06:37:38.401903+00:00",
+    "date": "2027-01-02",
     "litellm_ok": true,
     "changelog_ok": true,
     "fal_api_used": false,
@@ -28,7 +28,7 @@
       "local_alternative_slug": "wan-2-2",
       "min_local_vram_gb": 16,
       "local_commercial_status": "commercial_safe",
-      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
+      "last_verified_at": "2027-01-02T06:37:38.401903+00:00"
     },
     {
       "slug": "veo",
@@ -45,7 +45,7 @@
       "local_alternative_slug": "wan-2-2",
       "min_local_vram_gb": 16,
       "local_commercial_status": "commercial_safe",
-      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
+      "last_verified_at": "2027-01-02T06:37:38.401903+00:00"
     },
     {
       "slug": "seedance",
@@ -62,7 +62,7 @@
       "local_alternative_slug": "wan-2-2",
       "min_local_vram_gb": 16,
       "local_commercial_status": "commercial_safe",
-      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
+      "last_verified_at": "2027-01-02T06:37:38.401903+00:00"
     },
     {
       "slug": "wan-video",
@@ -79,7 +79,7 @@
       "local_alternative_slug": "wan-2-2",
       "min_local_vram_gb": 16,
       "local_commercial_status": "commercial_safe",
-      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
+      "last_verified_at": "2027-01-02T06:37:38.401903+00:00"
     },
     {
       "slug": "runway-gen-4",
@@ -96,7 +96,7 @@
       "local_alternative_slug": "wan-2-2",
       "min_local_vram_gb": 16,
       "local_commercial_status": "commercial_safe",
-      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
+      "last_verified_at": "2027-01-02T06:37:38.401903+00:00"
     },
     {
       "slug": "minimax-hailuo",
@@ -113,7 +113,7 @@
       "local_alternative_slug": "wan-2-2",
       "min_local_vram_gb": 16,
       "local_commercial_status": "commercial_safe",
-      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
+      "last_verified_at": "2027-01-02T06:37:38.401903+00:00"
     },
     {
       "slug": "elevenlabs",
@@ -130,7 +130,7 @@
       "local_alternative_slug": "kokoro-82m",
       "min_local_vram_gb": 0,
       "local_commercial_status": "commercial_safe",
-      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
+      "last_verified_at": "2027-01-02T06:37:38.401903+00:00"
     },
     {
       "slug": "deepgram-aura",
@@ -147,7 +147,7 @@
       "local_alternative_slug": "kokoro-82m",
       "min_local_vram_gb": 0,
       "local_commercial_status": "commercial_safe",
-      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
+      "last_verified_at": "2027-01-02T06:37:38.401903+00:00"
     },
     {
       "slug": "cartesia-sonic",
@@ -164,7 +164,7 @@
       "local_alternative_slug": "chatterbox",
       "min_local_vram_gb": 6,
       "local_commercial_status": "commercial_safe",
-      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
+      "last_verified_at": "2027-01-02T06:37:38.401903+00:00"
     },
     {
       "slug": "openai-tts",
@@ -181,7 +181,7 @@
       "local_alternative_slug": "kokoro-82m",
       "min_local_vram_gb": 0,
       "local_commercial_status": "commercial_safe",
-      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
+      "last_verified_at": "2027-01-02T06:37:38.401903+00:00"
     },
     {
       "slug": "minimax-speech",
@@ -198,7 +198,7 @@
       "local_alternative_slug": "voxcpm2",
       "min_local_vram_gb": 8,
       "local_commercial_status": "commercial_safe",
-      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
+      "last_verified_at": "2027-01-02T06:37:38.401903+00:00"
     },
     {
       "slug": "hosted-open-voice",
@@ -215,7 +215,7 @@
       "local_alternative_slug": "kokoro-82m",
       "min_local_vram_gb": 0,
       "local_commercial_status": "commercial_safe",
-      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
+      "last_verified_at": "2027-01-02T06:37:38.401903+00:00"
     },
     {
       "slug": "speech-to-text-apis",
@@ -232,7 +232,7 @@
       "local_alternative_slug": "whisper-large-v3-turbo",
       "min_local_vram_gb": 4,
       "local_commercial_status": "commercial_safe",
-      "last_verified_at": "2027-01-01T06:55:58.192585+00:00"
+      "last_verified_at": "2027-01-02T06:37:38.401903+00:00"
     }
   ]
 }
